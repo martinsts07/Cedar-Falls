@@ -2,12 +2,12 @@
   "id": "./",
   "name": "Cedar Falls — 1994",
   "short_name": "Cedar Falls",
-  "description": "Um RPG de mistério em pixel art ambientado em 1994.",
+  "description": "Uma aventura cinematográfica de mistério e investigação em 1994.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "landscape",
-  "background_color": "#111a16",
-  "theme_color": "#17231d",
+  "background_color": "#090814",
+  "theme_color": "#100d20",
   "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
 }
