@@ -10,7 +10,7 @@
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <meta name="description" content="Cedar Falls, 1994 — um RPG de mistério em pixel art.">
 
-<title>Cedar Falls — 1994 | 0.2.3</title>
+<title>Cedar Falls — 1994 | 0.3.0</title>
 <style>
 :root{color-scheme:dark;--cream:#f5e9cb;--panel:#263b2feF}
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111a16;font-family:system-ui,Arial,sans-serif;touch-action:none}
@@ -95,9 +95,9 @@ for(let i=0;i<190;i++){
  if(!nearBuilding)grassTufts.push([gx,gy]);
 }
 const npcs=[
- {x:535,y:390,name:'Evelyn',role:'Moradora',shirt:'#9b6b83',hair:'#5b392e',skin:'#d9a27c',lines:['Você voltou para Cedar Falls? Faz bastante tempo que não te vejo por aqui.','A cidade parece igual, mas algumas coisas mudaram. Você vai perceber.'],walkSpeed:43,wait:1,phase:0,dir:'down',route:[[535,390],[535,350],[470,350],[470,390],[535,390],[535,430],[600,430],[600,390]],routeIndex:0,targetX:535,targetY:350,doorX:535,doorY:390,hidden:false,insideTimer:0,visits:0},
- {x:865,y:700,name:'Thomas',role:'Mecânico',shirt:'#526878',hair:'#b68a55',skin:'#c58f6d',lines:['O carro está fazendo um barulho estranho? Hoje não estou trabalhando na oficina.','Se precisar de ajuda para encontrar alguém na cidade, pergunte por aí.'],walkSpeed:40,wait:2,phase:0,dir:'left',route:[[865,700],[920,700],[920,760],[980,760],[980,700],[920,700],[865,700]],routeIndex:0,targetX:920,targetY:700,doorX:865,doorY:700,hidden:false,insideTimer:0,visits:0},
- {x:1470,y:820,name:'June',role:'Estudante',shirt:'#6b805d',hair:'#30251f',skin:'#e0b18d',lines:['A biblioteca guarda jornais antigos. Às vezes, as notícias mais interessantes estão esquecidas.','Meu avô diz que Cedar Falls já teve dias bem esquisitos.'],walkSpeed:44,wait:.7,phase:0,dir:'down',route:[[1470,820],[1530,820],[1530,760],[1470,760],[1410,760],[1410,820],[1470,820]],routeIndex:0,targetX:1530,targetY:820,doorX:1470,doorY:820,hidden:false,insideTimer:0,visits:0},
+ {x:535,y:390,name:'Evelyn',role:'Moradora',shirt:'#9b6b83',hair:'#5b392e',skin:'#d9a27c',lines:['Você voltou para Cedar Falls? Faz bastante tempo que não te vejo por aqui.','A cidade parece igual, mas algumas coisas mudaram. Você vai perceber.'],walkSpeed:43,wait:1,phase:0,dir:'down',route:[[420,470],[520,470],[520,610],[760,610],[760,470],[520,470]],routeIndex:0,targetX:520,targetY:470,doorX:420,doorY:470,hidden:false,insideTimer:0,visits:0},
+ {x:865,y:700,name:'Thomas',role:'Mecânico',shirt:'#526878',hair:'#b68a55',skin:'#c58f6d',lines:['O carro está fazendo um barulho estranho? Hoje não estou trabalhando na oficina.','Se precisar de ajuda para encontrar alguém na cidade, pergunte por aí.'],walkSpeed:40,wait:2,phase:0,dir:'left',route:[[900,610],[980,610],[980,720],[1510,720],[1510,930],[1510,720],[980,720],[980,610]],routeIndex:0,targetX:980,targetY:610,doorX:900,doorY:610,hidden:false,insideTimer:0,visits:0},
+ {x:1470,y:820,name:'June',role:'Estudante',shirt:'#6b805d',hair:'#30251f',skin:'#e0b18d',lines:['A biblioteca guarda jornais antigos. Às vezes, as notícias mais interessantes estão esquecidas.','Meu avô diz que Cedar Falls já teve dias bem esquisitos.'],walkSpeed:44,wait:.7,phase:0,dir:'down',route:[[1190,300],[1190,410],[1320,410],[1320,790],[1450,790],[1450,1100],[1900,1100],[1450,1100],[1450,790],[1320,790],[1320,410],[1190,410]],routeIndex:0,targetX:1190,targetY:410,doorX:1190,doorY:300,hidden:false,insideTimer:0,visits:0},
 ];
 const rectsOverlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 for(let i=0;i<buildings.length;i++){
