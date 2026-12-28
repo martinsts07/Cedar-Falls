@@ -210,8 +210,7 @@ function updateNPCs(dt){
   const test={x:tx,y:ty,w:16,h:25};
   const onRoad=roadDistance(tx,ty)<10;
   const hitsBuilding=solids.some(b=>overlaps(test,b));
-  const hitsNpc=npcs.some(o=>o!==n&&!o.hidden&&Math.hypot(tx-o.x,ty-o.y)<22);
-  if(onRoad&&!hitsBuilding&&!hitsNpc){
+  if(onRoad&&!hitsBuilding){
    n.x=tx;n.y=ty;n.dir=vx?(vx<0?'left':'right'):(vy<0?'up':'down');
   }else{
    // Aguarda o outro morador liberar o trecho; não pula waypoint nem desvia pelo gramado.
