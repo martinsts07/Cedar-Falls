@@ -74,7 +74,7 @@ const buildings=[
  {x:790,y:160,w:150,h:145,c:'#a8a987',name:'CASA',roof:'#5d5948',style:0},
  {x:1260,y:120,w:180,h:155,c:'#bd866b',name:'CASA',roof:'#754c43',style:1},
  {x:1580,y:100,w:170,h:150,c:'#c6b18b',name:'CASA',roof:'#6a5145',style:0},
- {x:250,y:540,w:190,h:160,c:'#b7a17b',name:'BIBLIOTECA',roof:'#566b65',style:2},
+ {x:250,y:510,w:190,h:160,c:'#b7a17b',name:'BIBLIOTECA',roof:'#566b65',style:2},
  {x:690,y:420,w:150,h:135,c:'#c7a47a',name:'PADARIA',roof:'#895b48',style:2},
  {x:1000,y:420,w:155,h:140,c:'#a6b0a0',name:'FARMÁCIA',roof:'#62756c',style:2},
  {x:1365,y:520,w:175,h:145,c:'#b8a27e',name:'LOJA',roof:'#665c4c',style:2},
@@ -83,7 +83,7 @@ const buildings=[
  {x:760,y:1110,w:170,h:150,c:'#c2a27c',name:'CASA',roof:'#765448',style:1},
  {x:1190,y:1040,w:160,h:150,c:'#b77c61',name:'CASA',roof:'#704c42',style:0},
  {x:1510,y:1190,w:180,h:150,c:'#c6b28b',name:'CASA',roof:'#625b4b',style:1},
- {x:1034,y:850,w:185,h:155,c:'#9e806e',name:'DINER',roof:'#5b5550',style:2}
+ {x:1355,y:1080,w:185,h:155,c:'#9e806e',name:'DINER',roof:'#5b5550',style:2}
 ];
 const trees=[[80,250],[360,180],[650,250],[1020,170],[1510,160],[1800,500],[110,720],[550,430],[900,390],[1190,360],[1770,1010],[100,1150],[650,930],[1030,1200],[1410,900],[1810,1300],[520,1300],[90,900]];
 const bushes=[[120,330],[360,350],[620,180],[980,280],[1160,200],[1480,330],[1800,430],[180,500],[530,700],[850,650],[1200,680],[1550,650],[1810,820],[230,950],[590,1080],[1000,1030],[1380,1150],[1740,1210]];
@@ -95,9 +95,9 @@ for(let i=0;i<190;i++){
  if(!nearBuilding)grassTufts.push([gx,gy]);
 }
 const npcs=[
- {x:350,y:700,name:'Evelyn',role:'Moradora',shirt:'#9b6b83',hair:'#5b392e',skin:'#d9a27c',lines:['Você voltou para Cedar Falls? Faz bastante tempo que não te vejo por aqui.','A cidade parece igual, mas algumas coisas mudaram. Você vai perceber.'],walkSpeed:43,wait:1,phase:0,dir:'down',route:[[350,700],[350,715],[350,760],[500,760],[900,760],[900,360],[500,360],[500,760],[350,760],[350,715],[350,700]],routeIndex:0,targetX:350,targetY:715,doorX:350,doorY:700,hidden:false,insideTimer:0,visits:0},
- {x:1132,y:1005,name:'Thomas',role:'Mecânico',shirt:'#526878',hair:'#b68a55',skin:'#c58f6d',lines:['O carro está fazendo um barulho estranho? Hoje não estou trabalhando na oficina.','Se precisar de ajuda para encontrar alguém na cidade, pergunte por aí.'],walkSpeed:40,wait:2,phase:0,dir:'left',route:[[1132,1005],[1132,1020],[1132,760],[900,760],[900,360],[1250,360],[1250,760],[1132,760],[1132,1020],[1132,1005]],routeIndex:0,targetX:1132,targetY:1020,doorX:1132,doorY:1005,hidden:false,insideTimer:0,visits:0},
- {x:1690,y:630,name:'June',role:'Estudante',shirt:'#6b805d',hair:'#30251f',skin:'#e0b18d',lines:['A biblioteca guarda jornais antigos. Às vezes, as notícias mais interessantes estão esquecidas.','Meu avô diz que Cedar Falls já teve dias bem esquisitos.'],walkSpeed:44,wait:.7,phase:0,dir:'down',route:[[1690,630],[1690,650],[1690,760],[1250,760],[1250,360],[900,360],[900,760],[1250,760],[1690,760],[1690,650],[1690,630]],routeIndex:0,targetX:1690,targetY:650,doorX:1690,doorY:630,hidden:false,insideTimer:0,visits:0},
+ {x:351,y:694,name:'Evelyn',role:'Moradora',shirt:'#9b6b83',hair:'#5b392e',skin:'#d9a27c',lines:['Você voltou para Cedar Falls? Faz bastante tempo que não te vejo por aqui.','A cidade parece igual, mas algumas coisas mudaram. Você vai perceber.'],walkSpeed:43,wait:1,phase:0,dir:'down',route:[[351,694],[351,760],[500,760],[900,760],[900,360],[500,360],[500,760],[351,760],[351,694]],routeIndex:0,targetX:351,targetY:760,doorX:351,doorY:694,hidden:false,insideTimer:0,visits:0},
+ {x:1454,y:1259,name:'Thomas',role:'Mecânico',shirt:'#526878',hair:'#b68a55',skin:'#c58f6d',lines:['O carro está fazendo um barulho estranho? Hoje não estou trabalhando na oficina.','Se precisar de ajuda para encontrar alguém na cidade, pergunte por aí.'],walkSpeed:40,wait:2,phase:0,dir:'left',route:[[1454,1259],[1454,1400],[1132,1400],[1132,760],[1250,760],[1250,360],[900,360],[900,760],[1132,760],[1132,1400],[1454,1400],[1454,1259]],routeIndex:0,targetX:1454,targetY:1400,doorX:1454,doorY:1259,hidden:false,insideTimer:0,visits:0},
+ {x:1690,y:654,name:'June',role:'Estudante',shirt:'#6b805d',hair:'#30251f',skin:'#e0b18d',lines:['A biblioteca guarda jornais antigos. Às vezes, as notícias mais interessantes estão esquecidas.','Meu avô diz que Cedar Falls já teve dias bem esquisitos.'],walkSpeed:44,wait:.7,phase:0,dir:'down',route:[[1690,654],[1690,760],[1250,760],[900,760],[900,360],[1250,360],[1250,760],[1690,760],[1690,654]],routeIndex:0,targetX:1690,targetY:760,doorX:1690,doorY:654,hidden:false,insideTimer:0,visits:0},
 ];
 const rectsOverlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 for(let i=0;i<buildings.length;i++){
@@ -112,10 +112,11 @@ const roadRoutes=[
  [[500,360],[500,760]],[[900,360],[900,760]],[[1250,360],[1250,760]],
  [[225,360],[225,315]],[[517,360],[517,265]],[[865,360],[865,305]],
  [[1350,360],[1350,275]],[[1665,360],[1665,250]],
- [[350,760],[350,715]],[[765,760],[765,570]],[[1077,760],[1077,575]],
- [[1452,760],[1452,685]],[[1690,760],[1690,630]],
+ [[351,760],[351,694]],[[765,760],[765,570]],[[1077,760],[1077,575]],
+ [[1452,760],[1452,685]],[[1690,760],[1690,654]],
  [[1132,760],[1132,1400]],[[442,1400],[442,1195]],
- [[845,1400],[845,1275]],[[1270,1400],[1270,1205]],[[1600,1400],[1600,1355]]
+ [[845,1400],[845,1275]],[[1270,1400],[1270,1205]],[[1600,1400],[1600,1355]],
+ [[1454,1400],[1454,1259]]
 ];
 const pathSegments=roadRoutes.flatMap(route=>route.slice(1).map((point,i)=>[route[i],point]));
 function nearPath(x,y){
