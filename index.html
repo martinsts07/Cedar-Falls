@@ -118,7 +118,7 @@ const pathSegments=[
 function nearPath(x,y){
  return pathSegments.some(([a,b])=>{
   const dx=b[0]-a[0],dy=b[1]-a[1],len=dx*dx+dy*dy;
-  const t=len?clamp(((x-a[0])*dx+(y-a[1])*dy)/len,0,1):0;
+  const t=len?Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/len)):0;
   return Math.hypot(x-(a[0]+t*dx),y-(a[1]+t*dy))<49;
  });
 }
