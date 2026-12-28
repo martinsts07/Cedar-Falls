@@ -233,14 +233,6 @@ function drawBuilding(b){
   win(x+20,wy,34,37);win(x+w-54,wy,34,37);
   door(center-19,bottom-58);
  }
- // Variação L: pequeno volume perpendicular integrado à mesma casa.
- if(b.kind==='lhouse'){
-  poly([[x+8,frontTop+8],[x+76,frontTop+8],[x+76,bottom-8],[x+8,bottom-8]],shade(wall,-13),'#78583d');
-  rect(x+14,frontTop+14,56,bottom-frontTop-29,wall);
-  win(x+20,frontTop+29,28,31);
-  // Telhado secundário mais baixo, formando a planta em L.
-  poly([[x-7,frontTop+15],[x+18,frontTop-10],[x+91,frontTop-10],[x+105,frontTop+15],[x+91,frontTop+22],[x-2,frontTop+22]],shade(roof,8),'#594234');
- }
  // Pequenos detalhes de acabamento e sombra sob o beiral.
  line([[x-5,eave+10],[x+w+side+5,eave+12]],'#f0cf91',2);
  ctx.restore();
