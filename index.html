@@ -4,118 +4,187 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#100d20"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<meta name="description" content="Cedar Falls, 1994 — uma aventura cinematográfica de mistério e investigação.">
-<title>Cedar Falls — 1994 | Protótipo 0.6.0</title>
+<meta name="description" content="Cedar Falls, 1994 — uma aventura de mistério e investigação em cenários independentes.">
+<title>Cedar Falls — 1994 | Versão 0.7.0</title>
 <style>
-*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090814;font-family:Georgia,serif;touch-action:none;color:#f5e9dc}
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090814;color:#f4e9e0;font-family:Georgia,serif;touch-action:none}
 #game{width:100vw;height:100dvh;display:block;image-rendering:pixelated}
 #hud{position:fixed;inset:0;pointer-events:none}
-#brand{position:absolute;top:15px;left:18px;font:700 12px system-ui;letter-spacing:3px;color:#e8d9ef;text-shadow:0 0 14px #d48aff}
-#chapter{position:absolute;top:39px;left:18px;font:11px system-ui;letter-spacing:2px;color:#b9a7ca}
-#objective{position:absolute;top:15px;right:17px;text-align:right;font:12px/1.5 system-ui;color:#e8dced;background:#171225b8;border-right:2px solid #d78aff;padding:8px 12px;max-width:220px}
-#hint{position:absolute;left:50%;top:16px;transform:translateX(-50%);font:11px system-ui;letter-spacing:1px;color:#d5c4e0;background:#100d20a8;padding:7px 12px;border-radius:20px}
-#dialog{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:min(92vw,650px);padding:15px 18px;background:linear-gradient(120deg,#171225f5,#25182ef5);border:1px solid #a96bd4;border-left:4px solid #d68aff;box-shadow:0 10px 40px #0009;display:none;pointer-events:auto;font:14px/1.5 system-ui}
-#speaker{font-weight:800;color:#e6b7ff;font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:5px}
+#brand{position:absolute;top:12px;left:15px;font:800 11px system-ui;letter-spacing:2.8px;color:#f0dff7;text-shadow:0 0 14px #d78cff}
+#chapter{position:absolute;top:32px;left:15px;font:10px system-ui;letter-spacing:1.7px;color:#c4b1d0}
+#objective{position:absolute;right:12px;top:12px;max-width:230px;padding:8px 11px;background:#100d20c9;border-right:2px solid #d58aff;text-align:right;font:10px/1.45 system-ui;color:#e7d8ec}
+#objective strong{font-size:9px;letter-spacing:1.5px;color:#dba9f4}
+#sceneTag{position:absolute;top:69px;left:15px;font:9px system-ui;letter-spacing:1.8px;color:#a998b6}
+#hint{position:absolute;top:12px;left:50%;transform:translateX(-50%);padding:6px 12px;border-radius:18px;background:#100d20a8;color:#d8c9e2;font:9px system-ui;letter-spacing:1px;white-space:nowrap}
+#dialog{display:none;pointer-events:auto;position:absolute;left:50%;bottom:15px;transform:translateX(-50%);width:min(92vw,650px);padding:13px 16px;background:linear-gradient(120deg,#171225f5,#25182ef5);border:1px solid #a96bd4;border-left:4px solid #d68aff;box-shadow:0 10px 40px #0009;font:13px/1.5 system-ui}
+#speaker{font-weight:800;color:#e6b7ff;font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-bottom:5px}
 #line{color:#f4eaf4}
-#close{display:block;margin:12px 0 0 auto;border:1px solid #c88ce7;background:#55336b;color:white;padding:7px 17px;border-radius:3px;font-weight:700}
-#controls{position:fixed;inset:auto 0 15px;display:flex;justify-content:space-between;align-items:end;padding:0 17px;pointer-events:none}
-.pad{display:grid;grid-template-columns:46px 46px 46px;grid-template-rows:42px 42px 42px;gap:3px;pointer-events:auto}
-.ctrl{border:1px solid #d9b7e877;background:#160f28cc;color:#f8eaff;border-radius:10px;font:700 19px system-ui;touch-action:none}
+#close{display:block;margin:9px 0 0 auto;border:1px solid #c88ce7;background:#55336b;color:white;padding:7px 16px;border-radius:3px;font-size:10px;font-weight:700;letter-spacing:1px}
+#controls{position:fixed;inset:auto 0 12px;display:flex;justify-content:space-between;align-items:end;padding:0 14px;pointer-events:none}
+.pad{display:grid;grid-template-columns:43px 43px 43px;grid-template-rows:39px 39px 39px;gap:3px;pointer-events:auto}
+.ctrl{border:1px solid #d9b7e877;background:#160f28d9;color:#f8eaff;border-radius:9px;font:700 17px system-ui;touch-action:none}
 .ctrl:active{background:#76458c}
 .up{grid-column:2}.left{grid-column:1;grid-row:2}.down{grid-column:2;grid-row:2}.right{grid-column:3;grid-row:2}
-#act{width:78px;height:56px;border-radius:50%;font:700 10px system-ui;letter-spacing:1px;pointer-events:auto}
-@media(min-width:850px){#controls{padding:0 28px 22px}.pad{transform:scale(1.08);transform-origin:bottom left}}
+#act{width:74px;height:53px;border-radius:50%;font:700 9px system-ui;letter-spacing:1px;pointer-events:auto}
+#fade{position:fixed;inset:0;background:#080611;opacity:0;pointer-events:none;transition:opacity .28s}
+@media(min-width:850px){#controls{padding:0 24px 18px}.pad{transform:scale(1.08);transform-origin:bottom left}}
 </style></head>
 <body>
 <canvas id="game"></canvas>
-<div id="hud"><div id="brand">CEDAR FALLS <span style="color:#d88bff">• 1994 • 0.6.0</span></div><div id="chapter">CAPÍTULO 01 — A VOLTA</div><div id="hint">EXPLORE • OBSERVE • INVESTIGUE</div><div id="objective">OBJETIVO<br><span id="goal">Encontre a entrada do motel.</span></div>
-<div id="dialog"><div id="speaker">Cedar Falls</div><div id="line"></div><button id="close">CONTINUAR</button></div></div>
+<div id="hud">
+ <div id="brand">CEDAR FALLS <span style="color:#d88bff">• 1994 • 0.7.0</span></div>
+ <div id="chapter">CAPÍTULO 01 — A VOLTA</div>
+ <div id="sceneTag">CENÁRIO 01 / CHEGADA</div>
+ <div id="hint">EXPLORE • OBSERVE • INVESTIGUE</div>
+ <div id="objective"><strong>OBJETIVO ATUAL</strong><br><span id="goal">Encontre a recepção do motel.</span></div>
+ <div id="dialog"><div id="speaker">Cedar Falls</div><div id="line"></div><button id="close">CONTINUAR</button></div>
+</div>
 <div id="controls"><div class="pad"><button class="ctrl up" data-dir="up">▲</button><button class="ctrl left" data-dir="left">◀</button><button class="ctrl down" data-dir="down">▼</button><button class="ctrl right" data-dir="right">▶</button></div><button class="ctrl" id="act">INTERAGIR</button></div>
+<div id="fade"></div>
 <script>
 (()=> {
-const c=document.getElementById('game'),g=c.getContext('2d'),goal=document.getElementById('goal'),dialog=document.getElementById('dialog'),speaker=document.getElementById('speaker'),line=document.getElementById('line');
-let W=960,H=540,dpr=1,cam=0,last=performance.now(),dialogue=null,step=0;
-const worldW=1900,ground=405,keys={left:false,right:false,up:false,down:false};
-const player={x:270,y:ground,w:22,h:48,speed:185,face:1,walk:0};
-const objects=[
- {x:1120,y:ground-8,r:85,name:'Entrada do motel',kind:'motel',text:'O letreiro diz MOTEL — VAGAS. A recepção ainda está aberta. Você decide passar a noite antes de procurar a casa dos seus pais pela manhã.'},
- {x:650,y:ground-5,r:70,name:'Telefone público',kind:'phone',text:'O telefone público está quase sem iluminação. Você tenta ligar para a casa dos seus pais, mas ninguém atende. O silêncio do outro lado parece ainda mais estranho naquela noite.'},
- {x:1510,y:ground-5,r:72,name:'Carro abandonado',kind:'car',text:'Um sedã antigo está parado perto da cerca. Há poeira no vidro e um jornal dobrado no banco. A data na capa é de cinco meses atrás.'},
- {x:320,y:ground-5,r:65,name:'Placa de Cedar Falls',kind:'sign',text:'CEDAR FALLS — população 4.812. A placa está gasta pelo tempo. Depois de nove anos longe, você finalmente voltou.'}
-];
-function resize(){dpr=Math.min(devicePixelRatio||1,2);c.width=Math.floor(innerWidth*dpr);c.height=Math.floor(innerHeight*dpr);W=c.width;H=c.height;g.imageSmoothingEnabled=false}addEventListener('resize',resize);resize();
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
+const goal=$('goal'),chapter=$('chapter'),sceneTag=$('sceneTag'),dialog=$('dialog'),speaker=$('speaker'),line=$('line'),fade=$('fade');
+let W=960,H=540,dpr=1,last=performance.now(),scene='arrival',camera={x:0,y:0},dialogOpen=false,transitioning=false,flags={arrivalSeen:false,phoneChecked:false,registerChecked:false,roomEntered:false},nearby=null;
+const keys={left:false,right:false,up:false,down:false};
+const player={x:170,y:450,w:22,h:42,speed:178,face:1,walk:0};
+const scenes={
+ arrival:{name:'CHEGADA AO MOTEL',id:'CENÁRIO 01 / ESTRADA',w:1280,h:720,spawn:{x:170,y:470},bounds:{x:70,y:310,w:1130,h:300}},
+ lobby:{name:'RECEPÇÃO DO MOTEL',id:'CENÁRIO 02 / INTERIOR',w:1450,h:900,spawn:{x:260,y:640},bounds:{x:90,y:330,w:1270,h:480}},
+ room:{name:'QUARTO 08',id:'CENÁRIO 03 / INTERIOR',w:1100,h:760,spawn:{x:170,y:570},bounds:{x:70,y:340,w:960,h:330}}
+};
+const interactables={
+ arrival:[
+  {x:390,y:510,r:72,name:'Telefone público',text:'O telefone público está quase sem iluminação. Você disca o número da casa dos seus pais. Chamadas longas, nenhum sinal de resposta. O silêncio parece ocupar a rua inteira.',on:()=>flags.phoneChecked=true},
+  {x:780,y:500,r:100,name:'Letreiro do motel',text:'MOTEL — VAGAS. A luz roxa do letreiro falha de tempos em tempos. Você passou nove anos longe de Cedar Falls. Por enquanto, precisa de um lugar para passar a noite.',on:()=>{}},
+  {x:1090,y:520,r:85,name:'Entrada da recepção',text:'A porta de vidro dá para a recepção. Lá dentro, uma luz amarela continua acesa. Você empurra a porta e entra.',go:'lobby'}
+ ],
+ lobby:[
+  {x:280,y:570,r:80,name:'Balcão da recepção',text:'Um sino de metal repousa sobre o balcão. Atrás dele, um quadro guarda chaves numeradas. O lugar parece limpo, mas não há ninguém por perto.',on:()=>flags.registerChecked=true},
+  {x:565,y:465,r:78,name:'Livro de hóspedes',text:'O livro tem páginas amareladas. Uma anotação recente está marcada com caneta azul: um hóspede registrou a entrada há cinco meses, mas o campo de saída ficou vazio. O sobrenome foi borrado.',on:()=>flags.registerChecked=true},
+  {x:925,y:525,r:72,name:'Telefone da recepção',text:'Você tira o telefone do gancho. A linha está muda. Ao lado, um pequeno papel traz o número da delegacia local, escrito à mão.',on:()=>{}},
+  {x:1195,y:575,r:78,name:'Corredor dos quartos',text:'O corredor segue para a ala dos quartos. Uma chave com a etiqueta 08 está separada das demais, sobre uma mesinha.',go:'room'}
+ ],
+ room:[
+  {x:790,y:500,r:85,name:'Criado-mudo',text:'Há um copo de água intocado e um recibo antigo. No verso, alguém escreveu: “Não confie no que a polícia encontrou”. A tinta está desbotada.',on:()=>{}},
+  {x:510,y:470,r:85,name:'Janela',text:'A janela dá para o estacionamento. Do lado de fora, a placa do motel pisca em roxo e rosa. A cidade parece quieta demais.',on:()=>{}},
+  {x:160,y:590,r:78,name:'Porta do quarto',text:'Você volta para a recepção. O corredor parece ainda mais comprido quando não há ninguém nele.',go:'lobby'}
+ ]
+};
+function resize(){dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.floor(innerWidth*dpr);canvas.height=Math.floor(innerHeight*dpr);W=canvas.width;H=canvas.height;ctx.imageSmoothingEnabled=false}addEventListener('resize',resize);resize();
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-function rect(x,y,w,h,col){g.fillStyle=col;g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
-function poly(points,col){g.fillStyle=col;g.beginPath();points.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fill()}
-function glow(x,y,r,col){const a=g.createRadialGradient(x,y,1,x,y,r);a.addColorStop(0,col);a.addColorStop(1,'#00000000');g.fillStyle=a;g.fillRect(x-r,y-r,r*2,r*2)}
-function text(t,x,y,size,color,align='center'){g.textAlign=align;g.font='bold '+size+'px system-ui';g.fillStyle=color;g.fillText(t,x,y)}
-function drawSky(){const gr=g.createLinearGradient(0,0,0,ground+30);gr.addColorStop(0,'#100d24');gr.addColorStop(.55,'#29203e');gr.addColorStop(1,'#60405c');g.fillStyle=gr;g.fillRect(0,0,worldW,ground+30);
- for(let i=0;i<85;i++){let x=(i*173+39)%worldW,y=22+(i*71)%210;rect(x,y,2,2,i%4?'#b8a9d4':'#f6d7ff')}
- // Silhueta distante da floresta e colinas
- poly([[0,310],[120,260],[250,302],[380,245],[520,300],[690,250],[850,290],[1020,235],[1190,292],[1380,245],[1540,300],[1710,252],[1900,290],[1900,420],[0,420]],'#211b35');
- for(let i=0;i<40;i++){let x=i*51-12,h=45+(i*37)%78;poly([[x,365],[x+25,365-h],[x+51,365]],i%3?'#171b2d':'#1c2034')}
+function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function poly(points,color){ctx.fillStyle=color;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill()}
+function glow(x,y,r,color){const a=ctx.createRadialGradient(x,y,1,x,y,r);a.addColorStop(0,color);a.addColorStop(1,'#00000000');ctx.fillStyle=a;ctx.fillRect(x-r,y-r,r*2,r*2)}
+function label(t,x,y,size,color,align='center'){ctx.textAlign=align;ctx.font='bold '+size+'px system-ui';ctx.fillStyle=color;ctx.fillText(t,x,y)}
+function rounded(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+function wallBase(w,h,wall='#393043',floor='#4a4050'){rect(0,0,w,h,wall);rect(0,0,w,18,'#171322');rect(0,18,w,8,'#73536f');rect(0,h*.58,w,h*.42,floor);rect(0,h*.58,w,8,'#272133');
+ for(let x=40;x<w;x+=120){rect(x,24,2,h*.56,'#514354');rect(x+4,24,1,h*.56,'#292334')}
+ for(let x=20;x<w;x+=74)for(let y=h*.62;y<h;y+=54){rect(x,y,45,2,'#69586622');rect(x+15,y+14,26,1,'#231d2b55')}
 }
-function house(x,y,w,h,variant=0){rect(x+8,y+15,w,h,'#171526');poly([[x-10,y+18],[x+w*.48,y-36],[x+w+12,y+18]],'#292035');rect(x,y+18,w,h-18,variant?'#343044':'#302b40');rect(x+9,y+25,w-18,5,'#51445a');
- const cols=['#f4c77d','#eebd78','#ffdc9c'];for(let i=0;i<2;i++){let wx=x+24+i*(w-68);rect(wx,y+48,30,35,'#17182a');rect(wx+3,y+51,24,29,cols[(variant+i)%3]);rect(wx+13,y+51,3,29,'#785d62');rect(wx,y+65,30,3,'#785d62');glow(wx+15,y+65,58,'#f5bd6c26')}
- rect(x+w/2-15,y+h-50,31,50,'#211b2a');rect(x+w/2+8,y+h-25,3,3,'#e8c68a');
+function drawArrival(s){
+ const w=s.w,h=s.h;const sky=ctx.createLinearGradient(0,0,0,440);sky.addColorStop(0,'#111027');sky.addColorStop(1,'#6a465e');ctx.fillStyle=sky;ctx.fillRect(0,0,w,440);
+ for(let i=0;i<80;i++){let x=(i*167+23)%w,y=25+(i*67)%260;rect(x,y,2,2,i%3?'#b9a8d4':'#f4d9ff')}
+ poly([[0,385],[110,320],[230,375],[370,310],[520,370],[690,300],[830,360],[1000,315],[1140,365],[1280,320],[1280,520],[0,520]],'#211a34');
+ // árvores e casas afastadas
+ for(let i=0;i<17;i++){let x=i*83+8;poly([[x,480],[x+25,385-(i*23)%65],[x+50,480]],'#171b2e')}
+ rect(0,500,w,220,'#222033');rect(0,570,w,150,'#111522');rect(0,568,w,4,'#75617d');
+ // calçada e reflexos
+ for(let i=0;i<18;i++){let x=i*78+15;rect(x,535,48,2,'#82708655');rect(x+20,620,32,3,'#8e6b9b33')}
+ // motel exterior
+ rect(700,270,410,245,'#262039');poly([[670,285],[760,220],[1060,220],[1140,285]],'#3c2947');rect(715,285,380,230,'#514052');rect(715,285,380,12,'#9b6b91');
+ for(let i=0;i<4;i++){let x=740+i*88;rect(x,335,62,82,'#18182b');rect(x+4,339,54,74,i%2?'#d5a06c':'#e2b878');rect(x+29,339,4,74,'#765269');rect(x,376,62,4,'#765269');glow(x+30,380,76,'#f2b66b44')}
+ rect(890,410,60,105,'#20172b');rect(900,420,40,95,'#86545b');rect(930,460,4,4,'#f6d69a');
+ rect(790,205,220,54,'#171225');rect(798,212,204,38,'#29183c');label('MOTEL',900,241,28,'#f1b8ff');glow(900,230,130,'#d34bff6a');rect(790,258,220,4,'#d78aff');
+ // poste/telefone
+ rect(340,290,6,275,'#211c2c');rect(320,290,46,6,'#211c2c');rect(330,296,26,4,'#e5a6ff');glow(343,305,110,'#bd5cff35');
+ rect(370,450,34,105,'#202536');rect(375,455,24,42,'#d4b2d9');rect(379,460,16,30,'#241d35');rect(380,505,14,6,'#d9c1e0');label('PHONE',387,443,8,'#e4d1eb');
+ // sedã
+ rect(1050,525,130,34,'#111522');rect(1064,500,91,30,'#272b40');poly([[1070,500],[1090,477],[1138,477],[1153,500]],'#37394c');rect(1084,482,27,14,'#9ba4b7');rect(1116,482,27,14,'#9ba4b7');rect(1062,543,17,18,'#090c14');rect(1151,543,17,18,'#090c14');
 }
-function motel(){const x=930,y=194,w=390,h=212;
- rect(x+14,y+20,w,215,'#111321');poly([[x-18,y+38],[x+35,y-5],[x+w-30,y-5],[x+w+15,y+38]],'#30223e');rect(x,y+35,w,177,'#4a3c51');rect(x+8,y+45,w-16,9,'#8c648a');rect(x+12,y+58,w-24,7,'#30243c');
- for(let i=0;i<5;i++){let wx=x+28+i*70;rect(wx, y+85,49,60,'#17172b');rect(wx+4,y+89,41,52,i%2?'#e6b56f':'#c68b83');rect(wx+22,y+89,4,52,'#75576b');rect(wx,y+113,49,4,'#75576b');glow(wx+25,y+115,68,'#f3b96b38')}
- rect(x+166,y+143,58,69,'#1d182a');rect(x+174,y+151,42,61,'#8c5a54');rect(x+206,y+178,4,4,'#ffd99a');
- // sign and neon
- rect(x+90,y-31,212,39,'#171225');rect(x+96,y-25,200,28,'#2b193e');text('MOTEL',x+196,y-4,23,'#f3b7ff');glow(x+196,y-10,95,'#d84cff66');rect(x+90,y+7,212,4,'#d78aff');
- rect(x-5,y+210,w+25,9,'#1b1726');rect(x+10,y+218,w+10,8,'#5c4554');
+function drawLobby(s){
+ const w=s.w,h=s.h;wallBase(w,h,'#30283b','#514657');
+ // janelas altas à esquerda com noite violeta
+ for(let i=0;i<3;i++){let x=115+i*175;rect(x,92,125,225,'#171629');rect(x+8,100,109,208,'#222039');rect(x+13,106,99,194,'#27243f');rect(x+59,106,4,194,'#75617b');rect(x+13,195,99,4,'#75617b');glow(x+60,190,110,'#a84ee52b')}
+ // cortinas e molduras
+ for(let i=0;i<3;i++){let x=105+i*175;poly([[x,85],[x+25,85],[x+17,325],[x,325]],'#5b3d59');poly([[x+130,85],[x+155,85],[x+155,325],[x+138,325]],'#5b3d59')}
+ // recepção / balcão
+ rect(170,425,480,38,'#201a2b');rect(185,463,450,118,'#644b54');rect(185,463,450,10,'#a17b78');rect(200,475,420,8,'#403142');rect(215,500,390,68,'#72565b');rect(218,500,384,5,'#d1a08a');
+ // sino e livro
+ rect(285,407,23,18,'#c69d70');rect(291,402,11,7,'#e9c58c');rect(430,400,95,9,'#332437');rect(437,390,82,12,'#d2c0a5');rect(444,392,65,2,'#806d6a');
+ // quadro de chaves
+ rect(690,112,205,180,'#1c1827');rect(699,121,187,162,'#76545d');rect(708,130,169,144,'#382b3d');
+ for(let i=0;i<5;i++){let x=722+i*30;for(let j=0;j<3;j++){rect(x,150+j*38,12,5,'#e3c48d');rect(x+5,154+j*38,3,18,'#c69b6f')}}
+ label('ROOM KEYS',793,108,10,'#e4c8dc');
+ // luminárias quentes
+ rect(960,120,5,80,'#292034');rect(925,194,75,8,'#292034');glow(962,204,150,'#f4c47b44');rect(949,199,26,8,'#e7c18c');
+ // sofá, poltrona, mesa e plantas
+ rounded(980,385,220,90,12,'#46364b');rounded(994,395,192,67,8,'#72525d');rect(1004,458,14,42,'#241b2a');rect(1175,458,14,42,'#241b2a');
+ rect(1040,500,120,12,'#302338');rect(1050,512,8,32,'#201927');rect(1144,512,8,32,'#201927');rect(1074,490,48,10,'#c8a27d');
+ // porta corredor
+ rect(1240,290,115,245,'#21192b');rect(1250,300,95,235,'#63444f');rect(1260,310,75,215,'#302538');rect(1314,415,6,6,'#e6c48b');label('ROOMS',1298,275,10,'#e8d4e8');
+ // tapete e luminárias pequenas
+ rect(690,590,470,112,'#463347');rect(705,602,440,88,'#6a4c63');rect(720,616,410,3,'#a77b91');
+ for(let i=0;i<3;i++){let x=90+i*220;rect(x,370,7,75,'#292034');rect(x-23,365,54,7,'#3a2b43');glow(x,378,88,'#f1bf7950')}
+ // planta decorativa
+ rect(1150,515,42,32,'#543c49');for(let i=0;i<6;i++)poly([[1170,515],[1140+i*12,445-(i%3)*12],[1180,510]],'#344d42');
 }
-function drawWorld(){
- drawSky();
- // Casas iluminadas no horizonte e na lateral da estrada
- house(80,260,175,152,0);house(360,279,145,133,1);house(1460,267,190,145,1);house(1690,286,150,126,0);
- // Motel é o centro visual da cena
- motel();
- // Postes e telefone público
- rect(594,210,7,196,'#211c2c');rect(580,208,35,7,'#211c2c');rect(586,215,20,4,'#e5a6ff');glow(596,223,90,'#bd5cff35');
- rect(628,323,38,78,'#202536');rect(633,328,28,31,'#d4b2d9');rect(638,332,18,21,'#241d35');rect(640,366,14,5,'#d9c1e0');rect(642,377,10,18,'#4d5264');text('PHONE',647,316,8,'#d7c2e9');
- // carro parado
- rect(1455,363,132,33,'#121726');rect(1470,345,91,31,'#24283b');poly([[1478,345],[1495,323],[1540,323],[1560,345]],'#32344a');rect(1488,329,26,14,'#a2a6b8');rect(1518,329,27,14,'#a2a6b8');rect(1468,379,17,17,'#0b0e18');rect(1556,379,17,17,'#0b0e18');rect(1460,366,8,7,'#f5c98a');rect(1578,366,8,7,'#f5c98a');
- // chão úmido e faixa de asfalto
- const gr=g.createLinearGradient(0,ground,0,540);gr.addColorStop(0,'#292338');gr.addColorStop(1,'#0e1320');g.fillStyle=gr;g.fillRect(0,ground,worldW,180);
- rect(0,ground+65,worldW,2,'#71617b');rect(0,ground+69,worldW,1,'#3c344b');
- for(let i=0;i<36;i++){let x=i*61+18,y=ground+24+(i*29)%90;rect(x,y,18+(i%4)*7,2,'#8a719255')}
- // poças com reflexo roxo e dourado
- for(let i=0;i<13;i++){let x=90+i*143,y=ground+92+(i*17)%48;g.fillStyle='#806b9b33';g.beginPath();g.ellipse(x,y,24+(i%3)*9,3,0,0,Math.PI*2);g.fill()}
- // poste de luz distante
- rect(1770,200,5,206,'#171827');rect(1750,198,45,5,'#242138');glow(1774,210,120,'#d1a3ff22');
- // iluminação local noturna
- glow(1120,260,260,'#bc55e833');glow(1120,390,230,'#a84ed322');glow(1480,345,150,'#f1b36c19');
+function drawRoom(s){
+ const w=s.w,h=s.h;wallBase(w,h,'#342b3b','#4a414b');
+ // janela com luz neon
+ rect(610,90,300,260,'#161528');rect(624,104,272,232,'#22213c');rect(755,104,5,232,'#75617b');rect(624,215,272,5,'#75617b');
+ // cidade noturna no exterior
+ for(let i=0;i<8;i++){let x=635+i*33,hh=40+(i*29)%90;rect(x,300-hh,22,hh,'#18182b');for(let j=0;j<3;j++)rect(x+5,270-hh+j*16,4,4,'#e2b16c')}
+ glow(760,220,160,'#b04ce64a');
+ // cortinas
+ poly([[590,80],[650,80],[635,355],[590,355]],'#62405c');poly([[870,80],[930,80],[930,355],[885,355]],'#62405c');
+ // cama
+ rect(160,370,350,190,'#282135');rect(145,350,380,58,'#8b6677');rect(155,395,360,165,'#b59aa0');rect(165,405,340,145,'#776278');rect(175,410,150,55,'#d5c1b4');rect(345,410,150,55,'#d5c1b4');rect(170,475,330,70,'#5a465e');rect(165,550,340,18,'#392a3d');
+ // cabeceira
+ rect(145,330,380,24,'#573e50');rect(155,310,360,20,'#8a6878');
+ // criado mudo, abajur, recibo
+ rect(540,405,120,95,'#4a3448');rect(550,415,100,10,'#8b6475');rect(560,426,80,60,'#634657');rect(590,385,22,20,'#d4b07d');rect(584,379,34,8,'#e6c18b');glow(601,390,75,'#efc27a50');
+ rect(575,405,36,3,'#e2d5bd');
+ // armário e porta
+ rect(940,205,120,300,'#241d2e');rect(950,215,100,280,'#76505b');rect(998,215,4,280,'#35283a');rect(1035,350,6,6,'#e8c38d');
+ // tapete e cadeira
+ rect(520,580,360,100,'#4a354c');rect(540,595,320,72,'#76536d');rect(550,605,300,3,'#a17b91');
+ rect(780,440,95,90,'#3e3045');rect(790,450,75,70,'#795b6d');rect(795,520,8,35,'#2c2234');rect(860,520,8,35,'#2c2234');
 }
 function drawPlayer(){
- const x=player.x,y=player.y,walk=Math.floor(player.walk*10)%2?2:0;
- // sombra e silhueta com roupa escura
- g.fillStyle='#05060bb0';g.beginPath();g.ellipse(x,y+2,17,5,0,0,Math.PI*2);g.fill();
- rect(x-9,y-37,18,24,'#171824');rect(x-11,y-34,4,17,'#202232');rect(x+7,y-34,4,17,'#202232');
- rect(x-8,y-14+walk,7,14-walk,'#151722');rect(x+1,y-14-walk,7,14+walk,'#151722');
- rect(x-9,y-1+walk,8,4,'#090b12');rect(x+1,y-1-walk,9,4,'#090b12');
- rect(x-7,y-53,14,17,'#b98268');rect(x-9,y-58,18,8,'#17131b');rect(x-9,y-51,4,10,'#211922');rect(x+5,y-51,4,10,'#211922');
- rect(x-5+(player.face<0?-1:1),y-47,2,2,'#17131b');
+ const x=player.x,y=player.y,step=Math.floor(player.walk*9)%2?2:0;
+ ctx.fillStyle='#05060b99';ctx.beginPath();ctx.ellipse(x,y+2,17,5,0,0,Math.PI*2);ctx.fill();
+ // corpo jaqueta, braços, pernas
+ rect(x-9,y-37,18,25,'#171824');rect(x-12,y-34,4,18,'#252333');rect(x+8,y-34,4,18,'#252333');
+ rect(x-8,y-14+step,7,14-step,'#151722');rect(x+1,y-14-step,7,14+step,'#151722');rect(x-9,y-1+step,9,4,'#090b12');rect(x+1,y-1-step,9,4,'#090b12');
+ rect(x-7,y-53,14,17,'#b98268');rect(x-9,y-58,18,8,'#17131b');rect(x-9,y-51,4,10,'#211922');rect(x+5,y-51,4,10,'#211922');rect(x+(player.face<0?-5:3),y-47,2,2,'#17131b');
 }
-function draw(){const s=Math.min(W/960,H/540);const vw=960/s;cam=clamp(player.x-vw*.46,0,worldW-vw);g.setTransform(1,0,0,1,0,0);g.fillStyle='#090814';g.fillRect(0,0,W,H);g.setTransform(s,0,0,s,-cam*s,0);drawWorld();drawPlayer();
- // vinheta cinematográfica
- g.setTransform(s,0,0,s,0,0);const v=g.createRadialGradient(480,260,130,480,260,620);v.addColorStop(0,'#00000000');v.addColorStop(1,'#05040d99');g.fillStyle=v;g.fillRect(0,0,960,540);
+function drawScene(){
+ const s=scenes[scene],scale=Math.min(W/960,H/540),viewW=960/scale,viewH=540/scale;
+ camera.x=clamp(player.x-viewW*.48,0,s.w-viewW);camera.y=clamp(player.y-viewH*.60,0,s.h-viewH);
+ ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#090814';ctx.fillRect(0,0,W,H);ctx.setTransform(scale,0,0,scale,-camera.x*scale,-camera.y*scale);
+ if(scene==='arrival')drawArrival(s);else if(scene==='lobby')drawLobby(s);else drawRoom(s);
+ // sombra suave nas bordas do cenário
+ drawPlayer();
+ // indicador discreto sobre o ponto próximo
+ const list=interactables[scene];nearby=null;let best=1e9;
+ for(const o of list){let d=Math.hypot(player.x-o.x,player.y-o.y);if(d<o.r&&d<best){best=d;nearby=o}}
+ if(nearby&&!dialogOpen){ctx.strokeStyle='#e5b4ff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(nearby.x,nearby.y-66,9,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#f1c8ff';ctx.beginPath();ctx.arc(nearby.x,nearby.y-66,2,0,Math.PI*2);ctx.fill()}
+ ctx.setTransform(scale,0,0,scale,0,0);const v=ctx.createRadialGradient(480,260,140,480,260,620);v.addColorStop(0,'#00000000');v.addColorStop(1,'#05040d66');ctx.fillStyle=v;ctx.fillRect(0,0,960,540);
 }
-function show(title,msg){speaker.textContent=title;line.textContent=msg;dialog.style.display='block';}
-function interact(){if(dialog.style.display==='block'){advance();return}
- let near=objects.map(o=>({o,d:Math.hypot(player.x-o.x,player.y-o.y)})).sort((a,b)=>a.d-b.d)[0];
- if(near&&near.d<near.o.r){show(near.o.name,near.o.text);if(near.o.kind==='motel'&&step===0){step=1;goal.textContent='Entre no motel e descanse. Amanhã começa a investigação.'}return}
- show('Cedar Falls','O vento frio atravessa o estacionamento. As luzes da cidade parecem familiares, mas você não sabe mais se ainda pertence a este lugar.');
-}
-function advance(){dialog.style.display='none';if(step===1&&player.x>980&&player.x<1350){step=2;goal.textContent='Amanhecerá em breve. Continue explorando o local.'}}
-document.getElementById('act').onclick=interact;document.getElementById('close').onclick=advance;
+function showDialog(title,msg){speaker.textContent=title;line.textContent=msg;dialog.style.display='block';dialogOpen=true}
+function hideDialog(){dialog.style.display='none';dialogOpen=false}
+function updateUI(){chapter.textContent=scene==='arrival'?'CAPÍTULO 01 — A VOLTA':scene==='lobby'?'CAPÍTULO 01 — UMA NOITE EM CEDAR FALLS':'CAPÍTULO 01 — QUARTO 08';sceneTag.textContent=scenes[scene].id+' • '+scenes[scene].name}
+function changeScene(next){if(transitioning||!scenes[next])return;transitioning=true;fade.style.opacity='1';setTimeout(()=>{scene=next;player.x=scenes[next].spawn.x;player.y=scenes[next].spawn.y;keys.left=keys.right=keys.up=keys.down=false;updateUI();if(next==='lobby'){goal.textContent='Observe a recepção e descubra quem esteve aqui.';showDialog('Recepção do motel','A porta fecha atrás de você. O ar cheira a café antigo e madeira encerada. Há um livro de hóspedes sobre o balcão, um quadro de chaves e um corredor ao fundo.')}else if(next==='room'){flags.roomEntered=true;goal.textContent='Investigue o quarto 08.';showDialog('Quarto 08','A chave estava separada no balcão. O quarto parece ter sido arrumado às pressas. Há alguns objetos que merecem atenção.')}else{goal.textContent='Explore a chegada ao motel.';showDialog('Cedar Falls, 1994','Nove anos longe. Cinco meses desde o desaparecimento dos seus pais. A polícia encerrou as buscas sem encontrar respostas. Você não veio para aceitar isso.')}fade.style.opacity='0';setTimeout(()=>transitioning=false,320)},280)}
+function interact(){if(dialogOpen){hideDialog();return}if(nearby){if(nearby.on)nearby.on();if(nearby.go){let dest=nearby.go;showDialog(nearby.name,nearby.text);$('close').onclick=()=>{hideDialog();changeScene(dest)};return}showDialog(nearby.name,nearby.text);return}showDialog(scenes[scene].name,'Você observa o ambiente. Cada detalhe pode importar, mas nada chama sua atenção agora.')}
+$('close').onclick=hideDialog;$('act').onclick=interact;
 document.querySelectorAll('[data-dir]').forEach(b=>{let d=b.dataset.dir;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[d]=true;b.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>keys[d]=false))});
-const km={ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right',ArrowUp:'up',w:'up',ArrowDown:'down',s:'down'};
-addEventListener('keydown',e=>{if(km[e.key]){keys[km[e.key]]=true;e.preventDefault()}if(e.key===' '||e.key==='Enter')interact()});addEventListener('keyup',e=>{if(km[e.key])keys[km[e.key]]=false});
-function frame(now){let dt=Math.min((now-last)/1000,.04);last=now;if(dialog.style.display!=='block'){let dx=(keys.right?1:0)-(keys.left?1:0),dy=(keys.down?1:0)-(keys.up?1:0);if(dx){player.x=clamp(player.x+dx*player.speed*dt,20,worldW-20);player.face=dx}if(dy)player.y=clamp(player.y+dy*player.speed*dt,ground-5,ground+90);player.walk+=Math.abs(dx)+Math.abs(dy)?dt:0}draw();requestAnimationFrame(frame)}
-requestAnimationFrame(frame);document.addEventListener('contextmenu',e=>e.preventDefault());
+const keymap={ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right',ArrowUp:'up',w:'up',ArrowDown:'down',s:'down'};
+addEventListener('keydown',e=>{if(keymap[e.key]){keys[keymap[e.key]]=true;e.preventDefault()}if(e.key===' '||e.key==='Enter'){e.preventDefault();interact()}});addEventListener('keyup',e=>{if(keymap[e.key])keys[keymap[e.key]]=false});
+function frame(now){let dt=Math.min((now-last)/1000,.04);last=now;if(!dialogOpen&&!transitioning){let dx=(keys.right?1:0)-(keys.left?1:0),dy=(keys.down?1:0)-(keys.up?1:0);let len=Math.hypot(dx,dy)||1;dx/=len;dy/=len;let b=scenes[scene].bounds;player.x=clamp(player.x+dx*player.speed*dt,b.x,b.x+b.w);player.y=clamp(player.y+dy*player.speed*dt,b.y,b.y+b.h);if(dx)player.face=dx;if(dx||dy)player.walk+=dt*1.5}drawScene();requestAnimationFrame(frame)}
+updateUI();showDialog('Cedar Falls, 1994','Você voltou à cidade depois de receber uma ligação dizendo que seus pais desapareceram. A polícia procurou por meses, mas encerrou o caso sem encontrá-los. Esta noite, você chegou ao motel. Amanhã começa a investigação.');requestAnimationFrame(frame);
+document.addEventListener('contextmenu',e=>e.preventDefault());
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 })();
 </script></body></html>
