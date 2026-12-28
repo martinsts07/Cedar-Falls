@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="96" fill="#17231d"/>
+<path d="M72 340 160 230l60 70 62-100 158 140v82H72z" fill="#526f55"/>
+<path d="m72 340 88-110 60 70 62-100 158 140" fill="none" stroke="#d8c49a" stroke-width="14" stroke-linejoin="round"/>
+<path d="M190 410V300h132v110" fill="#a96f55" stroke="#f0d7a7" stroke-width="12"/>
+<path d="m176 304 80-66 80 66" fill="#754b42" stroke="#f0d7a7" stroke-width="12" stroke-linejoin="round"/>
+<rect x="244" y="350" width="30" height="60" fill="#e5c98d"/>
+<text x="256" y="465" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="700" letter-spacing="6" fill="#f5e9cb">CEDAR</text>
+</svg>
