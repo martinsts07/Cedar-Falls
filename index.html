@@ -10,7 +10,7 @@
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <meta name="description" content="Cedar Falls, 1994 — um RPG de mistério em pixel art.">
 
-<title>Cedar Falls — 1994 | 0.2.2</title>
+<title>Cedar Falls — 1994 | 0.2.3</title>
 <style>
 :root{color-scheme:dark;--cream:#f5e9cb;--panel:#263b2feF}
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111a16;font-family:system-ui,Arial,sans-serif;touch-action:none}
@@ -31,8 +31,8 @@
 
 #dialog{align-items:center;gap:12px;min-height:128px}
 #dialog[style*="display: none"]{display:none!important}
-#portrait{width:82px;height:96px;flex:0 0 82px;background:#344b45;border:2px solid #d6c49d;border-radius:5px;display:flex;align-items:center;justify-content:center}
-#face{width:72px;height:84px;image-rendering:pixelated}
+#portrait{width:112px;height:128px;flex:0 0 112px;background:#344b45;border:2px solid #d6c49d;border-radius:5px;display:flex;align-items:center;justify-content:center}
+#face{width:104px;height:116px;image-rendering:pixelated}
 #dialogText{flex:1;min-width:0}
 #dialogText strong{font-size:15px}
 #dialogText span{font-size:14px}
@@ -44,10 +44,10 @@
 <body>
 <canvas id="game" aria-label="Jogo Cedar Falls 1994"></canvas>
 <div id="hud">
- <div id="brand">CEDAR FALLS <span style="color:#e5c98d">• 1994 • 0.2.2</span></div>
+ <div id="brand">CEDAR FALLS <span style="color:#e5c98d">• 1994 • 0.2.3</span></div>
  <div id="tip">Explore os caminhos de Cedar Falls e conheça seus moradores.</div>
  <div id="dialog">
- <div id="portrait" aria-hidden="true"><canvas id="face" width="96" height="112"></canvas></div>
+ <div id="portrait" aria-hidden="true"><canvas id="face" width="144" height="160"></canvas></div>
  <div id="dialogText"><strong id="speaker">Cedar Falls</strong><span id="line"></span><br><button id="close">Continuar</button></div>
 </div>
 </div>
@@ -164,7 +164,10 @@ function updateNPCs(dt){
  for(const n of npcs){
   n.phase+=dt;
   if(n.wait>0){n.wait-=dt;continue;}
-  let dx=n.targetX-n.x,dy=n.targetY-n.y,d=Math.hypot(dx,dy);
+  let dx=n.targetX-n.x,dy=n.targetY-n.y;
+  // NPCs percorrem um eixo por vez: sem deslocamento diagonal.
+  if(Math.abs(dx)>5)dy=0;else dx=0;
+  let d=Math.abs(dx)+Math.abs(dy);
   if(d<5){
    n.x=n.targetX;n.y=n.targetY;
    n.wait=1.1+((Math.floor(n.x+n.y)%5)*0.35);
@@ -177,7 +180,7 @@ function updateNPCs(dt){
    n.targetX=clamp(c[0],25,world.w-25);n.targetY=clamp(c[1],35,world.h-35);
    continue;
   }
-  const vx=dx/d,vy=dy/d,step=Math.min(d,n.walkSpeed*dt);
+  const vx=dx===0?0:Math.sign(dx),vy=dy===0?0:Math.sign(dy),step=Math.min(d,n.walkSpeed*dt);
   const tx=n.x+vx*step,ty=n.y+vy*step;
   const test={x:tx,y:ty,w:16,h:25};
   const npcBlocked=npcs.some(other=>other!==n&&Math.hypot(tx-other.x,ty-other.y)<23);
@@ -215,13 +218,13 @@ function drawWorld(){
   const x=(i*311)%world.w,y=(i*197)%world.h;
   ctx.fillStyle=i%2?'#8ba978':'#789866';ctx.fillRect(x,y,105+(i%4)*17,62+(i%3)*13);
  }
- ctx.lineCap='round';ctx.lineJoin='round';
+ ctx.lineCap='butt';ctx.lineJoin='miter';
  const path=(color,width,fn)=>{
   // Caminhos orgânicos em camadas: borda de terra, faixa de cascalho e miolo claro.
   // As mesmas curvas são redesenhadas em espessuras diferentes para formar contornos contínuos.
   const stroke=(strokeColor,lineWidth,alpha=1,dash=[])=>{
    ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle=strokeColor;ctx.lineWidth=lineWidth;
-   ctx.lineCap='round';ctx.lineJoin='round';ctx.setLineDash(dash);ctx.beginPath();fn(ctx);ctx.stroke();ctx.restore();
+   ctx.lineCap='butt';ctx.lineJoin='miter';ctx.setLineDash(dash);ctx.beginPath();fn(ctx);ctx.stroke();ctx.restore();
   };
   stroke('#79664e',width+18,.92);
   stroke('#a58c65',width+10,1);
@@ -229,12 +232,12 @@ function drawWorld(){
   stroke(color,Math.max(8,width-12),1);
   stroke('#e2d0a7',2,.42,[3,10]);
  };
- path('#a18b67',58,p=>{p.moveTo(0,470);p.bezierCurveTo(230,430,350,520,520,610);p.bezierCurveTo(700,700,810,670,980,720);p.bezierCurveTo(1160,770,1300,690,1510,760);p.bezierCurveTo(1660,810,1770,900,1900,930)});
- path('#d1b98a',43,p=>{p.moveTo(0,470);p.bezierCurveTo(230,430,350,520,520,610);p.bezierCurveTo(700,700,810,670,980,720);p.bezierCurveTo(1160,770,1300,690,1510,760);p.bezierCurveTo(1660,810,1770,900,1900,930)});
- path('#9a8665',48,p=>{p.moveTo(520,0);p.bezierCurveTo(560,180,680,300,760,440);p.bezierCurveTo(830,560,790,660,900,790);p.bezierCurveTo(1010,930,1000,1100,1050,1450)});
- path('#d0b88b',34,p=>{p.moveTo(520,0);p.bezierCurveTo(560,180,680,300,760,440);p.bezierCurveTo(830,560,790,660,900,790);p.bezierCurveTo(1010,930,1000,1100,1050,1450)});
- path('#a18b67',42,p=>{p.moveTo(1190,0);p.bezierCurveTo(1160,180,1250,290,1320,410);p.bezierCurveTo(1400,540,1350,660,1450,790);p.bezierCurveTo(1530,900,1640,1030,1900,1100)});
- path('#d1b98a',29,p=>{p.moveTo(1190,0);p.bezierCurveTo(1160,180,1250,290,1320,410);p.bezierCurveTo(1400,540,1350,660,1450,790);p.bezierCurveTo(1530,900,1640,1030,1900,1100)});
+ path('#a18b67',58,p=>{p.moveTo(0,470);p.lineTo(520,470);p.lineTo(520,610);p.lineTo(980,610);p.lineTo(980,720);p.lineTo(1510,720);p.lineTo(1510,930);p.lineTo(1900,930)});
+ path('#d1b98a',43,p=>{p.moveTo(0,470);p.lineTo(520,470);p.lineTo(520,610);p.lineTo(980,610);p.lineTo(980,720);p.lineTo(1510,720);p.lineTo(1510,930);p.lineTo(1900,930)});
+ path('#9a8665',48,p=>{p.moveTo(520,0);p.lineTo(520,470);p.lineTo(760,470);p.lineTo(760,610);p.lineTo(900,610);p.lineTo(900,790);p.lineTo(1050,790);p.lineTo(1050,1450)});
+ path('#d0b88b',34,p=>{p.moveTo(520,0);p.lineTo(520,470);p.lineTo(760,470);p.lineTo(760,610);p.lineTo(900,610);p.lineTo(900,790);p.lineTo(1050,790);p.lineTo(1050,1450)});
+ path('#a18b67',42,p=>{p.moveTo(1190,0);p.lineTo(1190,410);p.lineTo(1320,410);p.lineTo(1320,790);p.lineTo(1450,790);p.lineTo(1450,1100);p.lineTo(1900,1100)});
+ path('#d1b98a',29,p=>{p.moveTo(1190,0);p.lineTo(1190,410);p.lineTo(1320,410);p.lineTo(1320,790);p.lineTo(1450,790);p.lineTo(1450,1100);p.lineTo(1900,1100)});
  ctx.fillStyle='#c8bea0';
  [[320,420,80,9],[600,320,75,8],[960,360,70,8],[1190,600,90,8],[1540,470,85,8],[470,940,90,8],[820,1030,75,8],[1240,970,85,8],[1580,1080,95,8]].forEach(a=>ctx.fillRect(...a));
  ctx.fillStyle='#806448';
@@ -295,22 +298,56 @@ function drawNPC(n){
  px(-6,-42,5,2,'#ffffff20');px(-8,-15,3,5,'#ffffff22');
 }
 function drawPortrait(n){
- const c=document.getElementById('face'),p=c.getContext('2d');p.clearRect(0,0,96,112);
+ const c=document.getElementById('face'),p=c.getContext('2d');p.clearRect(0,0,144,160);
  const r=(x,y,w,h,color)=>{p.fillStyle=color;p.fillRect(x,y,w,h)};
- r(0,0,96,112,'#52685a');r(0,0,96,14,'#71836a');
- // Fundo ilustrado com pequenos blocos de luz
- r(5,16,18,36,'#627b69');r(73,20,17,42,'#405d50');r(9,82,78,25,'#43594c');
- r(16,75,64,37,n.shirt);r(20,78,56,5,'#ffffff22');
- r(28,27,40,48,n.skin);r(26,18,44,20,n.hair);r(27,28,8,20,n.hair);r(61,28,8,20,n.hair);
- if(n.name==='Evelyn'){r(26,35,7,20,n.hair);r(63,34,7,22,n.hair);r(29,40,38,5,'#b88a70');r(32,45,12,4,'#d8c5a0');r(52,45,12,4,'#d8c5a0');r(31,45,13,2,'#49372e');r(52,45,13,2,'#49372e');}
- if(n.name==='Thomas'){r(24,16,48,8,'#4b514b');r(29,12,38,6,'#697267');r(33,62,30,9,'#6f493b');}
- if(n.name==='June'){r(63,22,12,35,n.hair);r(69,48,12,18,n.hair);r(18,78,8,28,'#8c5b47');r(70,78,8,28,'#8c5b47');}
- r(36,49,6,5,'#342923');r(55,49,6,5,'#342923');r(37,49,2,2,'#fff0d4');r(56,49,2,2,'#fff0d4');
- r(46,57,4,4,'#b97861');r(42,66,12,2,'#854d45');
- r(0,104,96,8,'#263b2f');p.fillStyle='#f0cf8b';p.font='bold 8px system-ui';p.textAlign='center';p.fillText(n.name.toUpperCase(),48,111);
+ // Retrato independente: enquadramento próximo, ombros, iluminação e expressão.
+ const bg=n.name==='Evelyn'?'#536d62':n.name==='Thomas'?'#5d665d':'#596f62';
+ r(0,0,144,160,bg);r(0,0,144,18,'#819078');r(8,20,28,68,'#ffffff0c');r(108,18,28,72,'#263b30');r(0,116,144,44,'#354b40');
+ for(let i=0;i<7;i++)r(12+i*20,126+(i%2)*5,10,3,'#8a9874');
+ // Ombros e roupa
+ r(18,112,108,48,n.shirt);r(25,116,94,8,'#ffffff20');r(18,132,108,28,'#263b35');
+ r(60,108,24,35,n.skin);r(53,112,38,10,'#e2cba5');
+ if(n.name==='Evelyn'){r(48,115,48,45,'#c5b69a');r(55,115,34,45,'#eee0c3');r(68,116,8,25,'#8f6c59')}
+ if(n.name==='Thomas'){r(48,116,48,44,'#536878');r(91,126,18,20,'#b68a55');r(94,128,12,3,'#e0c18a')}
+ if(n.name==='June'){r(44,116,56,44,'#71845f');r(18,119,14,38,'#8c5b47');r(112,119,14,38,'#8c5b47')}
+ // Cabelo atrás da cabeça e formato do rosto
+ r(37,30,70,82,n.hair);r(32,47,12,54,n.hair);r(100,45,13,58,n.hair);
+ r(43,38,58,78,n.skin);r(37,55,8,28,n.skin);r(99,55,8,28,n.skin);
+ r(47,43,50,9,'#f0c5a0');r(44,87,56,13,'#c58b70');
+ // Cabelo e penteado individual
+ if(n.name==='Evelyn'){
+  r(36,28,72,26,n.hair);r(37,42,14,48,n.hair);r(96,42,14,50,n.hair);
+  r(42,49,60,10,'#754b3e');r(50,54,44,5,'#a87964');
+ }else if(n.name==='Thomas'){
+  r(33,32,78,19,'#4b514b');r(42,21,60,19,'#697267');r(47,34,52,5,'#879082');
+  r(43,90,58,18,'#795345');r(48,99,48,10,'#674537');
+ }else{
+  r(91,35,20,62,n.hair);r(103,69,18,25,n.hair);r(107,86,12,15,n.hair);
+  r(38,40,18,34,n.hair);r(48,52,48,8,'#30251f');
+ }
+ // Sobrancelhas, olhos e brilho
+ r(49,67,17,4,'#604237');r(79,67,17,4,'#604237');
+ r(52,75,11,8,'#f5e7d2');r(82,75,11,8,'#f5e7d2');
+ r(56,76,5,7,'#342923');r(86,76,5,7,'#342923');r(57,76,2,2,'#fff');
+ r(87,76,2,2,'#fff');r(69,82,7,13,'#b97861');
+ // Bochechas e sorriso suave
+ r(45,88,13,6,'#d88f80');r(87,88,13,6,'#d88f80');
+ r(63,101,22,4,'#854d45');r(67,101,14,3,'#f2c2a2');
+ if(n.name==='Evelyn'){
+  // Óculos e sorriso acolhedor
+  p.strokeStyle='#59483d';p.lineWidth=3;p.strokeRect(46,69,23,19);p.strokeRect(76,69,23,19);p.beginPath();p.moveTo(69,77);p.lineTo(76,77);p.stroke();
+  r(63,101,22,5,'#8d4f48');
+ }else if(n.name==='Thomas'){
+  r(43,91,58,19,'#75503f');r(51,93,42,10,'#9a6952');r(63,102,23,4,'#e2b39a');
+ }else{
+  r(63,100,22,5,'#9a554e');r(67,102,14,2,'#f2d0b3');
+ }
+ // Luzes e contorno para acabamento de ilustração
+ r(40,42,5,30,'#ffffff18');r(96,48,4,26,'#6b4538');r(47,112,8,4,'#ffffff22');
+ p.strokeStyle='#2c3c32';p.lineWidth=3;p.strokeRect(1,1,142,158);
 }
 function overlaps(a,b){return a.x-a.w/2 < b.x+b.w && a.x+a.w/2>b.x && a.y-a.h/2<b.y+b.h && a.y+a.h/2>b.y}
-function move(dx,dy,dt){if(!dx&&!dy){player.walk=0;return}const len=Math.hypot(dx,dy);dx/=len;dy/=len;player.face=Math.abs(dx)>Math.abs(dy)?(dx<0?'left':'right'):(dy<0?'up':'down');const nx=player.x+dx*player.speed*dt,ny=player.y+dy*player.speed*dt;
+function move(dx,dy,dt){if(!dx&&!dy){player.walk=0;return}if(dx!==0)dy=0;else if(dy!==0)dx=0;player.face=Math.abs(dx)>Math.abs(dy)?(dx<0?'left':'right'):(dy<0?'up':'down');const nx=player.x+dx*player.speed*dt,ny=player.y+dy*player.speed*dt;
 let test={...player,x:nx};const hitsNpc=(candidate)=>npcs.some(n=>Math.abs(candidate.x-n.x)<18&&Math.abs(candidate.y-n.y)<25);if(nx>20&&nx<world.w-20&&!solids.some(s=>overlaps(test,s))&&!hitsNpc(test))player.x=nx;
 test={...player,y:ny};if(ny>30&&ny<world.h-25&&!solids.some(s=>overlaps(test,s))&&!hitsNpc(test))player.y=ny;
 player.walk+=dt}
