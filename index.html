@@ -10,7 +10,7 @@
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <meta name="description" content="Cedar Falls, 1994 — um RPG de mistério em pixel art.">
 
-<title>Cedar Falls — 1994 | 0.5.0</title>
+<title>Cedar Falls — 1994 | 0.5.1</title>
 <style>
 :root{color-scheme:dark;--cream:#fff0cf;--panel:#344b35ef}
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111a16;font-family:system-ui,Arial,sans-serif;touch-action:none}
@@ -44,7 +44,7 @@
 <body>
 <canvas id="game" aria-label="Jogo Cedar Falls 1994"></canvas>
 <div id="hud">
- <div id="brand">CEDAR FALLS <span style="color:#e5c98d">• 1994 • 0.5.0</span></div>
+ <div id="brand">CEDAR FALLS <span style="color:#e5c98d">• 1994 • 0.5.1</span></div>
  <div id="tip">Explore os caminhos de Cedar Falls e conheça seus moradores.</div>
  <div id="dialog">
  <div id="portrait" aria-hidden="true"><canvas id="face" width="144" height="160"></canvas></div>
@@ -148,7 +148,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function resize(){const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.floor(innerWidth*dpr);canvas.height=Math.floor(innerHeight*dpr);canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';W=canvas.width;H=canvas.height;scale=Math.min(W/960,H/540);ctx.imageSmoothingEnabled=false}
 addEventListener('resize',resize);resize();
 function roundedRect(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
-function drawBuilding(b){
+function drawBuildingBase(b){
  const x=b.x,y=b.y,w=b.w,h=b.h, R=(a,c,d,e,col)=>{ctx.fillStyle=col;ctx.fillRect(a,c,d,e)};
  const roof=(pts,col)=>{ctx.fillStyle=col;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill()};
  const win=(wx,wy,ww=32,wh=36)=>{R(wx-5,wy-5,ww+10,wh+10,'#654b39');R(wx,wy,ww,wh,'#8fc2b5');R(wx+14,wy,4,wh,'#f3d99d');R(wx,wy+16,ww,4,'#f3d99d');R(wx+4,wy+4,7,8,'#fff0b4');R(wx-7,wy+wh+2,ww+14,4,'#d5a46c')};
@@ -194,6 +194,46 @@ function drawBuilding(b){
  win(x+20,y+57);win(x+w-50,y+57);door(x+w*.44-3,y+h-55);
  if(b.name!=='CASA'){R(x+w/2-48,y+31,96,20,'#694a36');ctx.fillStyle='#ffe7b0';ctx.font='bold 9px system-ui';ctx.textAlign='center';ctx.fillText(b.name,x+w/2,y+44)}
 }
+
+function drawBuilding(b){
+ // Fachada original + volume lateral, beirais e telhado com telhas em perspectiva.
+ drawBuildingBase(b);
+ const x=b.x,y=b.y,w=b.w,h=b.h;
+ const side=Math.max(15,Math.min(25,w*.11));
+ const shade=(hex,amt)=>{const n=parseInt(hex.replace('#',''),16),r=Math.max(0,Math.min(255,(n>>16)+amt)),g=Math.max(0,Math.min(255,((n>>8)&255)+amt)),bl=Math.max(0,Math.min(255,(n&255)+amt));return '#'+[r,g,bl].map(v=>v.toString(16).padStart(2,'0')).join('')};
+ const wall=b.c||({library:'#d8c7a3',market:'#d5b77f',diner:'#b98770',lhouse:'#d8b77c',twofloor:'#d4b17c',mansion:'#e5d2a8'}[b.kind]||'#d7b98a');
+ const roof=b.roof||'#80513d';
+ ctx.save();
+ // Parede lateral direita: face escura que cria profundidade real no desenho 2D.
+ ctx.fillStyle=shade(wall,-38);ctx.beginPath();
+ ctx.moveTo(x+w-3,y+29);ctx.lineTo(x+w+side,y+18);ctx.lineTo(x+w+side,y+h-8);ctx.lineTo(x+w-3,y+h+2);ctx.closePath();ctx.fill();
+ ctx.strokeStyle=shade(wall,-55);ctx.lineWidth=2;ctx.stroke();
+ // Faixas de tábuas/alvenaria na lateral.
+ ctx.strokeStyle=shade(wall,-22);ctx.lineWidth=2;
+ for(let yy=y+48;yy<y+h-12;yy+=17){ctx.beginPath();ctx.moveTo(x+w+1,yy);ctx.lineTo(x+w+side-1,yy-7);ctx.stroke();}
+ // Base elevada com face lateral e sombra projetada.
+ ctx.fillStyle='#354d37';ctx.fillRect(x-9,y+h-1,w+side+18,8);
+ ctx.fillStyle='#8b6949';ctx.beginPath();ctx.moveTo(x+w-4,y+h-1);ctx.lineTo(x+w+side+9,y+h-7);ctx.lineTo(x+w+side+9,y+h+1);ctx.lineTo(x+w-4,y+h+7);ctx.closePath();ctx.fill();
+ // Beiral em camadas e pequenas sombras de contato.
+ ctx.fillStyle=shade(roof,-24);ctx.beginPath();ctx.moveTo(x-15,y+27);ctx.lineTo(x+Math.max(20,w*.2),y-17);ctx.lineTo(x+w+15,y+25);ctx.lineTo(x+w+side+7,y+20);ctx.lineTo(x+w+side+2,y+32);ctx.lineTo(x+w+8,y+35);ctx.closePath();ctx.fill();
+ // Telhas: padrão discreto em fiadas, recortado dentro do plano inclinado.
+ ctx.save();ctx.beginPath();ctx.moveTo(x-14,y+25);ctx.lineTo(x+Math.max(20,w*.2),y-16);ctx.lineTo(x+w*.78,y-16);ctx.lineTo(x+w+14,y+25);ctx.closePath();ctx.clip();
+ ctx.strokeStyle=shade(roof,24);ctx.lineWidth=2;
+ for(let yy=y-9;yy<y+30;yy+=9){ctx.beginPath();ctx.moveTo(x-20,yy);ctx.lineTo(x+w+25,yy);ctx.stroke();}
+ ctx.strokeStyle=shade(roof,-28);ctx.lineWidth=1;
+ for(let xx=x+8;xx<x+w;xx+=19){ctx.beginPath();ctx.moveTo(xx,y-20);ctx.lineTo(xx-7,y+32);ctx.stroke();}
+ ctx.restore();
+ // Highlights no beiral e nas bordas da fachada.
+ ctx.strokeStyle='#f4d49a';ctx.globalAlpha=.72;ctx.lineWidth=2;
+ ctx.beginPath();ctx.moveTo(x-8,y+27);ctx.lineTo(x+Math.max(20,w*.2),y-12);ctx.lineTo(x+w*.76,y-12);ctx.stroke();
+ ctx.globalAlpha=1;
+ // Degraus com profundidade e sombra.
+ const dx=x+w*.44-15,dy=y+h-1;
+ ctx.fillStyle='#806044';ctx.beginPath();ctx.moveTo(dx-9,dy+5);ctx.lineTo(dx+42,dy+5);ctx.lineTo(dx+49,dy+11);ctx.lineTo(dx-2,dy+11);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#d8bd8b';ctx.fillRect(dx-8,dy+2,49,4);
+ ctx.restore();
+}
+
 function drawTree(x,y){
  // Copa maior, em camadas assimétricas, com sombras e folhas em vários tons.
  ctx.fillStyle='#725038';ctx.fillRect(x-5,y+12,11,27);ctx.fillStyle='#98653d';ctx.fillRect(x-2,y+13,3,22);
