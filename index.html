@@ -10,7 +10,7 @@
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <meta name="description" content="Cedar Falls, 1994 — um RPG de mistério em pixel art.">
 
-<title>Cedar Falls — 1994 | 0.3.2</title>
+<title>Cedar Falls — 1994 | 0.3.3</title>
 <style>
 :root{color-scheme:dark;--cream:#f5e9cb;--panel:#263b2feF}
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111a16;font-family:system-ui,Arial,sans-serif;touch-action:none}
@@ -44,7 +44,7 @@
 <body>
 <canvas id="game" aria-label="Jogo Cedar Falls 1994"></canvas>
 <div id="hud">
- <div id="brand">CEDAR FALLS <span style="color:#e5c98d">• 1994 • 0.3.2</span></div>
+ <div id="brand">CEDAR FALLS <span style="color:#e5c98d">• 1994 • 0.3.3</span></div>
  <div id="tip">Explore os caminhos de Cedar Falls e conheça seus moradores.</div>
  <div id="dialog">
  <div id="portrait" aria-hidden="true"><canvas id="face" width="144" height="160"></canvas></div>
@@ -83,7 +83,7 @@ const buildings=[
  {x:760,y:1110,w:170,h:150,c:'#c2a27c',name:'CASA',roof:'#765448',style:1},
  {x:1190,y:1040,w:160,h:150,c:'#b77c61',name:'CASA',roof:'#704c42',style:0},
  {x:1510,y:1190,w:180,h:150,c:'#c6b28b',name:'CASA',roof:'#625b4b',style:1},
- {x:1355,y:1080,w:185,h:155,c:'#9e806e',name:'DINER',roof:'#5b5550',style:2}
+ {x:900,y:850,w:185,h:155,c:'#9e806e',name:'DINER',roof:'#5b5550',style:2}
 ];
 const trees=[[80,250],[360,180],[650,250],[1020,170],[1510,160],[1800,500],[110,720],[550,430],[900,390],[1190,360],[1770,1010],[100,1150],[650,930],[1030,1200],[1410,900],[1810,1300],[520,1300],[90,900]];
 const bushes=[[120,330],[360,350],[620,180],[980,280],[1160,200],[1480,330],[1800,430],[180,500],[530,700],[850,650],[1200,680],[1550,650],[1810,820],[230,950],[590,1080],[1000,1030],[1380,1150],[1740,1210]];
@@ -96,7 +96,7 @@ for(let i=0;i<190;i++){
 }
 const npcs=[
  {x:351,y:694,name:'Evelyn',role:'Moradora',shirt:'#9b6b83',hair:'#5b392e',skin:'#d9a27c',lines:['Você voltou para Cedar Falls? Faz bastante tempo que não te vejo por aqui.','A cidade parece igual, mas algumas coisas mudaram. Você vai perceber.'],walkSpeed:43,wait:1,phase:0,dir:'down',route:[[351,694],[351,760],[500,760],[900,760],[900,360],[500,360],[500,760],[351,760],[351,694]],routeIndex:0,targetX:351,targetY:760,doorX:351,doorY:694,hidden:false,insideTimer:0,visits:0},
- {x:1454,y:1259,name:'Thomas',role:'Mecânico',shirt:'#526878',hair:'#b68a55',skin:'#c58f6d',lines:['O carro está fazendo um barulho estranho? Hoje não estou trabalhando na oficina.','Se precisar de ajuda para encontrar alguém na cidade, pergunte por aí.'],walkSpeed:40,wait:2,phase:0,dir:'left',route:[[1454,1259],[1454,1400],[1132,1400],[1132,760],[1250,760],[1250,360],[900,360],[900,760],[1132,760],[1132,1400],[1454,1400],[1454,1259]],routeIndex:0,targetX:1454,targetY:1400,doorX:1454,doorY:1259,hidden:false,insideTimer:0,visits:0},
+ {x:999,y:1025,name:'Thomas',role:'Mecânico',shirt:'#526878',hair:'#b68a55',skin:'#c58f6d',lines:['O carro está fazendo um barulho estranho? Hoje não estou trabalhando na oficina.','Se precisar de ajuda para encontrar alguém na cidade, pergunte por aí.'],walkSpeed:40,wait:2,phase:0,dir:'left',route:[[999,1025],[999,1050],[1132,1050],[1132,760],[1250,760],[1250,360],[900,360],[900,760],[1132,760],[1132,1400],[1600,1400],[1600,1355],[1600,1400],[1132,1400],[1132,1050],[999,1050],[999,1025]],routeIndex:0,targetX:999,targetY:1050,doorX:999,doorY:1025,hidden:false,insideTimer:0,visits:0},
  {x:1690,y:654,name:'June',role:'Estudante',shirt:'#6b805d',hair:'#30251f',skin:'#e0b18d',lines:['A biblioteca guarda jornais antigos. Às vezes, as notícias mais interessantes estão esquecidas.','Meu avô diz que Cedar Falls já teve dias bem esquisitos.'],walkSpeed:44,wait:.7,phase:0,dir:'down',route:[[1690,654],[1690,760],[1250,760],[900,760],[900,360],[1250,360],[1250,760],[1690,760],[1690,654]],routeIndex:0,targetX:1690,targetY:760,doorX:1690,doorY:654,hidden:false,insideTimer:0,visits:0},
 ];
 const rectsOverlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
@@ -116,16 +116,19 @@ const roadRoutes=[
  [[1452,760],[1452,685]],[[1690,760],[1690,654]],
  [[1132,760],[1132,1400]],[[442,1400],[442,1195]],
  [[845,1400],[845,1275]],[[1270,1400],[1270,1205]],[[1600,1400],[1600,1355]],
- [[1454,1400],[1454,1259]]
+ [[1454,1400],[1454,1259]],[[999,1025],[999,1050],[1132,1050],[1132,1400]]
 ];
 const pathSegments=roadRoutes.flatMap(route=>route.slice(1).map((point,i)=>[route[i],point]));
-function nearPath(x,y){
- return pathSegments.some(([a,b])=>{
+function roadDistance(x,y){
+ let best=1e9;
+ for(const [a,b] of pathSegments){
   const dx=b[0]-a[0],dy=b[1]-a[1],len=dx*dx+dy*dy;
   const t=len?Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/len)):0;
-  return Math.hypot(x-(a[0]+t*dx),y-(a[1]+t*dy))<49;
- });
+  best=Math.min(best,Math.hypot(x-(a[0]+t*dx),y-(a[1]+t*dy)));
+ }
+ return best;
 }
+function nearPath(x,y){return roadDistance(x,y)<49;}
 function clearDecor(x,y){
  const building=buildings.some(b=>x>b.x-22&&x<b.x+b.w+22&&y>b.y-24&&y<b.y+b.h+24);
  return !building&&!nearPath(x,y);
@@ -183,21 +186,37 @@ function drawGrassTuft(x,y,i){
 function updateNPCs(dt){
  for(const n of npcs){
   n.phase+=dt;
-  if(n.hidden){n.insideTimer-=dt;if(n.insideTimer<=0){n.hidden=false;n.x=n.doorX;n.y=n.doorY;n.routeIndex=0;n.targetX=n.route[1][0];n.targetY=n.route[1][1];n.wait=.7;}continue;}
-  if(n.wait>0){n.wait-=dt;continue;}
-  let dx=n.targetX-n.x,dy=n.targetY-n.y;
-  if(Math.abs(dx)>2)dy=0;else dx=0;
-  const d=Math.abs(dx)+Math.abs(dy);
-  if(d<2){
-   n.x=n.targetX;n.y=n.targetY;n.routeIndex=(n.routeIndex+1)%n.route.length;
-   if(n.routeIndex===0){n.visits++;n.hidden=true;n.insideTimer=30;continue;}
-   const t=n.route[n.routeIndex];n.targetX=t[0];n.targetY=t[1];n.wait=.35;continue;
+  if(n.hidden){
+   n.insideTimer-=dt;
+   if(n.insideTimer<=0){
+    n.hidden=false;n.x=n.doorX;n.y=n.doorY;
+    n.routeIndex=0;n.targetX=n.route[1][0];n.targetY=n.route[1][1];n.wait=.7;
+   }
+   continue;
   }
-  const vx=dx===0?0:Math.sign(dx),vy=dy===0?0:Math.sign(dy),step=Math.min(d,n.walkSpeed*dt);
-  const tx=n.x+vx*step,ty=n.y+vy*step,test={x:tx,y:ty,w:16,h:25};
-  const blocked=solids.some(b=>overlaps(test,b))||npcs.some(o=>o!==n&&!o.hidden&&Math.hypot(tx-o.x,ty-o.y)<22);
-  if(!blocked){n.x=tx;n.y=ty;n.dir=vx?(vx<0?'left':'right'):(vy<0?'up':'down');}
-  else{n.wait=.5;n.routeIndex=(n.routeIndex+1)%n.route.length;const t=n.route[n.routeIndex];n.targetX=t[0];n.targetY=t[1];}
+  if(n.wait>0){n.wait=Math.max(0,n.wait-dt);continue;}
+  let dx=n.targetX-n.x,dy=n.targetY-n.y;
+  // Cada trecho da rota é ortogonal; nunca corta caminho na diagonal.
+  if(Math.abs(dx)>1)dy=0;else dx=0;
+  const d=Math.abs(dx)+Math.abs(dy);
+  if(d<1.5){
+   n.x=n.targetX;n.y=n.targetY;
+   n.routeIndex=(n.routeIndex+1)%n.route.length;
+   if(n.routeIndex===0){n.visits++;n.hidden=true;n.insideTimer=30;continue;}
+   const t=n.route[n.routeIndex];n.targetX=t[0];n.targetY=t[1];n.wait=.18;continue;
+  }
+  const vx=dx===0?0:Math.sign(dx),vy=dy===0?0:Math.sign(dy);
+  const step=Math.min(d,n.walkSpeed*dt),tx=n.x+vx*step,ty=n.y+vy*step;
+  const test={x:tx,y:ty,w:16,h:25};
+  const onRoad=roadDistance(tx,ty)<10;
+  const hitsBuilding=solids.some(b=>overlaps(test,b));
+  const hitsNpc=npcs.some(o=>o!==n&&!o.hidden&&Math.hypot(tx-o.x,ty-o.y)<22);
+  if(onRoad&&!hitsBuilding&&!hitsNpc){
+   n.x=tx;n.y=ty;n.dir=vx?(vx<0?'left':'right'):(vy<0?'up':'down');
+  }else{
+   // Aguarda o outro morador liberar o trecho; não pula waypoint nem desvia pelo gramado.
+   n.wait=.2;
+  }
  }
 }
 function drawPlayer(){
