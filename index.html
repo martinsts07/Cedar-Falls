@@ -10,7 +10,7 @@
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <meta name="description" content="Cedar Falls, 1994 — um RPG de mistério em pixel art.">
 
-<title>Cedar Falls — 1994 | 0.3.0</title>
+<title>Cedar Falls — 1994 | 0.3.1</title>
 <style>
 :root{color-scheme:dark;--cream:#f5e9cb;--panel:#263b2feF}
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111a16;font-family:system-ui,Arial,sans-serif;touch-action:none}
@@ -44,7 +44,7 @@
 <body>
 <canvas id="game" aria-label="Jogo Cedar Falls 1994"></canvas>
 <div id="hud">
- <div id="brand">CEDAR FALLS <span style="color:#e5c98d">• 1994 • 0.3.0</span></div>
+ <div id="brand">CEDAR FALLS <span style="color:#e5c98d">• 1994 • 0.3.1</span></div>
  <div id="tip">Explore os caminhos de Cedar Falls e conheça seus moradores.</div>
  <div id="dialog">
  <div id="portrait" aria-hidden="true"><canvas id="face" width="144" height="160"></canvas></div>
@@ -97,7 +97,7 @@ for(let i=0;i<190;i++){
 const npcs=[
  {x:500,y:360,name:'Evelyn',role:'Moradora',shirt:'#9b6b83',hair:'#5b392e',skin:'#d9a27c',lines:['Você voltou para Cedar Falls? Faz bastante tempo que não te vejo por aqui.','A cidade parece igual, mas algumas coisas mudaram. Você vai perceber.'],walkSpeed:43,wait:1,phase:0,dir:'down',route:[[500,360],[900,360],[900,760],[500,760],[500,360]],routeIndex:0,targetX:900,targetY:360,doorX:500,doorY:360,hidden:false,insideTimer:0,visits:0},
  {x:900,y:760,name:'Thomas',role:'Mecânico',shirt:'#526878',hair:'#b68a55',skin:'#c58f6d',lines:['O carro está fazendo um barulho estranho? Hoje não estou trabalhando na oficina.','Se precisar de ajuda para encontrar alguém na cidade, pergunte por aí.'],walkSpeed:40,wait:2,phase:0,dir:'left',route:[[900,760],[1250,760],[1250,360],[900,360],[900,760]],routeIndex:0,targetX:1250,targetY:760,doorX:900,doorY:760,hidden:false,insideTimer:0,visits:0},
- {x:1250,y:360,name:'June',role:'Estudante',shirt:'#6b805d',hair:'#30251f',skin:'#e0b18d',lines:['A biblioteca guarda jornais antigos. Às vezes, as notícias mais interessantes estão esquecidas.','Meu avô diz que Cedar Falls já teve dias bem esquisitos.'],walkSpeed:44,wait:.7,phase:0,dir:'down',route:[[1250,360],[1700,360],[1700,760],[1250,760],[1250,360]],routeIndex:0,targetX:1700,targetY:360,doorX:1250,doorY:360,hidden:false,insideTimer:0,visits:0},
+ {x:1250,y:360,name:'June',role:'Estudante',shirt:'#6b805d',hair:'#30251f',skin:'#e0b18d',lines:['A biblioteca guarda jornais antigos. Às vezes, as notícias mais interessantes estão esquecidas.','Meu avô diz que Cedar Falls já teve dias bem esquisitos.'],walkSpeed:44,wait:.7,phase:0,dir:'down',route:[[1250,360],[1250,760],[1690,760],[1690,650],[1690,760],[1250,760],[1250,360]],routeIndex:0,targetX:1250,targetY:760,doorX:1250,doorY:360,hidden:false,insideTimer:0,visits:0},
 ];
 const rectsOverlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 for(let i=0;i<buildings.length;i++){
@@ -108,14 +108,14 @@ for(let i=0;i<buildings.length;i++){
 }
 let solids=buildings.map(b=>({x:b.x-3,y:b.y+8,w:b.w+6,h:b.h-8}));
 const roadRoutes=[
- [[0,360],[1900,360]],[[0,760],[1900,760]],[[0,1350],[1900,1350]],
+ [[0,360],[1900,360]],[[0,760],[1900,760]],[[0,1400],[1900,1400]],
  [[500,360],[500,760]],[[900,360],[900,760]],[[1250,360],[1250,760]],
  [[225,360],[225,315]],[[517,360],[517,265]],[[865,360],[865,305]],
  [[1350,360],[1350,275]],[[1665,360],[1665,250]],
  [[345,760],[345,745]],[[765,760],[765,570]],[[1077,760],[1077,575]],
  [[1452,760],[1452,685]],[[1690,760],[1690,650]],
- [[1132,1350],[1132,1020]],[[442,1350],[442,1195]],
- [[845,1350],[845,1275]],[[1270,1350],[1270,1205]]
+ [[1132,1400],[1132,1020]],[[442,1400],[442,1195]],
+ [[845,1400],[845,1275]],[[1270,1400],[1270,1205]]
 ];
 const pathSegments=roadRoutes.flatMap(route=>route.slice(1).map((point,i)=>[route[i],point]));
 function nearPath(x,y){
