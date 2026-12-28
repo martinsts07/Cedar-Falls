@@ -107,10 +107,26 @@ for(let i=0;i<buildings.length;i++){
  }
 }
 let solids=buildings.map(b=>({x:b.x-3,y:b.y+8,w:b.w+6,h:b.h-8}));
+const pathSegments=[
+ [[0,470],[650,470]],[[650,470],[650,610]],[[650,610],[980,610]],[[980,610],[980,720]],
+ [[980,720],[1510,720]],[[1510,720],[1510,930]],[[1510,930],[1900,930]],
+ [[900,610],[900,720]],[[900,720],[980,720]],
+ [[1190,0],[1190,410]],[[1190,410],[1320,410]],[[1320,410],[1320,790]],
+ [[1320,790],[1450,790]],[[1450,790],[1450,1100]],[[1450,1100],[1900,1100]],
+ [[1450,790],[1510,790]]
+];
+function nearPath(x,y){
+ return pathSegments.some(([a,b])=>{
+  const dx=b[0]-a[0],dy=b[1]-a[1],len=dx*dx+dy*dy;
+  const t=len?clamp(((x-a[0])*dx+(y-a[1])*dy)/len,0,1):0;
+  return Math.hypot(x-(a[0]+t*dx),y-(a[1]+t*dy))<49;
+ });
+}
 function clearDecor(x,y){
  const building=buildings.some(b=>x>b.x-22&&x<b.x+b.w+22&&y>b.y-24&&y<b.y+b.h+24);
- return !building;
+ return !building&&!nearPath(x,y);
 }
+for(let i=grassTufts.length-1;i>=0;i--)if(!clearDecor(grassTufts[i][0],grassTufts[i][1]))grassTufts.splice(i,1);
 for(let i=trees.length-1;i>=0;i--)if(!clearDecor(trees[i][0],trees[i][1]))trees.splice(i,1);
 for(let i=bushes.length-1;i>=0;i--)if(!clearDecor(bushes[i][0],bushes[i][1]))bushes.splice(i,1);
 for(let i=flowers.length-1;i>=0;i--)if(!clearDecor(flowers[i][0],flowers[i][1]))flowers.splice(i,1);
