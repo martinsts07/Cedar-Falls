@@ -1,434 +1,121 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#17231d">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icon.svg" type="image/svg+xml">
-<meta name="description" content="Cedar Falls, 1994 — um RPG de mistério em pixel art.">
-
-<title>Cedar Falls — 1994 | 0.5.2</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#100d20"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<meta name="description" content="Cedar Falls, 1994 — uma aventura cinematográfica de mistério e investigação.">
+<title>Cedar Falls — 1994 | Protótipo 0.6.0</title>
 <style>
-:root{color-scheme:dark;--cream:#fff0cf;--panel:#344b35ef}
-*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111a16;font-family:system-ui,Arial,sans-serif;touch-action:none}
-#game{display:block;width:100vw;height:100dvh;image-rendering:pixelated;background:#91a96d}
-#hud{position:fixed;inset:0;pointer-events:none;color:var(--cream);text-shadow:2px 2px #263027}
-#brand{position:absolute;top:12px;left:14px;font-weight:800;letter-spacing:2px;font-size:clamp(12px,2.5vw,18px)}
-#tip{position:absolute;top:40px;left:14px;font-size:12px;opacity:.9}
-#dialog{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:min(92vw,650px);padding:12px 15px;background:var(--panel);border:3px solid #d6c49d;border-radius:10px;box-shadow:0 5px 0 #17231d88;display:none;pointer-events:auto;line-height:1.4}
-#dialog strong{display:block;color:#f0cf8b;margin-bottom:4px}
-#dialog button{margin-top:8px;background:#d5bd8b;color:#263027;border:0;border-radius:5px;padding:7px 16px;font-weight:700}
-#controls{position:fixed;inset:auto 0 18px 0;display:flex;justify-content:space-between;align-items:end;padding:0 18px;pointer-events:none}
-.pad{display:grid;grid-template-columns:48px 48px 48px;grid-template-rows:48px 48px 48px;gap:4px;pointer-events:auto}
-.ctrl{border:1px solid #e6d7b5aa;background:#17231dbb;color:#fff0cf;border-radius:12px;font-size:22px;font-weight:800;touch-action:none;user-select:none}
-.ctrl:active{background:#7c8d67}
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090814;font-family:Georgia,serif;touch-action:none;color:#f5e9dc}
+#game{width:100vw;height:100dvh;display:block;image-rendering:pixelated}
+#hud{position:fixed;inset:0;pointer-events:none}
+#brand{position:absolute;top:15px;left:18px;font:700 12px system-ui;letter-spacing:3px;color:#e8d9ef;text-shadow:0 0 14px #d48aff}
+#chapter{position:absolute;top:39px;left:18px;font:11px system-ui;letter-spacing:2px;color:#b9a7ca}
+#objective{position:absolute;top:15px;right:17px;text-align:right;font:12px/1.5 system-ui;color:#e8dced;background:#171225b8;border-right:2px solid #d78aff;padding:8px 12px;max-width:220px}
+#hint{position:absolute;left:50%;top:16px;transform:translateX(-50%);font:11px system-ui;letter-spacing:1px;color:#d5c4e0;background:#100d20a8;padding:7px 12px;border-radius:20px}
+#dialog{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:min(92vw,650px);padding:15px 18px;background:linear-gradient(120deg,#171225f5,#25182ef5);border:1px solid #a96bd4;border-left:4px solid #d68aff;box-shadow:0 10px 40px #0009;display:none;pointer-events:auto;font:14px/1.5 system-ui}
+#speaker{font-weight:800;color:#e6b7ff;font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:5px}
+#line{color:#f4eaf4}
+#close{display:block;margin:12px 0 0 auto;border:1px solid #c88ce7;background:#55336b;color:white;padding:7px 17px;border-radius:3px;font-weight:700}
+#controls{position:fixed;inset:auto 0 15px;display:flex;justify-content:space-between;align-items:end;padding:0 17px;pointer-events:none}
+.pad{display:grid;grid-template-columns:46px 46px 46px;grid-template-rows:42px 42px 42px;gap:3px;pointer-events:auto}
+.ctrl{border:1px solid #d9b7e877;background:#160f28cc;color:#f8eaff;border-radius:10px;font:700 19px system-ui;touch-action:none}
+.ctrl:active{background:#76458c}
 .up{grid-column:2}.left{grid-column:1;grid-row:2}.down{grid-column:2;grid-row:2}.right{grid-column:3;grid-row:2}
-#act{width:82px;height:58px;border-radius:50%;font-size:12px;letter-spacing:.5px;pointer-events:auto}
-@media (min-width:900px){#controls{padding:0 30px 20px}.pad{transform:scale(1.12);transform-origin:bottom left}}
-
-#dialog{align-items:center;gap:12px;min-height:128px}
-#dialog[style*="display: none"]{display:none!important}
-#portrait{width:112px;height:128px;flex:0 0 112px;background:#d1b98a;border:3px solid #e2d0a7;border-radius:5px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px #9d875f}
-#face{width:104px;height:116px;image-rendering:pixelated;background:#d1b98a}
-#dialogText{flex:1;min-width:0}
-#dialogText strong{font-size:15px}
-#dialogText span{font-size:14px}
-#dialog button{cursor:pointer}
-.npcHint{color:#f0cf8b}
-
-</style>
-</head>
+#act{width:78px;height:56px;border-radius:50%;font:700 10px system-ui;letter-spacing:1px;pointer-events:auto}
+@media(min-width:850px){#controls{padding:0 28px 22px}.pad{transform:scale(1.08);transform-origin:bottom left}}
+</style></head>
 <body>
-<canvas id="game" aria-label="Jogo Cedar Falls 1994"></canvas>
-<div id="hud">
- <div id="brand">CEDAR FALLS <span style="color:#e5c98d">• 1994 • 0.5.2</span></div>
- <div id="tip">Explore os caminhos de Cedar Falls e conheça seus moradores.</div>
- <div id="dialog">
- <div id="portrait" aria-hidden="true"><canvas id="face" width="144" height="160"></canvas></div>
- <div id="dialogText"><strong id="speaker">Cedar Falls</strong><span id="line"></span><br><button id="close">Continuar</button></div>
-</div>
-</div>
-<div id="controls">
- <div class="pad">
-  <button class="ctrl up" data-dir="up">▲</button>
-  <button class="ctrl left" data-dir="left">◀</button>
-  <button class="ctrl down" data-dir="down">▼</button>
-  <button class="ctrl right" data-dir="right">▶</button>
- </div>
- <button class="ctrl" id="act">INTERAGIR</button>
-</div>
+<canvas id="game"></canvas>
+<div id="hud"><div id="brand">CEDAR FALLS <span style="color:#d88bff">• 1994 • 0.6.0</span></div><div id="chapter">CAPÍTULO 01 — A VOLTA</div><div id="hint">EXPLORE • OBSERVE • INVESTIGUE</div><div id="objective">OBJETIVO<br><span id="goal">Encontre a entrada do motel.</span></div>
+<div id="dialog"><div id="speaker">Cedar Falls</div><div id="line"></div><button id="close">CONTINUAR</button></div></div>
+<div id="controls"><div class="pad"><button class="ctrl up" data-dir="up">▲</button><button class="ctrl left" data-dir="left">◀</button><button class="ctrl down" data-dir="down">▼</button><button class="ctrl right" data-dir="right">▶</button></div><button class="ctrl" id="act">INTERAGIR</button></div>
 <script>
-(() => {
-const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
-const dialog=document.getElementById('dialog'),line=document.getElementById('line'),speaker=document.getElementById('speaker');
-let W=960,H=540,scale=1,cam={x:0,y:0};
-const world={w:1900,h:1450};
-const player={x:900,y:710,w:20,h:30,speed:165,face:'down',walk:0};
-const keys={up:false,down:false,left:false,right:false};
-const buildings=[
- {x:150,y:170,w:150,h:145,c:'#d58a67',name:'CASA',roof:'#87513f',style:0},
- {x:430,y:115,w:190,h:165,c:'#d9b77c',name:'CASA',roof:'#80513d',style:3,kind:'lhouse'},
- {x:790,y:145,w:175,h:175,c:'#d5b27c',name:'CASA',roof:'#655044',style:4,kind:'twofloor'},
- {x:1260,y:120,w:180,h:155,c:'#d98768',name:'CASA',roof:'#89513f',style:1},
- {x:1550,y:90,w:205,h:190,c:'#e6d0a0',name:'CASA',roof:'#65584d',style:5,kind:'mansion'},
- {x:235,y:500,w:220,h:190,c:'#d8c49b',name:'BIBLIOTECA',roof:'#526f67',style:6,kind:'library'},
- {x:690,y:420,w:150,h:135,c:'#e1b477',name:'PADARIA',roof:'#9a5e43',style:2},
- {x:1000,y:420,w:155,h:140,c:'#a9c28b',name:'FARMÁCIA',roof:'#557c66',style:2},
- {x:1335,y:495,w:230,h:195,c:'#d5b77f',name:'MERCADO',roof:'#6a5945',style:7,kind:'market'},
- {x:1594,y:480,w:180,h:150,c:'#d98768',name:'CAFÉ',roof:'#85503f',style:2},
- {x:360,y:1030,w:165,h:150,c:'#b9c984',name:'CASA',roof:'#647b4e',style:0},
- {x:760,y:1110,w:170,h:150,c:'#dfb477',name:'CASA',roof:'#8d5943',style:1},
- {x:1190,y:1040,w:160,h:150,c:'#d18461',name:'CASA',roof:'#85513d',style:0},
- {x:1510,y:1190,w:180,h:150,c:'#e3c486',name:'CASA',roof:'#746247',style:1},
- {x:900,y:850,w:185,h:155,c:'#c68b6b',name:'DINER',roof:'#65594b',style:8,kind:'diner'}
+(()=> {
+const c=document.getElementById('game'),g=c.getContext('2d'),goal=document.getElementById('goal'),dialog=document.getElementById('dialog'),speaker=document.getElementById('speaker'),line=document.getElementById('line');
+let W=960,H=540,dpr=1,cam=0,last=performance.now(),dialogue=null,step=0;
+const worldW=1900,ground=405,keys={left:false,right:false,up:false,down:false};
+const player={x:270,y:ground,w:22,h:48,speed:185,face:1,walk:0};
+const objects=[
+ {x:1120,y:ground-8,r:85,name:'Entrada do motel',kind:'motel',text:'O letreiro diz MOTEL — VAGAS. A recepção ainda está aberta. Você decide passar a noite antes de procurar a casa dos seus pais pela manhã.'},
+ {x:650,y:ground-5,r:70,name:'Telefone público',kind:'phone',text:'O telefone público está quase sem iluminação. Você tenta ligar para a casa dos seus pais, mas ninguém atende. O silêncio do outro lado parece ainda mais estranho naquela noite.'},
+ {x:1510,y:ground-5,r:72,name:'Carro abandonado',kind:'car',text:'Um sedã antigo está parado perto da cerca. Há poeira no vidro e um jornal dobrado no banco. A data na capa é de cinco meses atrás.'},
+ {x:320,y:ground-5,r:65,name:'Placa de Cedar Falls',kind:'sign',text:'CEDAR FALLS — população 4.812. A placa está gasta pelo tempo. Depois de nove anos longe, você finalmente voltou.'}
 ];
-const trees=[[80,250],[360,180],[650,250],[1020,170],[1510,160],[1800,500],[110,720],[550,430],[900,390],[1190,360],[1770,1010],[100,1150],[650,930],[1030,1200],[1410,900],[1810,1300],[520,1300],[90,900],[270,880],[720,180],[1130,210],[1780,780],[300,1240],[980,1320],[1540,960],[1830,220],[40,520],[620,1120]];
-const bushes=[[120,330],[360,350],[620,180],[980,280],[1160,200],[1480,330],[1800,430],[180,500],[530,700],[850,650],[1200,680],[1550,650],[1810,820],[230,950],[590,1080],[1000,1030],[1380,1150],[1740,1210],[460,250],[740,900],[1320,920],[1660,1080],[280,700],[1050,250],[1840,1120]];
-const flowers=[[200,350],[225,360],[610,330],[640,340],[950,330],[975,340],[1190,470],[1220,480],[1530,500],[1550,510],[620,800],[650,810],[870,970],[900,980],[1150,900],[1180,910],[1450,1000],[1480,1010],[300,1250],[330,1260],[180,620],[390,870],[590,520],[710,1040],[980,1160],[1160,300],[1380,820],[1620,930],[1720,1180],[250,1320],[760,250],[1800,680]];
-const grassTufts=[];
-for(let i=0;i<190;i++){
- const gx=25+((i*137)%1830), gy=25+((i*223)%1390);
- const nearBuilding=buildings.some(b=>gx>b.x-28&&gx<b.x+b.w+28&&gy>b.y-30&&gy<b.y+b.h+25);
- if(!nearBuilding)grassTufts.push([gx,gy]);
-}
-const npcs=[
- {x:351,y:694,name:'Evelyn',role:'Moradora',shirt:'#9b6b83',hair:'#5b392e',skin:'#d9a27c',lines:['Você voltou para Cedar Falls? Faz bastante tempo que não te vejo por aqui.','A cidade parece igual, mas algumas coisas mudaram. Você vai perceber.'],walkSpeed:43,wait:1,phase:0,dir:'down',route:[[351,694],[351,760],[500,760],[900,760],[900,360],[500,360],[500,760],[351,760],[351,694]],routeIndex:0,targetX:351,targetY:760,doorX:351,doorY:694,hidden:false,insideTimer:0,visits:0},
- {x:999,y:1025,name:'Thomas',role:'Mecânico',shirt:'#526878',hair:'#b68a55',skin:'#c58f6d',lines:['O carro está fazendo um barulho estranho? Hoje não estou trabalhando na oficina.','Se precisar de ajuda para encontrar alguém na cidade, pergunte por aí.'],walkSpeed:40,wait:2,phase:0,dir:'left',route:[[999,1025],[999,1050],[1132,1050],[1132,760],[1250,760],[1250,360],[900,360],[900,760],[1132,760],[1132,1400],[1600,1400],[1600,1355],[1600,1400],[1132,1400],[1132,1050],[999,1050],[999,1025]],routeIndex:0,targetX:999,targetY:1050,doorX:999,doorY:1025,hidden:false,insideTimer:0,visits:0},
- {x:1690,y:654,name:'June',role:'Estudante',shirt:'#6b805d',hair:'#30251f',skin:'#e0b18d',lines:['A biblioteca guarda jornais antigos. Às vezes, as notícias mais interessantes estão esquecidas.','Meu avô diz que Cedar Falls já teve dias bem esquisitos.'],walkSpeed:44,wait:.7,phase:0,dir:'down',route:[[1690,654],[1690,760],[1250,760],[900,760],[900,360],[1250,360],[1250,760],[1690,760],[1690,654]],routeIndex:0,targetX:1690,targetY:760,doorX:1690,doorY:654,hidden:false,insideTimer:0,visits:0},
- {x:250,y:360,name:'Walter',role:'Carteiro',shirt:'#b66e45',hair:'#514034',skin:'#c58f6d',lines:['As cartas chegam cedo por aqui. Hoje tem bastante correspondência.','Conheço quase todo mundo nesta cidade. Quase.'],walkSpeed:31,wait:1.5,phase:0,dir:'right',hideOnLoop:false,route:[[250,360],[500,360],[500,760],[250,760],[250,360]],routeIndex:0,targetX:500,targetY:360},
- {x:720,y:760,name:'Martha',role:'Florista',shirt:'#8caa65',hair:'#704b39',skin:'#e0b18d',lines:['As flores ficam mais bonitas depois da chuva.','Estou levando algumas encomendas para o centro.'],walkSpeed:34,wait:2,phase:0,dir:'right',hideOnLoop:false,route:[[720,760],[900,760],[900,360],[720,360],[720,760]],routeIndex:0,targetX:900,targetY:760},
- {x:1080,y:360,name:'Frank',role:'Morador',shirt:'#557d91',hair:'#514034',skin:'#d2a17c',lines:['O movimento na cidade anda maior ultimamente.','Vi um carro diferente passando por aqui ontem.'],walkSpeed:29,wait:2.8,phase:0,dir:'left',hideOnLoop:false,route:[[1080,360],[1250,360],[1250,760],[1080,760],[1080,360]],routeIndex:0,targetX:1250,targetY:360},
- {x:1450,y:760,name:'Nora',role:'Moradora',shirt:'#b47c9a',hair:'#49332d',skin:'#e5b68e',lines:['O café costuma ficar cheio no fim da tarde.','Você já conhece todas as ruas daqui?'],walkSpeed:32,wait:1.2,phase:0,dir:'left',hideOnLoop:false,route:[[1450,760],[1250,760],[1250,360],[1450,360],[1450,760]],routeIndex:0,targetX:1250,targetY:760},
- {x:680,y:1400,name:'Eddie',role:'Entregador',shirt:'#c28a4f',hair:'#654936',skin:'#c58f6d',lines:['Tenho algumas entregas para fazer no bairro sul.','As ruas daqui parecem simples, mas sempre me perco.'],walkSpeed:33,wait:2,phase:0,dir:'right',hideOnLoop:false,route:[[680,1400],[845,1400],[845,1275],[845,1400],[680,1400]],routeIndex:0,targetX:845,targetY:1400},
- {x:1500,y:360,name:'Grace',role:'Professora',shirt:'#7c8dba',hair:'#78523c',skin:'#e1b28c',lines:['A escola está preparando uma feira para a próxima semana.','Os jovens daqui têm muita curiosidade.'],walkSpeed:30,wait:1.8,phase:0,dir:'left',hideOnLoop:false,route:[[1500,360],[1250,360],[1250,760],[1500,760],[1500,360]],routeIndex:0,targetX:1250,targetY:360}
-];
-const rectsOverlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
-for(let i=0;i<buildings.length;i++){
- const b=buildings[i];
- for(let j=i+1;j<buildings.length;j++){
-  if(rectsOverlap(b,buildings[j]))console.warn('Construções sobrepostas:',b.name,buildings[j].name);
- }
-}
-let solids=buildings.map(b=>({x:b.x-3,y:b.y+8,w:b.w+6,h:b.h-8}));
-const roadRoutes=[
- [[0,360],[1900,360]],[[0,760],[1900,760]],[[0,1400],[1900,1400]],
- [[500,360],[500,760]],[[900,360],[900,760]],[[1250,360],[1250,760]],
- [[225,360],[225,315]],[[517,360],[517,265]],[[865,360],[865,305]],
- [[1350,360],[1350,275]],[[1665,360],[1665,250]],
- [[351,760],[351,694]],[[765,760],[765,570]],[[1077,760],[1077,575]],
- [[1452,760],[1452,685]],[[1690,760],[1690,654]],
- [[1132,760],[1132,1400]],[[442,1400],[442,1195]],
- [[845,1400],[845,1275]],[[1270,1400],[1270,1205]],[[1600,1400],[1600,1355]],
- [[999,1025],[999,1050],[1132,1050],[1132,1400]]
-];
-const pathSegments=roadRoutes.flatMap(route=>route.slice(1).map((point,i)=>[route[i],point]));
-function roadDistance(x,y){
- let best=1e9;
- for(const [a,b] of pathSegments){
-  const dx=b[0]-a[0],dy=b[1]-a[1],len=dx*dx+dy*dy;
-  const t=len?Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/len)):0;
-  best=Math.min(best,Math.hypot(x-(a[0]+t*dx),y-(a[1]+t*dy)));
- }
- return best;
-}
-function nearPath(x,y){return roadDistance(x,y)<49;}
-function clearDecor(x,y){
- const building=buildings.some(b=>x>b.x-22&&x<b.x+b.w+22&&y>b.y-24&&y<b.y+b.h+24);
- return !building&&!nearPath(x,y);
-}
-for(let i=grassTufts.length-1;i>=0;i--)if(!clearDecor(grassTufts[i][0],grassTufts[i][1]))grassTufts.splice(i,1);
-for(let i=trees.length-1;i>=0;i--)if(!clearDecor(trees[i][0],trees[i][1]))trees.splice(i,1);
-for(let i=bushes.length-1;i>=0;i--)if(!clearDecor(bushes[i][0],bushes[i][1]))bushes.splice(i,1);
-for(let i=flowers.length-1;i>=0;i--)if(!clearDecor(flowers[i][0],flowers[i][1]))flowers.splice(i,1);
-solids=[...solids,...trees.map(([x,y])=>({x:x-12,y:y-5,w:24,h:31})),...bushes.map(([x,y])=>({x:x-12,y:y-7,w:24,h:18}))];
+function resize(){dpr=Math.min(devicePixelRatio||1,2);c.width=Math.floor(innerWidth*dpr);c.height=Math.floor(innerHeight*dpr);W=c.width;H=c.height;g.imageSmoothingEnabled=false}addEventListener('resize',resize);resize();
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-function resize(){const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.floor(innerWidth*dpr);canvas.height=Math.floor(innerHeight*dpr);canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';W=canvas.width;H=canvas.height;scale=Math.min(W/960,H/540);ctx.imageSmoothingEnabled=false}
-addEventListener('resize',resize);resize();
-function roundedRect(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
-function drawBuilding(b){
- const x=b.x,y=b.y,w=b.w,h=b.h;
- const wall=b.c||'#d7b98a', roof=b.roof||'#80513d';
- const shade=(hex,amt)=>{const n=parseInt(hex.replace('#',''),16),r=Math.max(0,Math.min(255,(n>>16)+amt)),g=Math.max(0,Math.min(255,((n>>8)&255)+amt)),bl=Math.max(0,Math.min(255,(n&255)+amt));return '#'+[r,g,bl].map(v=>v.toString(16).padStart(2,'0')).join('')};
- const poly=(pts,col,stroke)=>{ctx.fillStyle=col;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}};
- const rect=(a,c,d,e,col)=>{ctx.fillStyle=col;ctx.fillRect(a,c,d,e)};
- const line=(pts,col,width=2)=>{ctx.strokeStyle=col;ctx.lineWidth=width;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke()};
- const side=22, roofTop=y-12, eave=y+39, frontTop=y+43, bottom=y+h-8;
- // Sombra projetada e fundação: ficam atrás de toda a fachada.
- ctx.save();
- ctx.globalAlpha=.22;rect(x-10,bottom+4,w+side+22,12,'#263b2b');ctx.globalAlpha=1;
- // Volume lateral direito, desenhado antes da fachada para nunca cobrir portas/janelas.
- poly([[x+w-3,frontTop],[x+w+side,bottom-12],[x+w+side,bottom],[x+w-3,bottom+7]],shade(wall,-48),'#654b39');
- for(let yy=frontTop+24;yy<bottom-5;yy+=20)line([[x+w+1,yy],[x+w+side-2,yy-8]],shade(wall,-24),2);
- // Fundação em duas faces.
- poly([[x-7,bottom],[x+w-3,bottom],[x+w+side,bottom-12],[x+w+side,bottom-3],[x+w-3,bottom+9],[x-7,bottom+9]],'#435b3b');
- rect(x-7,bottom,w+7,6,'#6e8550');
- // Fachada frontal única, sem desenhar portas ou janelas em cima umas das outras.
- rect(x,frontTop,w,bottom-frontTop,wall);
- rect(x+5,frontTop+6,w-10,5,shade(wall,18));
- // Textura sutil da parede.
- for(let yy=frontTop+18;yy<bottom-8;yy+=22)line([[x+7,yy],[x+w-7,yy]],shade(wall,-10),1);
- // Telhado em perspectiva: plano superior, caída frontal e face lateral.
- const ridgeX=x+w*.34, ridgeY=roofTop;
- poly([[x-13,eave-7],[ridgeX,ridgeY],[x+w+10,ridgeY+4],[x+w+side+12,eave-5],[x+w+side-2,eave+5],[x+w-7,eave+8]],shade(roof,-24),'#594234');
- poly([[x-13,eave-7],[ridgeX,ridgeY],[x+w*.78,ridgeY+1],[x+w+8,eave-4],[x+w+side+12,eave-5],[x+w+side-2,eave+5]],roof,'#594234');
- // Plano frontal do telhado e beiral espesso.
- poly([[x-13,eave-7],[x+w+8,eave-4],[x+w+side+12,eave+5],[x-8,eave+9]],shade(roof,-12),'#594234');
- line([[x-8,eave-6],[ridgeX,ridgeY+4],[x+w+5,eave-2]],shade(roof,35),3);
- // Telhas em fiadas com juntas alternadas, recortadas no plano.
- ctx.save();ctx.beginPath();ctx.moveTo(x-11,eave-8);ctx.lineTo(ridgeX,ridgeY+1);ctx.lineTo(x+w+8,eave-5);ctx.lineTo(x+w+side+8,eave+3);ctx.lineTo(x-8,eave+3);ctx.closePath();ctx.clip();
- for(let yy=roofTop+9;yy<eave+7;yy+=10){
-  line([[x-18,yy],[x+w+side+20,yy+2]],shade(roof,25),2);
-  for(let xx=x+8+(Math.floor(yy/10)%2)*9;xx<x+w+side;xx+=22)line([[xx,yy-3],[xx-3,yy+6]],shade(roof,-32),1);
- }
- ctx.restore();
- // Janelas: cada tipo recebe posições explícitas, sempre acima da porta.
- const win=(wx,wy,ww=34,wh=37)=>{
-  rect(wx-5,wy-5,ww+10,wh+10,'#644735');rect(wx,wy,ww,wh,'#80b7a7');
-  rect(wx+ww*.47,wy,4,wh,'#f3d59a');rect(wx,wy+wh*.48,ww,4,'#f3d59a');
-  rect(wx+4,wy+4,ww*.24,wh*.2,'#e6edc0');rect(wx-7,wy+wh+2,ww+14,4,'#d6b17a');
- };
- const door=(dx,dy,dw=38,dh=56)=>{
-  rect(dx-5,dy,dw+10,dh,'#543b2e');rect(dx,dy+3,dw,dh-3,'#986744');
-  rect(dx+dw-9,dy+dh*.55,3,4,'#f2d18b');
-  rect(dx-9,dy+dh-2,dw+18,6,'#ead2a0');
-  poly([[dx-12,dy+dh+4],[dx+dw+8,dy+dh+4],[dx+dw+14,dy+dh+10],[dx-6,dy+dh+10]],'#987650');
- };
- const sign=(txt,sy,width=Math.min(w-28,150))=>{
-  rect(x+w/2-width/2,sy,width,19,'#684938');ctx.fillStyle='#fff0c8';ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.fillText(txt,x+w/2,sy+13);
- };
- const center=x+w/2, doorY=bottom-61;
- if(b.kind==='market'){
-  sign('MERCADO',frontTop+10,Math.min(w-34,160));
-  rect(x+18,frontTop+47,w-36,58,'#654b39');rect(x+23,frontTop+52,w-46,48,'#8fc0ae');
-  for(let k=0;k<5;k++){rect(x+29+k*((w-62)/5),frontTop+56,(w-70)/5,38,k%2?'#a6cdbd':'#78a99b');rect(x+29+k*((w-62)/5),frontTop+91,(w-70)/5,3,'#f0d9a4')}
-  door(center-22,bottom-59,44,59);
- }else if(b.kind==='diner'){
-  sign('DINER',frontTop+8,Math.min(w-36,130));
-  win(x+18,frontTop+42,34,36);win(x+w-52,frontTop+42,34,36);
-  door(center-19,bottom-58);
- }else if(b.kind==='library'){
-  sign('BIBLIOTECA',frontTop+8,Math.min(w-28,142));
-  win(x+28,frontTop+43,37,48);win(x+w-65,frontTop+43,37,48);
-  door(center-21,bottom-63,42,63);
-  // Escadaria frontal em degraus largos, sem invadir a porta.
-  poly([[center-33,bottom+1],[center+33,bottom+1],[center+42,bottom+8],[center-24,bottom+8]],'#d7bd8c');
-  poly([[center-40,bottom+8],[center+40,bottom+8],[center+49,bottom+15],[center-31,bottom+15]],'#a98d66');
- }else if(b.kind==='twofloor'){
-  rect(x+7,frontTop+9,w-14,5,shade(wall,22));
-  win(x+23,frontTop+17,30,31);win(x+w-53,frontTop+17,30,31);
-  line([[x+13,frontTop+59],[x+w-13,frontTop+59]],'#785b43',5);
-  win(x+23,frontTop+68,30,31);win(x+w-53,frontTop+68,30,31);
-  door(center-19,bottom-58);
- }else if(b.kind==='mansion'){
-  win(x+27,frontTop+25,34,38);win(x+w-61,frontTop+25,34,38);
-  win(x+27,frontTop+77,34,35);win(x+w-61,frontTop+77,34,35);
-  door(center-21,bottom-62,42,62);
-  rect(x+w+5,frontTop+47,14,50,'#6d9a78');rect(x+w+8,frontTop+51,9,42,'#6bb7c2');
- }else{
-  if(b.name!=='CASA')sign(b.name,frontTop+8,Math.min(w-32,138));
-  const wy=frontTop+(b.name==='CASA'?25:39);
-  win(x+20,wy,34,37);win(x+w-54,wy,34,37);
-  door(center-19,bottom-58);
- }
- // Pequenos detalhes de acabamento e sombra sob o beiral.
- line([[x-5,eave+10],[x+w+side+5,eave+12]],'#f0cf91',2);
- ctx.restore();
+function rect(x,y,w,h,col){g.fillStyle=col;g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function poly(points,col){g.fillStyle=col;g.beginPath();points.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fill()}
+function glow(x,y,r,col){const a=g.createRadialGradient(x,y,1,x,y,r);a.addColorStop(0,col);a.addColorStop(1,'#00000000');g.fillStyle=a;g.fillRect(x-r,y-r,r*2,r*2)}
+function text(t,x,y,size,color,align='center'){g.textAlign=align;g.font='bold '+size+'px system-ui';g.fillStyle=color;g.fillText(t,x,y)}
+function drawSky(){const gr=g.createLinearGradient(0,0,0,ground+30);gr.addColorStop(0,'#100d24');gr.addColorStop(.55,'#29203e');gr.addColorStop(1,'#60405c');g.fillStyle=gr;g.fillRect(0,0,worldW,ground+30);
+ for(let i=0;i<85;i++){let x=(i*173+39)%worldW,y=22+(i*71)%210;rect(x,y,2,2,i%4?'#b8a9d4':'#f6d7ff')}
+ // Silhueta distante da floresta e colinas
+ poly([[0,310],[120,260],[250,302],[380,245],[520,300],[690,250],[850,290],[1020,235],[1190,292],[1380,245],[1540,300],[1710,252],[1900,290],[1900,420],[0,420]],'#211b35');
+ for(let i=0;i<40;i++){let x=i*51-12,h=45+(i*37)%78;poly([[x,365],[x+25,365-h],[x+51,365]],i%3?'#171b2d':'#1c2034')}
 }
-function drawTree(x,y){
- // Copa maior, em camadas assimétricas, com sombras e folhas em vários tons.
- ctx.fillStyle='#725038';ctx.fillRect(x-5,y+12,11,27);ctx.fillStyle='#98653d';ctx.fillRect(x-2,y+13,3,22);
- ctx.fillStyle='#466b3c';ctx.fillRect(x-29,y-13,58,35);ctx.fillRect(x-22,y-27,44,26);
- ctx.fillStyle='#568345';ctx.fillRect(x-24,y-20,48,28);ctx.fillRect(x-15,y-34,34,22);
- ctx.fillStyle='#6d9b4c';ctx.fillRect(x-18,y-25,35,22);ctx.fillRect(x-8,y-37,22,18);
- ctx.fillStyle='#8db85b';ctx.fillRect(x-13,y-27,12,9);ctx.fillRect(x+5,y-18,10,8);ctx.fillRect(x-2,y-39,8,7);
- ctx.fillStyle='#3d633b';ctx.fillRect(x-27,y+2,12,9);ctx.fillRect(x+16,y-2,11,10);
+function house(x,y,w,h,variant=0){rect(x+8,y+15,w,h,'#171526');poly([[x-10,y+18],[x+w*.48,y-36],[x+w+12,y+18]],'#292035');rect(x,y+18,w,h-18,variant?'#343044':'#302b40');rect(x+9,y+25,w-18,5,'#51445a');
+ const cols=['#f4c77d','#eebd78','#ffdc9c'];for(let i=0;i<2;i++){let wx=x+24+i*(w-68);rect(wx,y+48,30,35,'#17182a');rect(wx+3,y+51,24,29,cols[(variant+i)%3]);rect(wx+13,y+51,3,29,'#785d62');rect(wx,y+65,30,3,'#785d62');glow(wx+15,y+65,58,'#f5bd6c26')}
+ rect(x+w/2-15,y+h-50,31,50,'#211b2a');rect(x+w/2+8,y+h-25,3,3,'#e8c68a');
 }
-function drawBush(x,y){
- ctx.fillStyle='#3e6b3b';ctx.fillRect(x-15,y-2,30,13);
- ctx.fillStyle='#5d9148';ctx.fillRect(x-12,y-8,15,15);ctx.fillRect(x-1,y-12,17,19);ctx.fillRect(x+8,y-5,12,13);
- ctx.fillStyle='#88ae55';ctx.fillRect(x-7,y-7,6,5);ctx.fillRect(x+4,y-10,5,5);
-}
-function drawFlower(x,y,i){
- const petal=i%3===0?'#f4df85':i%3===1?'#e99b91':'#fff0cf';
- ctx.fillStyle='#588346';ctx.fillRect(x,y+2,2,7);
- ctx.fillStyle=petal;ctx.fillRect(x-2,y-2,3,3);ctx.fillRect(x+1,y-2,3,3);ctx.fillRect(x-1,y-4,3,3);
- ctx.fillStyle='#e5c875';ctx.fillRect(x,y-2,2,2);
-}
-function drawGrassTuft(x,y,i){
- ctx.fillStyle=i%4===0?'#a5c276':'#739b55';
- ctx.fillRect(x,y,2,5);ctx.fillRect(x+3,y-2,2,7);ctx.fillRect(x+6,y+1,2,4);
-}
-function updateNPCs(dt){
- for(const n of npcs){
-  n.phase+=dt;
-  if(n.hidden){
-   n.insideTimer-=dt;
-   if(n.insideTimer<=0){
-    n.hidden=false;n.x=n.doorX;n.y=n.doorY;
-    n.routeIndex=0;n.targetX=n.route[1][0];n.targetY=n.route[1][1];n.wait=.7;
-   }
-   continue;
-  }
-  if(n.wait>0){n.wait=Math.max(0,n.wait-dt);continue;}
-  let dx=n.targetX-n.x,dy=n.targetY-n.y;
-  // Cada trecho da rota é ortogonal; nunca corta caminho na diagonal.
-  if(Math.abs(dx)>1)dy=0;else dx=0;
-  const d=Math.abs(dx)+Math.abs(dy);
-  if(d<1.5){
-   n.x=n.targetX;n.y=n.targetY;
-   n.routeIndex=(n.routeIndex+1)%n.route.length;
-   if(n.routeIndex===0&&n.hideOnLoop!==false){n.visits++;n.hidden=true;n.insideTimer=30;continue;}
-   const t=n.route[n.routeIndex];n.targetX=t[0];n.targetY=t[1];n.wait=.18;continue;
-  }
-  const vx=dx===0?0:Math.sign(dx),vy=dy===0?0:Math.sign(dy);
-  const step=Math.min(d,n.walkSpeed*dt),tx=n.x+vx*step,ty=n.y+vy*step;
-  const test={x:tx,y:ty,w:16,h:25};
-  const onRoad=roadDistance(tx,ty)<10;
-  const hitsBuilding=solids.some(b=>overlaps(test,b));
-  if(onRoad&&!hitsBuilding){
-   n.x=tx;n.y=ty;n.dir=vx?(vx<0?'left':'right'):(vy<0?'up':'down');
-  }else{
-   // Aguarda o outro morador liberar o trecho; não pula waypoint nem desvia pelo gramado.
-   n.wait=.2;
-  }
- }
-}
-function drawPlayer(){
- const x=Math.round(player.x),y=Math.round(player.y),step=player.walk&&Math.floor(player.walk*9)%2?3:0;
- const px=(a,b,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x+a,y+b,w,h)};
- ctx.fillStyle='#20271f77';ctx.fillRect(x-13,y+17,26,6);
- px(-10,10+step,8,5,'#302a27');px(2,10-step,9,5,'#302a27');
- px(-9,0+step,7,13-step,'#35424b');px(2,0-step,7,13+step,'#35424b');
- px(-8,2+step,2,8,'#66727a');px(3,-step,2,8,'#66727a');
- px(-12,-18,24,20,'#344b5a');px(-9,-17,18,3,'#647d88');
- px(-3,-17,6,15,'#d5c29a');px(-2,-12,4,2,'#8d7254');
- px(-14,-15,4,12,'#344b5a');px(10,-15,4,12,'#344b5a');
- px(-14,-4,4,4,'#c58f6d');px(10,-4,4,4,'#c58f6d');
- px(-4,-24,8,7,'#c58f6d');px(-9,-40,18,18,'#d9a27c');
- px(-10,-44,20,8,'#30251f');px(-9,-39,5,7,'#30251f');px(5,-39,5,7,'#30251f');
- px(-7,-37,5,2,'#49352e');
- if(player.face!=='up'){
-  px(-5,-33,3,3,'#292321');px(3,-33,3,3,'#292321');
-  px(-4,-34,1,1,'#fff0d4');px(4,-34,1,1,'#fff0d4');
-  px(-1,-27,2,2,'#b97861');px(-2,-23,4,1,'#854d45');
- }
- px(8,-15,3,8,'#d3b27b');px(8,-8,3,2,'#f0d59b');
+function motel(){const x=930,y=194,w=390,h=212;
+ rect(x+14,y+20,w,215,'#111321');poly([[x-18,y+38],[x+35,y-5],[x+w-30,y-5],[x+w+15,y+38]],'#30223e');rect(x,y+35,w,177,'#4a3c51');rect(x+8,y+45,w-16,9,'#8c648a');rect(x+12,y+58,w-24,7,'#30243c');
+ for(let i=0;i<5;i++){let wx=x+28+i*70;rect(wx, y+85,49,60,'#17172b');rect(wx+4,y+89,41,52,i%2?'#e6b56f':'#c68b83');rect(wx+22,y+89,4,52,'#75576b');rect(wx,y+113,49,4,'#75576b');glow(wx+25,y+115,68,'#f3b96b38')}
+ rect(x+166,y+143,58,69,'#1d182a');rect(x+174,y+151,42,61,'#8c5a54');rect(x+206,y+178,4,4,'#ffd99a');
+ // sign and neon
+ rect(x+90,y-31,212,39,'#171225');rect(x+96,y-25,200,28,'#2b193e');text('MOTEL',x+196,y-4,23,'#f3b7ff');glow(x+196,y-10,95,'#d84cff66');rect(x+90,y+7,212,4,'#d78aff');
+ rect(x-5,y+210,w+25,9,'#1b1726');rect(x+10,y+218,w+10,8,'#5c4554');
 }
 function drawWorld(){
- ctx.fillStyle='#9dbb70';ctx.fillRect(0,0,world.w,world.h);
- for(let i=0;i<34;i++){
-  const x=(i*311)%world.w,y=(i*197)%world.h;
-  ctx.fillStyle=i%2?'#a8c77a':'#91b16d';ctx.fillRect(x,y,105+(i%4)*17,62+(i%3)*13);
- }
- ctx.lineCap='butt';ctx.lineJoin='round';
- const drawRoadLayer=(color,width,alpha=1,dash=[])=>{
-  ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.beginPath();
-  for(const route of roadRoutes){ctx.moveTo(route[0][0],route[0][1]);for(let i=1;i<route.length;i++)ctx.lineTo(route[i][0],route[i][1]);}
-  ctx.stroke();ctx.restore();
- };
- // Rede conectada desenhada uma vez por camada, sem traçados duplicados.
- drawRoadLayer('#8e5f3d',64,.94);
- drawRoadLayer('#c18450',56,1);
- drawRoadLayer('#e2ae70',46,1);
- drawRoadLayer('#e9bd83',34,1);
- // Sem marcações: estrada de terra contínua.
- grassTufts.forEach((g,i)=>drawGrassTuft(g[0],g[1],i));
- bushes.forEach(b=>drawBush(...b));flowers.forEach((f,i)=>drawFlower(f[0],f[1],i));
- trees.forEach(t=>drawTree(...t));buildings.forEach(drawBuilding);npcs.filter(n=>!n.hidden).forEach(drawNPC);
- // Sem marcas artificiais sobre o leito de terra.
- ctx.strokeStyle='#739657';ctx.lineWidth=5;ctx.strokeRect(2,2,world.w-4,world.h-4);
+ drawSky();
+ // Casas iluminadas no horizonte e na lateral da estrada
+ house(80,260,175,152,0);house(360,279,145,133,1);house(1460,267,190,145,1);house(1690,286,150,126,0);
+ // Motel é o centro visual da cena
+ motel();
+ // Postes e telefone público
+ rect(594,210,7,196,'#211c2c');rect(580,208,35,7,'#211c2c');rect(586,215,20,4,'#e5a6ff');glow(596,223,90,'#bd5cff35');
+ rect(628,323,38,78,'#202536');rect(633,328,28,31,'#d4b2d9');rect(638,332,18,21,'#241d35');rect(640,366,14,5,'#d9c1e0');rect(642,377,10,18,'#4d5264');text('PHONE',647,316,8,'#d7c2e9');
+ // carro parado
+ rect(1455,363,132,33,'#121726');rect(1470,345,91,31,'#24283b');poly([[1478,345],[1495,323],[1540,323],[1560,345]],'#32344a');rect(1488,329,26,14,'#a2a6b8');rect(1518,329,27,14,'#a2a6b8');rect(1468,379,17,17,'#0b0e18');rect(1556,379,17,17,'#0b0e18');rect(1460,366,8,7,'#f5c98a');rect(1578,366,8,7,'#f5c98a');
+ // chão úmido e faixa de asfalto
+ const gr=g.createLinearGradient(0,ground,0,540);gr.addColorStop(0,'#292338');gr.addColorStop(1,'#0e1320');g.fillStyle=gr;g.fillRect(0,ground,worldW,180);
+ rect(0,ground+65,worldW,2,'#71617b');rect(0,ground+69,worldW,1,'#3c344b');
+ for(let i=0;i<36;i++){let x=i*61+18,y=ground+24+(i*29)%90;rect(x,y,18+(i%4)*7,2,'#8a719255')}
+ // poças com reflexo roxo e dourado
+ for(let i=0;i<13;i++){let x=90+i*143,y=ground+92+(i*17)%48;g.fillStyle='#806b9b33';g.beginPath();g.ellipse(x,y,24+(i%3)*9,3,0,0,Math.PI*2);g.fill()}
+ // poste de luz distante
+ rect(1770,200,5,206,'#171827');rect(1750,198,45,5,'#242138');glow(1774,210,120,'#d1a3ff22');
+ // iluminação local noturna
+ glow(1120,260,260,'#bc55e833');glow(1120,390,230,'#a84ed322');glow(1480,345,150,'#f1b36c19');
 }
-function drawNPC(n){
- const x=Math.round(n.x),y=Math.round(n.y),step=n.wait<=0&&Math.floor(n.phase*8)%2?3:0;
- const px=(a,b,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x+a,y+b,w,h)};
- const skin=n.skin||'#d2a17c',hair=n.hair||'#514034',shirt=n.shirt||'#557d91',pants=n.pants||'#39464a';
- ctx.fillStyle='#26312677';ctx.fillRect(x-13,y+17,26,6);px(-10,10+step,8,5,'#302923');px(2,10-step,9,5,'#302923');
- px(-9,-1+step,7,13-step,pants);px(2,-1-step,7,13+step,pants);px(-12,-18,24,19,shirt);px(-14,-15,4,12,shirt);px(10,-15,4,12,shirt);
- px(-14,-4,4,4,skin);px(10,-4,4,4,skin);px(-3,-17,6,15,'#d7c39a');px(-4,-23,8,6,skin);px(-9,-39,18,17,skin);
- if(n.name==='Evelyn'){px(-11,-44,22,13,hair);px(-12,-38,5,18,hair);px(7,-38,6,19,hair);px(-8,-34,16,4,'#8b6250');px(-7,-32,6,4,'#5c4839');px(2,-32,6,4,'#5c4839');px(-1,-31,3,2,'#5c4839');}
- else if(n.name==='Thomas'){px(-10,-45,20,7,'#4b514b');px(-8,-49,16,5,'#74796b');px(-12,-42,24,3,'#4b514b');px(-7,-27,14,5,'#75503f');px(-4,-24,8,3,'#75503f');}
- else if(n.name==='June'){px(-10,-44,20,9,hair);px(-11,-37,5,19,hair);px(6,-38,6,18,hair);px(7,-39,9,10,hair);px(12,-31,5,15,hair);px(-14,-14,4,12,'#8c5b47');px(10,-14,4,12,'#8c5b47');}
- else if(n.name==='Walter'){px(-10,-45,20,8,hair);px(-13,-47,26,5,'#b66e45');px(-8,-51,17,5,'#b66e45');px(-3,-26,6,4,'#74503d');px(-1,-22,4,2,'#74503d');px(7,-15,5,8,'#f0dfbf');}
- else if(n.name==='Martha'){px(-12,-44,24,13,hair);px(-14,-39,7,17,hair);px(8,-40,7,18,hair);px(-10,-47,7,7,'#d7a76e');px(4,-48,7,7,'#d7a76e');px(-9,-20,18,7,'#f0e2c3');px(-8,-13,16,8,'#6b8c55');}
- else if(n.name==='Frank'){px(-10,-44,20,7,hair);px(-8,-39,4,6,hair);px(5,-39,4,6,hair);px(-7,-26,14,6,'#604638');px(-5,-23,10,4,'#604638');}
- else if(n.name==='Nora'){px(-11,-46,22,10,hair);px(-13,-38,6,22,hair);px(7,-39,7,22,hair);px(-9,-34,18,4,'#6a4638');px(8,-31,8,17,hair);px(-5,-18,10,5,'#f1d8e5');}
- else if(n.name==='Eddie'){px(-10,-44,20,8,hair);px(-12,-48,24,5,'#c28a4f');px(-7,-52,14,5,'#c28a4f');px(-14,-14,7,12,'#8b5a37');px(7,-14,7,12,'#8b5a37');px(-12,-4,24,5,'#8b5a37');}
- else if(n.name==='Grace'){px(-10,-45,20,8,hair);px(-12,-39,6,17,hair);px(7,-39,6,17,hair);px(-7,-34,14,4,'#a77956');px(-7,-32,6,4,'#493b33');px(2,-32,6,4,'#493b33');px(-1,-31,3,2,'#493b33');px(8,-17,5,10,'#eee2c6');}
- else{px(-10,-44,20,8,hair);px(-9,-39,4,7,hair);px(5,-39,4,7,hair);}
- px(-5,-32,3,3,'#342923');px(3,-32,3,3,'#342923');px(-1,-27,2,2,'#b97861');px(-2,-23,4,1,'#854d45');
+function drawPlayer(){
+ const x=player.x,y=player.y,walk=Math.floor(player.walk*10)%2?2:0;
+ // sombra e silhueta com roupa escura
+ g.fillStyle='#05060bb0';g.beginPath();g.ellipse(x,y+2,17,5,0,0,Math.PI*2);g.fill();
+ rect(x-9,y-37,18,24,'#171824');rect(x-11,y-34,4,17,'#202232');rect(x+7,y-34,4,17,'#202232');
+ rect(x-8,y-14+walk,7,14-walk,'#151722');rect(x+1,y-14-walk,7,14+walk,'#151722');
+ rect(x-9,y-1+walk,8,4,'#090b12');rect(x+1,y-1-walk,9,4,'#090b12');
+ rect(x-7,y-53,14,17,'#b98268');rect(x-9,y-58,18,8,'#17131b');rect(x-9,y-51,4,10,'#211922');rect(x+5,y-51,4,10,'#211922');
+ rect(x-5+(player.face<0?-1:1),y-47,2,2,'#17131b');
 }
-function drawPortrait(n){
- const p=document.getElementById('face').getContext('2d');p.clearRect(0,0,144,160);p.imageSmoothingEnabled=false;
- const r=(x,y,w,h,c)=>{p.fillStyle=c;p.fillRect(x,y,w,h)},skin=n.skin||'#d2a17c',hair=n.hair||'#514034';
- r(0,0,144,160,'#d1b98a');r(5,5,134,150,'#d9c49a');r(8,8,128,144,'#c8ae7d');r(12,119,120,41,n.shirt);r(55,108,34,25,skin);
- r(31,29,82,85,hair);
- if(n.name==='Evelyn'){r(25,37,22,79,hair);r(98,38,22,80,hair);r(25,24,94,25,'#5b392e');}
- else if(n.name==='Thomas'){r(25,20,94,20,'#4b514b');r(37,15,70,16,'#74796b');r(24,31,96,8,'#4b514b');}
- else if(n.name==='June'){r(23,25,24,94,hair);r(98,29,24,89,hair);r(101,20,25,28,hair);r(116,42,13,42,hair);}
- else if(n.name==='Walter'){r(25,19,94,18,'#b66e45');r(37,13,70,12,'#b66e45');r(23,30,98,8,hair);}
- else if(n.name==='Martha'){r(22,31,25,73,hair);r(98,30,25,73,hair);r(27,18,25,27,'#d7a76e');r(88,17,25,27,'#d7a76e');}
- else if(n.name==='Frank'){r(27,25,90,26,hair);r(28,91,88,29,'#604638');}
- else if(n.name==='Nora'){r(20,31,27,86,hair);r(98,30,27,88,hair);r(105,44,22,47,hair);}
- else if(n.name==='Eddie'){r(24,18,96,18,'#c28a4f');r(36,11,70,13,'#c28a4f');r(23,31,98,7,hair);}
- else if(n.name==='Grace'){r(24,28,23,84,hair);r(99,29,22,84,hair);r(31,20,82,18,'#a77956');}
- r(43,43,58,69,skin);r(36,62,8,25,skin);r(100,62,8,25,skin);
- if(['Walter','Frank','Thomas'].includes(n.name)){r(45,88,54,22,'#75503f');r(52,91,40,13,'#9a6952');}else{r(45,42,54,13,hair);}
- r(49,74,17,3,'#604237');r(79,74,17,3,'#604237');r(51,81,13,8,'#f5e7d2');r(80,81,13,8,'#f5e7d2');
- r(56,82,5,6,'#342923');r(85,82,5,6,'#342923');r(69,89,6,9,'#b97861');r(45,96,12,5,'#d88f80');r(87,96,12,5,'#d88f80');r(65,108,15,2,'#87534a');
- if(n.name==='Evelyn'||n.name==='Grace'){p.strokeStyle='#59483d';p.lineWidth=3;p.strokeRect(46,76,23,16);p.strokeRect(76,76,23,16);p.beginPath();p.moveTo(69,83);p.lineTo(76,83);p.stroke();}
- if(n.name==='Martha'){r(48,123,48,37,'#eee0c6');r(62,123,20,37,'#8caa65');}
- if(n.name==='Eddie'){r(18,120,20,35,'#8b5a37');r(106,120,20,35,'#8b5a37');}
- p.strokeStyle='#8e7956';p.lineWidth=3;p.strokeRect(1,1,142,158);
+function draw(){const s=Math.min(W/960,H/540);const vw=960/s;cam=clamp(player.x-vw*.46,0,worldW-vw);g.setTransform(1,0,0,1,0,0);g.fillStyle='#090814';g.fillRect(0,0,W,H);g.setTransform(s,0,0,s,-cam*s,0);drawWorld();drawPlayer();
+ // vinheta cinematográfica
+ g.setTransform(s,0,0,s,0,0);const v=g.createRadialGradient(480,260,130,480,260,620);v.addColorStop(0,'#00000000');v.addColorStop(1,'#05040d99');g.fillStyle=v;g.fillRect(0,0,960,540);
 }
-function overlaps(a,b){return a.x-a.w/2 < b.x+b.w && a.x+a.w/2>b.x && a.y-a.h/2<b.y+b.h && a.y+a.h/2>b.y}
-function move(dx,dy,dt){if(!dx&&!dy){player.walk=0;return}if(dx!==0)dy=0;else if(dy!==0)dx=0;player.face=Math.abs(dx)>Math.abs(dy)?(dx<0?'left':'right'):(dy<0?'up':'down');const nx=player.x+dx*player.speed*dt,ny=player.y+dy*player.speed*dt;
-let test={...player,x:nx};const hitsNpc=(candidate)=>npcs.some(n=>!n.hidden&&Math.abs(candidate.x-n.x)<18&&Math.abs(candidate.y-n.y)<25);if(nx>20&&nx<world.w-20&&!solids.some(s=>overlaps(test,s))&&!hitsNpc(test))player.x=nx;
-test={...player,y:ny};if(ny>30&&ny<world.h-25&&!solids.some(s=>overlaps(test,s))&&!hitsNpc(test))player.y=ny;
-player.walk+=dt}
-let dialogueIndex=0,activeNpc=null;
-function interact(){
- let nearestNpc=null,npcDist=1e9;
- for(const n of npcs){if(n.hidden)continue;const d=Math.hypot(player.x-n.x,player.y-n.y);if(d<npcDist){npcDist=d;nearestNpc=n}}
- if(nearestNpc&&npcDist<82){
-  activeNpc=nearestNpc;dialogueIndex=0;speaker.textContent=activeNpc.name+' — '+activeNpc.role;
-  line.textContent=activeNpc.lines[dialogueIndex];drawPortrait(activeNpc);
-  dialog.style.display='flex';return;
- }
- let nearest=null,dist=1e9;
- for(const b of buildings){const d=Math.hypot(player.x-(b.x+b.w/2),player.y-(b.y+b.h/2));if(d<dist){dist=d;nearest=b}}
- activeNpc=null;
- if(nearest&&dist<180){
-  speaker.textContent=nearest.name==='DINER'?'Diner':nearest.name==='MERCADO'?'Mercado':nearest.name==='BIBLIOTECA'?'Biblioteca':'Casa';
-  line.textContent=nearest.name==='BIBLIOTECA'?'A biblioteca está fechada por enquanto. Talvez você encontre alguém por aqui durante o dia.':nearest.name==='DINER'?'O letreiro do diner range levemente com o vento.':'O lugar parece tranquilo. Ainda há muito para descobrir em Cedar Falls.';
- } else {speaker.textContent='Cedar Falls';line.textContent='Você observa a rua. A cidade parece comum... por enquanto.'}
- document.getElementById('face').getContext('2d').clearRect(0,0,144,160);
- dialog.style.display='flex';
+function show(title,msg){speaker.textContent=title;line.textContent=msg;dialog.style.display='block';}
+function interact(){if(dialog.style.display==='block'){advance();return}
+ let near=objects.map(o=>({o,d:Math.hypot(player.x-o.x,player.y-o.y)})).sort((a,b)=>a.d-b.d)[0];
+ if(near&&near.d<near.o.r){show(near.o.name,near.o.text);if(near.o.kind==='motel'&&step===0){step=1;goal.textContent='Entre no motel e descanse. Amanhã começa a investigação.'}return}
+ show('Cedar Falls','O vento frio atravessa o estacionamento. As luzes da cidade parecem familiares, mas você não sabe mais se ainda pertence a este lugar.');
 }
-
-document.getElementById('close').onclick=()=>{
- if(activeNpc && dialogueIndex < activeNpc.lines.length-1){
-  dialogueIndex++;line.textContent=activeNpc.lines[dialogueIndex];drawPortrait(activeNpc);
- } else {dialog.style.display='none';activeNpc=null;}
-};
-document.getElementById('act').onclick=interact;
-document.querySelectorAll('[data-dir]').forEach(btn=>{const d=btn.dataset.dir;btn.addEventListener('pointerdown',e=>{e.preventDefault();keys[d]=true;btn.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>btn.addEventListener(ev,()=>keys[d]=false))});
-const keyMap={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'};
-addEventListener('keydown',e=>{if(keyMap[e.key]){keys[keyMap[e.key]]=true;e.preventDefault()}if(e.key===' '||e.key==='Enter')interact()});
-addEventListener('keyup',e=>{if(keyMap[e.key])keys[keyMap[e.key]]=false});
-let last=performance.now();
-function frame(now){const dt=Math.min((now-last)/1000,.04);last=now;updateNPCs(dt);move((keys.right?1:0)-(keys.left?1:0),(keys.down?1:0)-(keys.up?1:0),dt);
-const viewW=960/1.22,viewH=540/1.22;cam.x=clamp(player.x-viewW/2,0,world.w-viewW);cam.y=clamp(player.y-viewH/2,0,world.h-viewH);
-ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#111a16';ctx.fillRect(0,0,W,H);
-const s=Math.min(W/960,H/540)*1.22;const logicalW=W/s,logicalH=H/s;const ox=(W-logicalW*s)/2,oy=(H-logicalH*s)/2;ctx.setTransform(s,0,0,s,ox-cam.x*s,oy-cam.y*s);drawWorld();drawPlayer();
-requestAnimationFrame(frame)}
-requestAnimationFrame(frame);
-
-document.addEventListener('contextmenu',e=>e.preventDefault());
-if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('Service worker:',err)));}
-
+function advance(){dialog.style.display='none';if(step===1&&player.x>980&&player.x<1350){step=2;goal.textContent='Amanhecerá em breve. Continue explorando o local.'}}
+document.getElementById('act').onclick=interact;document.getElementById('close').onclick=advance;
+document.querySelectorAll('[data-dir]').forEach(b=>{let d=b.dataset.dir;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[d]=true;b.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>keys[d]=false))});
+const km={ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right',ArrowUp:'up',w:'up',ArrowDown:'down',s:'down'};
+addEventListener('keydown',e=>{if(km[e.key]){keys[km[e.key]]=true;e.preventDefault()}if(e.key===' '||e.key==='Enter')interact()});addEventListener('keyup',e=>{if(km[e.key])keys[km[e.key]]=false});
+function frame(now){let dt=Math.min((now-last)/1000,.04);last=now;if(dialog.style.display!=='block'){let dx=(keys.right?1:0)-(keys.left?1:0),dy=(keys.down?1:0)-(keys.up?1:0);if(dx){player.x=clamp(player.x+dx*player.speed*dt,20,worldW-20);player.face=dx}if(dy)player.y=clamp(player.y+dy*player.speed*dt,ground-5,ground+90);player.walk+=Math.abs(dx)+Math.abs(dy)?dt:0}draw();requestAnimationFrame(frame)}
+requestAnimationFrame(frame);document.addEventListener('contextmenu',e=>e.preventDefault());
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 })();
-</script>
-</body></html>
+</script></body></html>
