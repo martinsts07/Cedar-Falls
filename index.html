@@ -95,9 +95,9 @@ for(let i=0;i<190;i++){
  if(!nearBuilding)grassTufts.push([gx,gy]);
 }
 const npcs=[
- {x:535,y:390,name:'Evelyn',role:'Moradora',shirt:'#9b6b83',hair:'#5b392e',skin:'#d9a27c',lines:['Você voltou para Cedar Falls? Faz bastante tempo que não te vejo por aqui.','A cidade parece igual, mas algumas coisas mudaram. Você vai perceber.'],homeX:535,homeY:390,walkSpeed:34,wait:1.2,phase:0,dir:'down',targetX:410,targetY:365},
- {x:865,y:700,name:'Thomas',role:'Mecânico',shirt:'#526878',hair:'#b68a55',skin:'#c58f6d',lines:['O carro está fazendo um barulho estranho? Hoje não estou trabalhando na oficina.','Se precisar de ajuda para encontrar alguém na cidade, pergunte por aí.'],homeX:865,homeY:700,walkSpeed:27,wait:2.4,phase:0,dir:'left',targetX:680,targetY:680},
- {x:1470,y:820,name:'June',role:'Estudante',shirt:'#6b805d',hair:'#30251f',skin:'#e0b18d',lines:['A biblioteca guarda jornais antigos. Às vezes, as notícias mais interessantes estão esquecidas.','Meu avô diz que Cedar Falls já teve dias bem esquisitos.'],homeX:1470,homeY:820,walkSpeed:31,wait:0.7,phase:0,dir:'down',targetX:1580,targetY:700},
+ {x:535,y:390,name:'Evelyn',role:'Moradora',shirt:'#9b6b83',hair:'#5b392e',skin:'#d9a27c',lines:['Você voltou para Cedar Falls? Faz bastante tempo que não te vejo por aqui.','A cidade parece igual, mas algumas coisas mudaram. Você vai perceber.'],walkSpeed:43,wait:1,phase:0,dir:'down',route:[[535,390],[535,350],[470,350],[470,390],[535,390],[535,430],[600,430],[600,390]],routeIndex:0,targetX:535,targetY:350,doorX:535,doorY:390,hidden:false,insideTimer:0,visits:0},
+ {x:865,y:700,name:'Thomas',role:'Mecânico',shirt:'#526878',hair:'#b68a55',skin:'#c58f6d',lines:['O carro está fazendo um barulho estranho? Hoje não estou trabalhando na oficina.','Se precisar de ajuda para encontrar alguém na cidade, pergunte por aí.'],walkSpeed:40,wait:2,phase:0,dir:'left',route:[[865,700],[920,700],[920,760],[980,760],[980,700],[920,700],[865,700]],routeIndex:0,targetX:920,targetY:700,doorX:865,doorY:700,hidden:false,insideTimer:0,visits:0},
+ {x:1470,y:820,name:'June',role:'Estudante',shirt:'#6b805d',hair:'#30251f',skin:'#e0b18d',lines:['A biblioteca guarda jornais antigos. Às vezes, as notícias mais interessantes estão esquecidas.','Meu avô diz que Cedar Falls já teve dias bem esquisitos.'],walkSpeed:44,wait:.7,phase:0,dir:'down',route:[[1470,820],[1530,820],[1530,760],[1470,760],[1410,760],[1410,820],[1470,820]],routeIndex:0,targetX:1530,targetY:820,doorX:1470,doorY:820,hidden:false,insideTimer:0,visits:0},
 ];
 const rectsOverlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 for(let i=0;i<buildings.length;i++){
@@ -163,32 +163,21 @@ function drawGrassTuft(x,y,i){
 function updateNPCs(dt){
  for(const n of npcs){
   n.phase+=dt;
+  if(n.hidden){n.insideTimer-=dt;if(n.insideTimer<=0){n.hidden=false;n.x=n.doorX;n.y=n.doorY;n.routeIndex=0;n.targetX=n.route[1][0];n.targetY=n.route[1][1];n.wait=.7;}continue;}
   if(n.wait>0){n.wait-=dt;continue;}
   let dx=n.targetX-n.x,dy=n.targetY-n.y;
-  // NPCs percorrem um eixo por vez: sem deslocamento diagonal.
-  if(Math.abs(dx)>5)dy=0;else dx=0;
-  let d=Math.abs(dx)+Math.abs(dy);
-  if(d<5){
-   n.x=n.targetX;n.y=n.targetY;
-   n.wait=1.1+((Math.floor(n.x+n.y)%5)*0.35);
-   const choices=[
-    [n.homeX-34,n.homeY],[n.homeX+34,n.homeY],
-    [n.homeX,n.homeY-26],[n.homeX,n.homeY+26],
-    [n.homeX-22,n.homeY+20],[n.homeX+22,n.homeY-20]
-   ];
-   const c=choices[(Math.floor(n.phase*7)+Math.floor(n.homeX))%choices.length];
-   n.targetX=clamp(c[0],25,world.w-25);n.targetY=clamp(c[1],35,world.h-35);
-   continue;
+  if(Math.abs(dx)>2)dy=0;else dx=0;
+  const d=Math.abs(dx)+Math.abs(dy);
+  if(d<2){
+   n.x=n.targetX;n.y=n.targetY;n.routeIndex=(n.routeIndex+1)%n.route.length;
+   if(n.routeIndex===0){n.visits++;n.hidden=true;n.insideTimer=30;continue;}
+   const t=n.route[n.routeIndex];n.targetX=t[0];n.targetY=t[1];n.wait=.35;continue;
   }
   const vx=dx===0?0:Math.sign(dx),vy=dy===0?0:Math.sign(dy),step=Math.min(d,n.walkSpeed*dt);
-  const tx=n.x+vx*step,ty=n.y+vy*step;
-  const test={x:tx,y:ty,w:16,h:25};
-  const npcBlocked=npcs.some(other=>other!==n&&Math.hypot(tx-other.x,ty-other.y)<23);
-  if(!solids.some(s=>overlaps(test,s)) && !npcBlocked && Math.hypot(tx-n.homeX,ty-n.homeY)<78){
-   n.x=tx;n.y=ty;n.dir=Math.abs(vx)>Math.abs(vy)?(vx<0?'left':'right'):(vy<0?'up':'down');
-  }else{
-   n.wait=1.5;n.targetX=n.homeX;n.targetY=n.homeY;
-  }
+  const tx=n.x+vx*step,ty=n.y+vy*step,test={x:tx,y:ty,w:16,h:25};
+  const blocked=solids.some(b=>overlaps(test,b))||npcs.some(o=>o!==n&&!o.hidden&&Math.hypot(tx-o.x,ty-o.y)<22);
+  if(!blocked){n.x=tx;n.y=ty;n.dir=vx?(vx<0?'left':'right'):(vy<0?'up':'down');}
+  else{n.wait=.5;n.routeIndex=(n.routeIndex+1)%n.route.length;const t=n.route[n.routeIndex];n.targetX=t[0];n.targetY=t[1];}
  }
 }
 function drawPlayer(){
