@@ -69,25 +69,25 @@ const world={w:1900,h:1450};
 const player={x:900,y:710,w:20,h:30,speed:165,face:'down',walk:0};
 const keys={up:false,down:false,left:false,right:false};
 const buildings=[
- {x:150,y:170,w:150,h:145,c:'#b97b61',name:'CASA',roof:'#704b43',style:0},
- {x:430,y:115,w:175,h:150,c:'#d0b98a',name:'CASA',roof:'#72534a',style:1},
- {x:790,y:160,w:150,h:145,c:'#a8a987',name:'CASA',roof:'#5d5948',style:0},
- {x:1260,y:120,w:180,h:155,c:'#bd866b',name:'CASA',roof:'#754c43',style:1},
- {x:1580,y:100,w:170,h:150,c:'#c6b18b',name:'CASA',roof:'#6a5145',style:0},
- {x:250,y:510,w:190,h:160,c:'#b7a17b',name:'BIBLIOTECA',roof:'#566b65',style:2},
- {x:690,y:420,w:150,h:135,c:'#c7a47a',name:'PADARIA',roof:'#895b48',style:2},
- {x:1000,y:420,w:155,h:140,c:'#a6b0a0',name:'FARMÁCIA',roof:'#62756c',style:2},
- {x:1365,y:520,w:175,h:145,c:'#b8a27e',name:'LOJA',roof:'#665c4c',style:2},
- {x:1594,y:480,w:180,h:150,c:'#b87d65',name:'CAFÉ',roof:'#654b43',style:2},
- {x:360,y:1030,w:165,h:150,c:'#aab095',name:'CASA',roof:'#5e6752',style:0},
- {x:760,y:1110,w:170,h:150,c:'#c2a27c',name:'CASA',roof:'#765448',style:1},
- {x:1190,y:1040,w:160,h:150,c:'#b77c61',name:'CASA',roof:'#704c42',style:0},
- {x:1510,y:1190,w:180,h:150,c:'#c6b28b',name:'CASA',roof:'#625b4b',style:1},
- {x:900,y:850,w:185,h:155,c:'#9e806e',name:'DINER',roof:'#5b5550',style:2}
+ {x:150,y:170,w:150,h:145,c:'#d58a67',name:'CASA',roof:'#87513f',style:0},
+ {x:430,y:115,w:175,h:150,c:'#e4c17f',name:'CASA',roof:'#8b5945',style:1},
+ {x:790,y:160,w:150,h:145,c:'#b6c879',name:'CASA',roof:'#68754a',style:0},
+ {x:1260,y:120,w:180,h:155,c:'#d98768',name:'CASA',roof:'#89513f',style:1},
+ {x:1580,y:100,w:170,h:150,c:'#e2bd7c',name:'CASA',roof:'#82513e',style:0},
+ {x:250,y:510,w:190,h:160,c:'#d9b77c',name:'BIBLIOTECA',roof:'#5c8170',style:2},
+ {x:690,y:420,w:150,h:135,c:'#e1b477',name:'PADARIA',roof:'#9a5e43',style:2},
+ {x:1000,y:420,w:155,h:140,c:'#a9c28b',name:'FARMÁCIA',roof:'#557c66',style:2},
+ {x:1365,y:520,w:175,h:145,c:'#e0bd7b',name:'LOJA',roof:'#716044',style:2},
+ {x:1594,y:480,w:180,h:150,c:'#d98768',name:'CAFÉ',roof:'#85503f',style:2},
+ {x:360,y:1030,w:165,h:150,c:'#b9c984',name:'CASA',roof:'#647b4e',style:0},
+ {x:760,y:1110,w:170,h:150,c:'#dfb477',name:'CASA',roof:'#8d5943',style:1},
+ {x:1190,y:1040,w:160,h:150,c:'#d18461',name:'CASA',roof:'#85513d',style:0},
+ {x:1510,y:1190,w:180,h:150,c:'#e3c486',name:'CASA',roof:'#746247',style:1},
+ {x:900,y:850,w:185,h:155,c:'#c68b6b',name:'DINER',roof:'#65594b',style:2}
 ];
 const trees=[[80,250],[360,180],[650,250],[1020,170],[1510,160],[1800,500],[110,720],[550,430],[900,390],[1190,360],[1770,1010],[100,1150],[650,930],[1030,1200],[1410,900],[1810,1300],[520,1300],[90,900],[270,880],[720,180],[1130,210],[1780,780],[300,1240],[980,1320],[1540,960],[1830,220],[40,520],[620,1120]];
 const bushes=[[120,330],[360,350],[620,180],[980,280],[1160,200],[1480,330],[1800,430],[180,500],[530,700],[850,650],[1200,680],[1550,650],[1810,820],[230,950],[590,1080],[1000,1030],[1380,1150],[1740,1210],[460,250],[740,900],[1320,920],[1660,1080],[280,700],[1050,250],[1840,1120]];
-const flowers=[[200,350],[225,360],[610,330],[640,340],[950,330],[975,340],[1190,470],[1220,480],[1530,500],[1550,510],[620,800],[650,810],[870,970],[900,980],[1150,900],[1180,910],[1450,1000],[1480,1010],[300,1250],[330,1260]];
+const flowers=[[200,350],[225,360],[610,330],[640,340],[950,330],[975,340],[1190,470],[1220,480],[1530,500],[1550,510],[620,800],[650,810],[870,970],[900,980],[1150,900],[1180,910],[1450,1000],[1480,1010],[300,1250],[330,1260],[180,620],[390,870],[590,520],[710,1040],[980,1160],[1160,300],[1380,820],[1620,930],[1720,1180],[250,1320],[760,250],[1800,680]];
 const grassTufts=[];
 for(let i=0;i<190;i++){
  const gx=25+((i*137)%1830), gy=25+((i*223)%1390);
@@ -102,7 +102,7 @@ const npcs=[
  {x:720,y:760,name:'Martha',role:'Florista',shirt:'#8caa65',hair:'#704b39',skin:'#e0b18d',lines:['As flores ficam mais bonitas depois da chuva.','Estou levando algumas encomendas para o centro.'],walkSpeed:34,wait:2,phase:0,dir:'right',hideOnLoop:false,route:[[720,760],[900,760],[900,360],[720,360],[720,760]],routeIndex:0,targetX:900,targetY:760},
  {x:1080,y:360,name:'Frank',role:'Morador',shirt:'#557d91',hair:'#514034',skin:'#d2a17c',lines:['O movimento na cidade anda maior ultimamente.','Vi um carro diferente passando por aqui ontem.'],walkSpeed:29,wait:2.8,phase:0,dir:'left',hideOnLoop:false,route:[[1080,360],[1250,360],[1250,760],[1080,760],[1080,360]],routeIndex:0,targetX:1250,targetY:360},
  {x:1450,y:760,name:'Nora',role:'Moradora',shirt:'#b47c9a',hair:'#49332d',skin:'#e5b68e',lines:['O café costuma ficar cheio no fim da tarde.','Você já conhece todas as ruas daqui?'],walkSpeed:32,wait:1.2,phase:0,dir:'left',hideOnLoop:false,route:[[1450,760],[1250,760],[1250,360],[1450,360],[1450,760]],routeIndex:0,targetX:1250,targetY:760},
- {x:680,y:1400,name:'Eddie',role:'Entregador',shirt:'#c28a4f',hair:'#654936',skin:'#c58f6d',lines:['Tenho algumas entregas para fazer no bairro sul.','As ruas daqui parecem simples, mas sempre me perco.'],walkSpeed:33,wait:2,phase:0,dir:'right',hideOnLoop:false,route:[[680,1400],[845,1400],[845,760],[900,760],[900,1400],[680,1400]],routeIndex:0,targetX:845,targetY:1400},
+ {x:680,y:1400,name:'Eddie',role:'Entregador',shirt:'#c28a4f',hair:'#654936',skin:'#c58f6d',lines:['Tenho algumas entregas para fazer no bairro sul.','As ruas daqui parecem simples, mas sempre me perco.'],walkSpeed:33,wait:2,phase:0,dir:'right',hideOnLoop:false,route:[[680,1400],[845,1400],[845,1275],[845,1400],[680,1400]],routeIndex:0,targetX:845,targetY:1400},
  {x:1500,y:360,name:'Grace',role:'Professora',shirt:'#7c8dba',hair:'#78523c',skin:'#e1b28c',lines:['A escola está preparando uma feira para a próxima semana.','Os jovens daqui têm muita curiosidade.'],walkSpeed:30,wait:1.8,phase:0,dir:'left',hideOnLoop:false,route:[[1500,360],[1250,360],[1250,760],[1500,760],[1500,360]],routeIndex:0,targetX:1250,targetY:360}
 ];
 const rectsOverlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
