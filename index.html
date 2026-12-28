@@ -71,9 +71,9 @@ const keys={up:false,down:false,left:false,right:false};
 const buildings=[
  {x:150,y:170,w:150,h:145,c:'#b97b61',name:'CASA',roof:'#704b43',style:0},
  {x:430,y:115,w:175,h:150,c:'#d0b98a',name:'CASA',roof:'#72534a',style:1},
- {x:790,y:185,w:150,h:145,c:'#a8a987',name:'CASA',roof:'#5d5948',style:0},
+ {x:790,y:160,w:150,h:145,c:'#a8a987',name:'CASA',roof:'#5d5948',style:0},
  {x:1260,y:120,w:180,h:155,c:'#bd866b',name:'CASA',roof:'#754c43',style:1},
- {x:1580,y:250,w:170,h:150,c:'#c6b18b',name:'CASA',roof:'#6a5145',style:0},
+ {x:1580,y:100,w:170,h:150,c:'#c6b18b',name:'CASA',roof:'#6a5145',style:0},
  {x:250,y:570,w:190,h:160,c:'#b7a17b',name:'BIBLIOTECA',roof:'#566b65',style:2},
  {x:690,y:420,w:150,h:135,c:'#c7a47a',name:'PADARIA',roof:'#895b48',style:2},
  {x:1000,y:420,w:155,h:140,c:'#a6b0a0',name:'FARMÁCIA',roof:'#62756c',style:2},
@@ -83,7 +83,7 @@ const buildings=[
  {x:760,y:1110,w:170,h:150,c:'#c2a27c',name:'CASA',roof:'#765448',style:1},
  {x:1190,y:1040,w:160,h:150,c:'#b77c61',name:'CASA',roof:'#704c42',style:0},
  {x:1510,y:1190,w:180,h:150,c:'#c6b28b',name:'CASA',roof:'#625b4b',style:1},
- {x:1040,y:885,w:185,h:155,c:'#9e806e',name:'DINER',roof:'#5b5550',style:2}
+ {x:950,y:850,w:185,h:155,c:'#9e806e',name:'DINER',roof:'#5b5550',style:2}
 ];
 const trees=[[80,250],[360,180],[650,250],[1020,170],[1510,160],[1800,500],[110,720],[550,430],[900,390],[1190,360],[1770,1010],[100,1150],[650,930],[1030,1200],[1410,900],[1810,1300],[520,1300],[90,900]];
 const bushes=[[120,330],[360,350],[620,180],[980,280],[1160,200],[1480,330],[1800,430],[180,500],[530,700],[850,650],[1200,680],[1550,650],[1810,820],[230,950],[590,1080],[1000,1030],[1380,1150],[1740,1210]];
@@ -95,9 +95,9 @@ for(let i=0;i<190;i++){
  if(!nearBuilding)grassTufts.push([gx,gy]);
 }
 const npcs=[
- {x:420,y:470,name:'Evelyn',role:'Moradora',shirt:'#9b6b83',hair:'#5b392e',skin:'#d9a27c',lines:['Você voltou para Cedar Falls? Faz bastante tempo que não te vejo por aqui.','A cidade parece igual, mas algumas coisas mudaram. Você vai perceber.'],walkSpeed:43,wait:1,phase:0,dir:'down',route:[[420,470],[650,470],[650,610],[760,610],[650,610],[650,470],[420,470]],routeIndex:0,targetX:650,targetY:470,doorX:420,doorY:470,hidden:false,insideTimer:0,visits:0},
- {x:900,y:610,name:'Thomas',role:'Mecânico',shirt:'#526878',hair:'#b68a55',skin:'#c58f6d',lines:['O carro está fazendo um barulho estranho? Hoje não estou trabalhando na oficina.','Se precisar de ajuda para encontrar alguém na cidade, pergunte por aí.'],walkSpeed:40,wait:2,phase:0,dir:'left',route:[[900,610],[980,610],[980,720],[1510,720],[1510,930],[1510,720],[980,720],[980,610],[900,610]],routeIndex:0,targetX:980,targetY:610,doorX:900,doorY:610,hidden:false,insideTimer:0,visits:0},
- {x:1190,y:300,name:'June',role:'Estudante',shirt:'#6b805d',hair:'#30251f',skin:'#e0b18d',lines:['A biblioteca guarda jornais antigos. Às vezes, as notícias mais interessantes estão esquecidas.','Meu avô diz que Cedar Falls já teve dias bem esquisitos.'],walkSpeed:44,wait:.7,phase:0,dir:'down',route:[[1190,300],[1190,410],[1320,410],[1320,790],[1450,790],[1450,1100],[1900,1100],[1450,1100],[1450,790],[1320,790],[1320,410],[1190,410],[1190,300]],routeIndex:0,targetX:1190,targetY:410,doorX:1190,doorY:300,hidden:false,insideTimer:0,visits:0},
+ {x:500,y:360,name:'Evelyn',role:'Moradora',shirt:'#9b6b83',hair:'#5b392e',skin:'#d9a27c',lines:['Você voltou para Cedar Falls? Faz bastante tempo que não te vejo por aqui.','A cidade parece igual, mas algumas coisas mudaram. Você vai perceber.'],walkSpeed:43,wait:1,phase:0,dir:'down',route:[[500,360],[900,360],[900,760],[500,760],[500,360]],routeIndex:0,targetX:900,targetY:360,doorX:500,doorY:360,hidden:false,insideTimer:0,visits:0},
+ {x:900,y:760,name:'Thomas',role:'Mecânico',shirt:'#526878',hair:'#b68a55',skin:'#c58f6d',lines:['O carro está fazendo um barulho estranho? Hoje não estou trabalhando na oficina.','Se precisar de ajuda para encontrar alguém na cidade, pergunte por aí.'],walkSpeed:40,wait:2,phase:0,dir:'left',route:[[900,760],[1250,760],[1250,360],[900,360],[900,760]],routeIndex:0,targetX:1250,targetY:760,doorX:900,doorY:760,hidden:false,insideTimer:0,visits:0},
+ {x:1250,y:360,name:'June',role:'Estudante',shirt:'#6b805d',hair:'#30251f',skin:'#e0b18d',lines:['A biblioteca guarda jornais antigos. Às vezes, as notícias mais interessantes estão esquecidas.','Meu avô diz que Cedar Falls já teve dias bem esquisitos.'],walkSpeed:44,wait:.7,phase:0,dir:'down',route:[[1250,360],[1700,360],[1700,760],[1250,760],[1250,360]],routeIndex:0,targetX:1700,targetY:360,doorX:1250,doorY:360,hidden:false,insideTimer:0,visits:0},
 ];
 const rectsOverlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 for(let i=0;i<buildings.length;i++){
@@ -107,14 +107,17 @@ for(let i=0;i<buildings.length;i++){
  }
 }
 let solids=buildings.map(b=>({x:b.x-3,y:b.y+8,w:b.w+6,h:b.h-8}));
-const pathSegments=[
- [[0,470],[650,470]],[[650,470],[650,610]],[[650,610],[980,610]],[[980,610],[980,720]],
- [[980,720],[1510,720]],[[1510,720],[1510,930]],[[1510,930],[1900,930]],
- [[900,610],[900,720]],[[900,720],[980,720]],
- [[1190,0],[1190,410]],[[1190,410],[1320,410]],[[1320,410],[1320,790]],
- [[1320,790],[1450,790]],[[1450,790],[1450,1100]],[[1450,1100],[1900,1100]],
- [[1450,790],[1510,790]]
+const roadRoutes=[
+ [[0,360],[1900,360]],[[0,760],[1900,760]],[[0,1350],[1900,1350]],
+ [[500,360],[500,760]],[[900,360],[900,760]],[[1250,360],[1250,760]],
+ [[225,360],[225,315]],[[517,360],[517,265]],[[865,360],[865,305]],
+ [[1350,360],[1350,275]],[[1665,360],[1665,250]],
+ [[345,760],[345,745]],[[765,760],[765,570]],[[1077,760],[1077,575]],
+ [[1452,760],[1452,685]],[[1690,760],[1690,650]],
+ [[1132,1350],[1132,1020]],[[442,1350],[442,1195]],
+ [[845,1350],[845,1275]],[[1270,1350],[1270,1205]]
 ];
+const pathSegments=roadRoutes.flatMap(route=>route.slice(1).map((point,i)=>[route[i],point]));
 function nearPath(x,y){
  return pathSegments.some(([a,b])=>{
   const dx=b[0]-a[0],dy=b[1]-a[1],len=dx*dx+dy*dy;
@@ -223,32 +226,18 @@ function drawWorld(){
   const x=(i*311)%world.w,y=(i*197)%world.h;
   ctx.fillStyle=i%2?'#8ba978':'#789866';ctx.fillRect(x,y,105+(i%4)*17,62+(i%3)*13);
  }
- ctx.lineCap='butt';ctx.lineJoin='miter';
- const path=(color,width,fn)=>{
-  // Caminhos orgânicos em camadas: borda de terra, faixa de cascalho e miolo claro.
-  // As mesmas curvas são redesenhadas em espessuras diferentes para formar contornos contínuos.
-  const stroke=(strokeColor,lineWidth,alpha=1,dash=[])=>{
-   ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle=strokeColor;ctx.lineWidth=lineWidth;
-   ctx.lineCap='butt';ctx.lineJoin='miter';ctx.setLineDash(dash);ctx.beginPath();fn(ctx);ctx.stroke();ctx.restore();
-  };
-  stroke('#79664e',width+18,.92);
-  stroke('#a58c65',width+10,1);
-  stroke('#d2bd91',width,1);
-  stroke(color,Math.max(8,width-12),1);
-  stroke('#e2d0a7',2,.42,[3,10]);
+ ctx.lineCap='butt';ctx.lineJoin='round';
+ const drawRoadLayer=(color,width,alpha=1,dash=[])=>{
+  ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.beginPath();
+  for(const route of roadRoutes){ctx.moveTo(route[0][0],route[0][1]);for(let i=1;i<route.length;i++)ctx.lineTo(route[i][0],route[i][1]);}
+  ctx.stroke();ctx.restore();
  };
- path('#a18b67',58,p=>{p.moveTo(0,470);p.lineTo(650,470);p.lineTo(650,610);p.lineTo(980,610);p.lineTo(980,720);p.lineTo(1510,720);p.lineTo(1510,930);p.lineTo(1900,930)});
- path('#d1b98a',43,p=>{p.moveTo(0,470);p.lineTo(650,470);p.lineTo(650,610);p.lineTo(980,610);p.lineTo(980,720);p.lineTo(1510,720);p.lineTo(1510,930);p.lineTo(1900,930)});
- path('#9a8665',40,p=>{p.moveTo(900,610);p.lineTo(900,720);p.lineTo(980,720)});
- path('#d0b88b',29,p=>{p.moveTo(900,610);p.lineTo(900,720);p.lineTo(980,720)});
- path('#a18b67',42,p=>{p.moveTo(1190,0);p.lineTo(1190,410);p.lineTo(1320,410);p.lineTo(1320,790);p.lineTo(1450,790);p.lineTo(1450,1100);p.lineTo(1900,1100)});
- path('#d1b98a',29,p=>{p.moveTo(1190,0);p.lineTo(1190,410);p.lineTo(1320,410);p.lineTo(1320,790);p.lineTo(1450,790);p.lineTo(1450,1100);p.lineTo(1900,1100)});
- path('#a18b67',34,p=>{p.moveTo(1450,790);p.lineTo(1510,790)});
- path('#d1b98a',19,p=>{p.moveTo(1450,790);p.lineTo(1510,790)});
- ctx.fillStyle='#c8bea0';
- [[320,420,80,9],[600,320,75,8],[960,360,70,8],[1190,600,90,8],[1540,470,85,8],[470,940,90,8],[820,1030,75,8],[1240,970,85,8],[1580,1080,95,8]].forEach(a=>ctx.fillRect(...a));
- ctx.fillStyle='#806448';
- [[90,300,65],[350,275,72],[740,330,58],[1160,300,70],[1490,420,65],[280,850,70],[700,970,60],[1160,930,72],[1500,1040,66]].forEach(([x,y,w])=>{for(let k=0;k<w;k+=12){ctx.fillRect(x+k,y,7,5);ctx.fillRect(x+k+2,y-7,3,8)}});
+ // Rede conectada desenhada uma vez por camada, sem traçados duplicados.
+ drawRoadLayer('#79664e',62,.92);
+ drawRoadLayer('#a58c65',54,1);
+ drawRoadLayer('#d2bd91',44,1);
+ drawRoadLayer('#d1b98a',32,1);
+ drawRoadLayer('#e2d0a7',2,.42,[3,10]);
  grassTufts.forEach((g,i)=>drawGrassTuft(g[0],g[1],i));
  bushes.forEach(b=>drawBush(...b));flowers.forEach((f,i)=>drawFlower(f[0],f[1],i));
  trees.forEach(t=>drawTree(...t));buildings.forEach(drawBuilding);npcs.filter(n=>!n.hidden).forEach(drawNPC);
