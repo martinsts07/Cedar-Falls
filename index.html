@@ -1,35 +1,294 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#17231d"><meta name="description" content="Cedar Falls, 1994 — RPG de mistério em pixel art."><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>Cedar Falls — 1994</title>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#17231d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<meta name="description" content="Cedar Falls, 1994 — um RPG de mistério em pixel art.">
+
+<title>Cedar Falls — 1994 | 0.2.1</title>
 <style>
-*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111a16;font-family:system-ui,Arial;color:#f5e9cb;touch-action:none}canvas{display:block;width:100vw;height:100dvh;image-rendering:pixelated;background:#78916b}#brand{position:fixed;top:10px;left:12px;font-weight:800;letter-spacing:2px;text-shadow:2px 2px #263027}#hint{position:fixed;top:38px;left:12px;font-size:12px;text-shadow:1px 1px #263027}#pad{position:fixed;bottom:14px;left:14px;display:grid;grid-template:repeat(2,48px)/repeat(3,48px);gap:4px}button{border:1px solid #e6d7b5aa;background:#17231dcc;color:#fff0cf;border-radius:12px;font-size:22px;font-weight:800;touch-action:none}#pad button{width:48px;height:48px}#up{grid-column:2}#left{grid-column:1;grid-row:2}#down{grid-column:2;grid-row:2}#right{grid-column:3;grid-row:2}#act{position:fixed;right:20px;bottom:24px;width:84px;height:60px;border-radius:50%;font-size:12px}#dialog{display:none;position:fixed;left:50%;bottom:100px;transform:translateX(-50%);width:min(92vw,620px);padding:14px 16px;background:#263b2f;border:3px solid #d6c49d;border-radius:10px;line-height:1.4;box-shadow:0 5px 0 #17231d}#dialog strong{display:block;color:#f0cf8b;margin-bottom:4px}#dialog button{margin-top:8px;padding:7px 16px;background:#d5bd8b;color:#263027;font-size:14px;border:0;border-radius:5px}
-</style></head><body><canvas id="game" aria-label="Jogo Cedar Falls"></canvas><div id="brand">CEDAR FALLS <span style="color:#e5c98d">— 1994 · PWA</span></div><div id="hint">Explore a cidade e converse com os moradores.</div><div id="pad"><button id="up" data-dir="up">▲</button><button id="left" data-dir="left">◀</button><button id="down" data-dir="down">▼</button><button id="right" data-dir="right">▶</button></div><button id="act">INTERAGIR</button><div id="dialog"><strong id="speaker"></strong><span id="line"></span><br><button id="close">Continuar</button></div>
+:root{color-scheme:dark;--cream:#f5e9cb;--panel:#263b2feF}
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111a16;font-family:system-ui,Arial,sans-serif;touch-action:none}
+#game{display:block;width:100vw;height:100dvh;image-rendering:pixelated;background:#78916b}
+#hud{position:fixed;inset:0;pointer-events:none;color:var(--cream);text-shadow:2px 2px #263027}
+#brand{position:absolute;top:12px;left:14px;font-weight:800;letter-spacing:2px;font-size:clamp(12px,2.5vw,18px)}
+#tip{position:absolute;top:40px;left:14px;font-size:12px;opacity:.9}
+#dialog{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:min(92vw,650px);padding:12px 15px;background:var(--panel);border:3px solid #d6c49d;border-radius:10px;box-shadow:0 5px 0 #17231d88;display:none;pointer-events:auto;line-height:1.4}
+#dialog strong{display:block;color:#f0cf8b;margin-bottom:4px}
+#dialog button{margin-top:8px;background:#d5bd8b;color:#263027;border:0;border-radius:5px;padding:7px 16px;font-weight:700}
+#controls{position:fixed;inset:auto 0 18px 0;display:flex;justify-content:space-between;align-items:end;padding:0 18px;pointer-events:none}
+.pad{display:grid;grid-template-columns:48px 48px 48px;grid-template-rows:48px 48px 48px;gap:4px;pointer-events:auto}
+.ctrl{border:1px solid #e6d7b5aa;background:#17231dbb;color:#fff0cf;border-radius:12px;font-size:22px;font-weight:800;touch-action:none;user-select:none}
+.ctrl:active{background:#7c8d67}
+.up{grid-column:2}.left{grid-column:1;grid-row:2}.down{grid-column:2;grid-row:2}.right{grid-column:3;grid-row:2}
+#act{width:82px;height:58px;border-radius:50%;font-size:12px;letter-spacing:.5px;pointer-events:auto}
+@media (min-width:900px){#controls{padding:0 30px 20px}.pad{transform:scale(1.12);transform-origin:bottom left}}
+
+#dialog{align-items:center;gap:12px;min-height:128px}
+#dialog[style*="display: none"]{display:none!important}
+#portrait{width:82px;height:96px;flex:0 0 82px;background:#344b45;border:2px solid #d6c49d;border-radius:5px;display:flex;align-items:center;justify-content:center}
+#face{width:72px;height:84px;image-rendering:pixelated}
+#dialogText{flex:1;min-width:0}
+#dialogText strong{font-size:15px}
+#dialogText span{font-size:14px}
+#dialog button{cursor:pointer}
+.npcHint{color:#f0cf8b}
+
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Jogo Cedar Falls 1994"></canvas>
+<div id="hud">
+ <div id="brand">CEDAR FALLS <span style="color:#e5c98d">• 1994 • 0.2.1</span></div>
+ <div id="tip">Explore os caminhos de Cedar Falls e conheça seus moradores.</div>
+ <div id="dialog">
+ <div id="portrait" aria-hidden="true"><canvas id="face" width="96" height="112"></canvas></div>
+ <div id="dialogText"><strong id="speaker">Cedar Falls</strong><span id="line"></span><br><button id="close">Continuar</button></div>
+</div>
+</div>
+<div id="controls">
+ <div class="pad">
+  <button class="ctrl up" data-dir="up">▲</button>
+  <button class="ctrl left" data-dir="left">◀</button>
+  <button class="ctrl down" data-dir="down">▼</button>
+  <button class="ctrl right" data-dir="right">▶</button>
+ </div>
+ <button class="ctrl" id="act">INTERAGIR</button>
+</div>
 <script>
-(()=>{const c=document.getElementById('game'),ctx=c.getContext('2d');let W=960,H=540,scale=1,cam={x:0,y:0};const world={w:1900,h:1450};const player={x:900,y:710,speed:165};const keys={up:false,down:false,left:false,right:false};const buildings=[
-{x:150,y:170,w:150,h:145,name:'CASA',c:'#b97b61',roof:'#704b43'},{x:430,y:115,w:175,h:150,name:'CASA',c:'#d0b98a',roof:'#72534a'},{x:790,y:185,w:150,h:145,name:'CASA',c:'#a8a987',roof:'#5d5948'},{x:1260,y:120,w:180,h:155,name:'CASA',c:'#bd866b',roof:'#754c43'},{x:1580,y:250,w:170,h:150,name:'CASA',c:'#c6b18b',roof:'#6a5145'},{x:250,y:570,w:190,h:160,name:'BIBLIOTECA',c:'#b7a17b',roof:'#566b65'},{x:690,y:475,w:150,h:135,name:'PADARIA',c:'#c7a47a',roof:'#895b48'},{x:1000,y:420,w:155,h:140,name:'FARMÁCIA',c:'#a6b0a0',roof:'#62756c'},{x:1350,y:560,w:175,h:145,name:'LOJA',c:'#b8a27e',roof:'#665c4c'},{x:950,y:790,w:185,h:155,name:'DINER',c:'#9e806e',roof:'#5b5550'}];
+(() => {
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
+const dialog=document.getElementById('dialog'),line=document.getElementById('line'),speaker=document.getElementById('speaker');
+let W=960,H=540,scale=1,cam={x:0,y:0};
+const world={w:1900,h:1450};
+const player={x:900,y:710,w:20,h:30,speed:165,face:'down',walk:0};
+const keys={up:false,down:false,left:false,right:false};
+const buildings=[
+ {x:150,y:170,w:150,h:145,c:'#b97b61',name:'CASA',roof:'#704b43',style:0},
+ {x:430,y:115,w:175,h:150,c:'#d0b98a',name:'CASA',roof:'#72534a',style:1},
+ {x:790,y:185,w:150,h:145,c:'#a8a987',name:'CASA',roof:'#5d5948',style:0},
+ {x:1260,y:120,w:180,h:155,c:'#bd866b',name:'CASA',roof:'#754c43',style:1},
+ {x:1580,y:250,w:170,h:150,c:'#c6b18b',name:'CASA',roof:'#6a5145',style:0},
+ {x:250,y:570,w:190,h:160,c:'#b7a17b',name:'BIBLIOTECA',roof:'#566b65',style:2},
+ {x:690,y:475,w:150,h:135,c:'#c7a47a',name:'PADARIA',roof:'#895b48',style:2},
+ {x:1000,y:420,w:155,h:140,c:'#a6b0a0',name:'FARMÁCIA',roof:'#62756c',style:2},
+ {x:1350,y:560,w:175,h:145,c:'#b8a27e',name:'LOJA',roof:'#665c4c',style:2},
+ {x:1590,y:760,w:180,h:150,c:'#b87d65',name:'CAFÉ',roof:'#654b43',style:2},
+ {x:360,y:1030,w:165,h:150,c:'#aab095',name:'CASA',roof:'#5e6752',style:0},
+ {x:760,y:1110,w:170,h:150,c:'#c2a27c',name:'CASA',roof:'#765448',style:1},
+ {x:1190,y:1040,w:160,h:150,c:'#b77c61',name:'CASA',roof:'#704c42',style:0},
+ {x:1510,y:1190,w:180,h:150,c:'#c6b28b',name:'CASA',roof:'#625b4b',style:1},
+ {x:950,y:790,w:185,h:155,c:'#9e806e',name:'DINER',roof:'#5b5550',style:2}
+];
 const trees=[[80,250],[360,180],[650,250],[1020,170],[1510,160],[1800,500],[110,720],[550,430],[900,390],[1190,360],[1770,1010],[100,1150],[650,930],[1030,1200],[1410,900],[1810,1300],[520,1300],[90,900]];
-const npcs=[{x:535,y:390,name:'Evelyn',role:'Moradora',shirt:'#9b6b83',hair:'#5b392e',skin:'#d9a27c',lines:['Você voltou para Cedar Falls? Faz bastante tempo que não te vejo por aqui.','A cidade parece igual, mas algumas coisas mudaram. Você vai perceber.']},{x:865,y:700,name:'Thomas',role:'Mecânico',shirt:'#526878',hair:'#b68a55',skin:'#c58f6d',lines:['O carro está fazendo um barulho estranho? Hoje não estou trabalhando na oficina.','Se precisar de ajuda para encontrar alguém na cidade, pergunte por aí.']},{x:1470,y:820,name:'June',role:'Estudante',shirt:'#6b805d',hair:'#30251f',skin:'#e0b18d',lines:['A biblioteca guarda jornais antigos. Às vezes, as notícias mais interessantes estão esquecidas.','Meu avô diz que Cedar Falls já teve dias bem esquisitos.']}];
-let active=null,lineIndex=0;function resize(){c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;W=c.width;H=c.height}addEventListener('resize',resize);resize();
-function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(x,y,w,h)}
-function drawTree(x,y){rect(x-5,y+10,10,20,'#76523b');rect(x-20,y-12,40,30,'#365a3d');rect(x-14,y-25,28,24,'#4d754b');rect(x-8,y-34,16,16,'#66865a')}
-function drawBuilding(b){rect(b.x+5,b.y+10,b.w,b.h,'#354337');rect(b.x,b.y,b.w,b.h,b.c);rect(b.x-8,b.y-12,b.w+16,38,b.roof);rect(b.x+b.w/2-12,b.y+b.h-48,24,48,'#59483b');rect(b.x+18,b.y+45,28,28,'#9bb4a3');rect(b.x+b.w-46,b.y+45,28,28,'#9bb4a3');ctx.fillStyle='#2d342d';ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.fillText(b.name,b.x+b.w/2,b.y+b.h+17)}
-function drawNPC(n){rect(n.x-10,n.y+13,20,5,'#20271f66');rect(n.x-7,n.y+4,14,10,'#28394b');rect(n.x-9,n.y-8,18,14,n.shirt);rect(n.x-4,n.y-13,8,6,n.skin);rect(n.x-8,n.y-28,16,7,n.hair);rect(n.x-4,n.y-19,2,2,'#292321');rect(n.x+2,n.y-19,2,2,'#292321')}
-function drawPlayer(){drawNPC({x:player.x,y:player.y,shirt:'#526878',hair:'#3b3028',skin:'#d9a27c'})}
-function draw(){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#78916b';ctx.fillRect(0,0,W,H);const s=Math.min(W/960,H/540)*1.15;cam.x=Math.max(0,Math.min(world.w-960/s,player.x-480/s));cam.y=Math.max(0,Math.min(world.h-540/s,player.y-270/s));ctx.setTransform(s,0,0,s,-cam.x*s,-cam.y*s);rect(0,0,world.w,world.h,'#83a16e');
-for(let i=0;i<36;i++){const x=(i*311)%world.w,y=(i*197)%world.h;rect(x,y,105+(i%4)*17,6+(i%3)*13,i%2?'#8ba978':'#789866')}
-ctx.lineCap='round';ctx.lineJoin='round';function path(col,w,fn){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();fn(ctx);ctx.stroke()}
-path('#a18b67',58,p=>{p.moveTo(0,470);p.bezierCurveTo(230,430,350,520,520,610);p.bezierCurveTo(700,700,810,670,980,720);p.bezierCurveTo(1160,770,1300,690,1510,760);p.bezierCurveTo(1660,810,1770,900,1900,930)});
-path('#d1b98a',43,p=>{p.moveTo(0,470);p.bezierCurveTo(230,430,350,520,520,610);p.bezierCurveTo(700,700,810,670,980,720);p.bezierCurveTo(1160,770,1300,690,1510,760);p.bezierCurveTo(1660,810,1770,900,1900,930)});
-path('#9a8665',48,p=>{p.moveTo(520,0);p.bezierCurveTo(560,180,680,300,760,440);p.bezierCurveTo(830,560,790,660,900,790);p.bezierCurveTo(1010,930,1000,1100,1050,1450)});
-path('#d0b88b',34,p=>{p.moveTo(520,0);p.bezierCurveTo(560,180,680,300,760,440);p.bezierCurveTo(830,560,790,660,900,790);p.bezierCurveTo(1010,930,1000,1100,1050,1450)});
-path('#a18b67',42,p=>{p.moveTo(1190,0);p.bezierCurveTo(1160,180,1250,290,1320,410);p.bezierCurveTo(1400,540,1350,660,1450,790);p.bezierCurveTo(1530,900,1640,1030,1900,1100)});
-path('#d1b98a',29,p=>{p.moveTo(1190,0);p.bezierCurveTo(1160,180,1250,290,1320,410);p.bezierCurveTo(1400,540,1350,660,1450,790);p.bezierCurveTo(1530,900,1640,1030,1900,1100)});
-trees.forEach(t=>drawTree(t[0],t[1]));buildings.forEach(drawBuilding);npcs.forEach(drawNPC);drawPlayer()}
-function interact(){let nearest=null,d=1e9;for(const n of npcs){const q=Math.hypot(player.x-n.x,player.y-n.y);if(q<d){d=q;nearest=n}}if(nearest&&d<90){active=nearest;lineIndex=0;document.getElementById('speaker').textContent=nearest.name+' — '+nearest.role;document.getElementById('line').textContent=nearest.lines[0];document.getElementById('dialog').style.display='block'}else{document.getElementById('speaker').textContent='Cedar Falls';document.getElementById('line').textContent='Você observa a cidade. Por enquanto, tudo parece tranquilo.';document.getElementById('dialog').style.display='block';active=null}}
-document.getElementById('act').onclick=interact;document.getElementById('close').onclick=()=>{if(active&&lineIndex<active.lines.length-1){lineIndex++;document.getElementById('line').textContent=active.lines[lineIndex]}else{document.getElementById('dialog').style.display='none';active=null}};
-document.querySelectorAll('[data-dir]').forEach(b=>{const d=b.dataset.dir;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[d]=true;b.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>keys[d]=false))});
-const keyMap={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'};addEventListener('keydown',e=>{if(keyMap[e.key]){keys[keyMap[e.key]]=true;e.preventDefault()}if(e.key===' '||e.key==='Enter')interact()});addEventListener('keyup',e=>{if(keyMap[e.key])keys[keyMap[e.key]]=false});
-let last=performance.now();function frame(now){const dt=Math.min((now-last)/1000,.04);last=now;let dx=(keys.right?1:0)-(keys.left?1:0),dy=(keys.down?1:0)-(keys.up?1:0);if(dx||dy){const len=Math.hypot(dx,dy);player.x=Math.max(20,Math.min(world.w-20,player.x+dx/len*player.speed*dt));player.y=Math.max(30,Math.min(world.h-25,player.y+dy/len*player.speed*dt))}draw();requestAnimationFrame(frame)}requestAnimationFrame(frame);
-if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+const bushes=[[120,330],[360,350],[620,180],[980,280],[1160,200],[1480,330],[1800,430],[180,500],[530,700],[850,650],[1200,680],[1550,650],[1810,820],[230,950],[590,1080],[1000,1030],[1380,1150],[1740,1210]];
+const flowers=[[200,350],[225,360],[610,330],[640,340],[950,330],[975,340],[1190,470],[1220,480],[1530,500],[1550,510],[620,800],[650,810],[870,970],[900,980],[1150,900],[1180,910],[1450,1000],[1480,1010],[300,1250],[330,1260]];
+const grassTufts=[];
+for(let i=0;i<190;i++){
+ const gx=25+((i*137)%1830), gy=25+((i*223)%1390);
+ const nearBuilding=buildings.some(b=>gx>b.x-28&&gx<b.x+b.w+28&&gy>b.y-30&&gy<b.y+b.h+25);
+ if(!nearBuilding)grassTufts.push([gx,gy]);
+}
+const npcs=[
+ {x:535,y:390,name:'Evelyn',role:'Moradora',shirt:'#9b6b83',hair:'#5b392e',skin:'#d9a27c',lines:['Você voltou para Cedar Falls? Faz bastante tempo que não te vejo por aqui.','A cidade parece igual, mas algumas coisas mudaram. Você vai perceber.'],homeX:535,homeY:390,walkSpeed:34,wait:1.2,phase:0,dir:'down',targetX:410,targetY:365},
+ {x:865,y:700,name:'Thomas',role:'Mecânico',shirt:'#526878',hair:'#b68a55',skin:'#c58f6d',lines:['O carro está fazendo um barulho estranho? Hoje não estou trabalhando na oficina.','Se precisar de ajuda para encontrar alguém na cidade, pergunte por aí.'],homeX:865,homeY:700,walkSpeed:27,wait:2.4,phase:0,dir:'left',targetX:680,targetY:680},
+ {x:1470,y:820,name:'June',role:'Estudante',shirt:'#6b805d',hair:'#30251f',skin:'#e0b18d',lines:['A biblioteca guarda jornais antigos. Às vezes, as notícias mais interessantes estão esquecidas.','Meu avô diz que Cedar Falls já teve dias bem esquisitos.'],homeX:1470,homeY:820,walkSpeed:31,wait:0.7,phase:0,dir:'down',targetX:1580,targetY:700},
+];
+const rectsOverlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+for(let i=0;i<buildings.length;i++){
+ const b=buildings[i];
+ for(let j=i+1;j<buildings.length;j++){
+  if(rectsOverlap(b,buildings[j]))console.warn('Construções sobrepostas:',b.name,buildings[j].name);
+ }
+}
+let solids=buildings.map(b=>({x:b.x-3,y:b.y+8,w:b.w+6,h:b.h-8}));
+function clearDecor(x,y){
+ const building=buildings.some(b=>x>b.x-22&&x<b.x+b.w+22&&y>b.y-24&&y<b.y+b.h+24);
+ return !building;
+}
+for(let i=trees.length-1;i>=0;i--)if(!clearDecor(trees[i][0],trees[i][1]))trees.splice(i,1);
+for(let i=bushes.length-1;i>=0;i--)if(!clearDecor(bushes[i][0],bushes[i][1]))bushes.splice(i,1);
+for(let i=flowers.length-1;i>=0;i--)if(!clearDecor(flowers[i][0],flowers[i][1]))flowers.splice(i,1);
+solids=[...solids,...trees.map(([x,y])=>({x:x-12,y:y-5,w:24,h:31})),...bushes.map(([x,y])=>({x:x-12,y:y-7,w:24,h:18}))];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function resize(){const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.floor(innerWidth*dpr);canvas.height=Math.floor(innerHeight*dpr);canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';W=canvas.width;H=canvas.height;scale=Math.min(W/960,H/540);ctx.imageSmoothingEnabled=false}
+addEventListener('resize',resize);resize();
+function roundedRect(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+function drawBuilding(b){
+ ctx.fillStyle='#526b49';ctx.fillRect(b.x-12,b.y+b.h-2,b.w+24,15);
+ ctx.fillStyle='#d0bd91';ctx.fillRect(b.x-5,b.y+b.h-7,b.w+10,8);
+ ctx.fillStyle='#394638';ctx.fillRect(b.x+8,b.y+18,b.w,b.h-8);
+ ctx.fillStyle=b.c;ctx.fillRect(b.x,b.y+14,b.w,b.h-14);
+ ctx.fillStyle='#e0c99c';ctx.fillRect(b.x+5,b.y+20,b.w-10,5);
+ ctx.fillStyle=b.roof||'#725448';
+ ctx.beginPath();ctx.moveTo(b.x-13,b.y+23);ctx.lineTo(b.x+b.w*.18,b.y-12);ctx.lineTo(b.x+b.w*.78,b.y-12);ctx.lineTo(b.x+b.w+13,b.y+23);ctx.lineTo(b.x+b.w+8,b.y+31);ctx.lineTo(b.x-8,b.y+31);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#92705a';ctx.fillRect(b.x+8,b.y+25,b.w-16,5);
+ const wy=b.y+57,ww=30,wh=34;
+ [b.x+20,b.x+b.w-50].forEach(wx=>{
+  ctx.fillStyle='#614d3d';ctx.fillRect(wx-3,wy-3,ww+6,wh+6);
+  ctx.fillStyle='#8eb0a7';ctx.fillRect(wx,wy,ww,wh);
+  ctx.fillStyle='#d9c99e';ctx.fillRect(wx+13,wy,4,wh);ctx.fillRect(wx,wy+15,ww,4);
+  ctx.fillStyle='#f0d69a';ctx.fillRect(wx+4,wy+4,6,7);
+ });
+ ctx.fillStyle='#614737';ctx.fillRect(b.x+b.w*.44,b.y+b.h-52,35,52);
+ ctx.fillStyle='#a9825c';ctx.fillRect(b.x+b.w*.44+5,b.y+b.h-46,25,43);
+ ctx.fillStyle='#e7cf9a';ctx.fillRect(b.x+b.w*.44+25,b.y+b.h-26,3,3);
+ ctx.fillStyle='#c8b997';ctx.fillRect(b.x+b.w*.44-9,b.y+b.h-4,53,7);
+ if(b.style===2){
+  ctx.fillStyle='#574638';ctx.fillRect(b.x+b.w/2-43,b.y+31,86,18);
+  ctx.fillStyle='#f2dfb4';ctx.font='bold 9px system-ui';ctx.textAlign='center';ctx.fillText(b.name,b.x+b.w/2,b.y+43);
+ }
+}
+function drawTree(x,y){ctx.fillStyle='#684b35';ctx.fillRect(x-4,y+8,9,22);ctx.fillStyle='#355b3e';ctx.fillRect(x-17,y-12,35,28);ctx.fillStyle='#47734a';ctx.fillRect(x-12,y-18,25,26);ctx.fillStyle='#668b55';ctx.fillRect(x-6,y-14,7,7)}
+function drawBush(x,y){
+ ctx.fillStyle='#34543a';ctx.fillRect(x-15,y-2,30,13);
+ ctx.fillStyle='#47754a';ctx.fillRect(x-12,y-8,15,15);ctx.fillRect(x-1,y-12,17,19);ctx.fillRect(x+8,y-5,12,13);
+ ctx.fillStyle='#6d9559';ctx.fillRect(x-7,y-7,6,5);ctx.fillRect(x+4,y-10,5,5);
+}
+function drawFlower(x,y,i){
+ const petal=i%3===0?'#e7d7a2':i%3===1?'#d9a6a5':'#e7e0c7';
+ ctx.fillStyle='#477044';ctx.fillRect(x,y+2,2,7);
+ ctx.fillStyle=petal;ctx.fillRect(x-2,y-2,3,3);ctx.fillRect(x+1,y-2,3,3);ctx.fillRect(x-1,y-4,3,3);
+ ctx.fillStyle='#e5c875';ctx.fillRect(x,y-2,2,2);
+}
+function drawGrassTuft(x,y,i){
+ ctx.fillStyle=i%4===0?'#91a66e':'#66885a';
+ ctx.fillRect(x,y,2,5);ctx.fillRect(x+3,y-2,2,7);ctx.fillRect(x+6,y+1,2,4);
+}
+function updateNPCs(dt){
+ for(const n of npcs){
+  n.phase+=dt;
+  if(n.wait>0){n.wait-=dt;continue;}
+  let dx=n.targetX-n.x,dy=n.targetY-n.y,d=Math.hypot(dx,dy);
+  if(d<5){
+   n.x=n.targetX;n.y=n.targetY;
+   n.wait=1.1+((Math.floor(n.x+n.y)%5)*0.35);
+   const choices=[
+    [n.homeX-34,n.homeY],[n.homeX+34,n.homeY],
+    [n.homeX,n.homeY-26],[n.homeX,n.homeY+26],
+    [n.homeX-22,n.homeY+20],[n.homeX+22,n.homeY-20]
+   ];
+   const c=choices[(Math.floor(n.phase*7)+Math.floor(n.homeX))%choices.length];
+   n.targetX=clamp(c[0],25,world.w-25);n.targetY=clamp(c[1],35,world.h-35);
+   continue;
+  }
+  const vx=dx/d,vy=dy/d,step=Math.min(d,n.walkSpeed*dt);
+  const tx=n.x+vx*step,ty=n.y+vy*step;
+  const test={x:tx,y:ty,w:16,h:25};
+  const npcBlocked=npcs.some(other=>other!==n&&Math.hypot(tx-other.x,ty-other.y)<23);
+  if(!solids.some(s=>overlaps(test,s)) && !npcBlocked && Math.hypot(tx-n.homeX,ty-n.homeY)<78){
+   n.x=tx;n.y=ty;n.dir=Math.abs(vx)>Math.abs(vy)?(vx<0?'left':'right'):(vy<0?'up':'down');
+  }else{
+   n.wait=1.5;n.targetX=n.homeX;n.targetY=n.homeY;
+  }
+ }
+}
+function drawPlayer(){const x=Math.round(player.x),y=Math.round(player.y),step=player.walk&&Math.floor(player.walk*10)%2?2:0;
+ctx.fillStyle='#20271f66';ctx.fillRect(x-10,y+13,20,5);
+ctx.fillStyle='#28394b';ctx.fillRect(x-7,y+4+step,6,10-step);ctx.fillRect(x+1,y+4-step,6,10+step);
+ctx.fillStyle='#30251f';ctx.fillRect(x-8,y+12+step,7,3);ctx.fillRect(x+1,y+12-step,8,3);
+ctx.fillStyle='#344b5a';ctx.fillRect(x-9,y-8,18,14);ctx.fillStyle='#526878';ctx.fillRect(x-7,y-7,14,12);
+ctx.fillStyle='#d1b58a';ctx.fillRect(x-1,y-6,2,10);ctx.fillStyle='#c58f6d';ctx.fillRect(x-4,y-13,8,6);
+ctx.fillStyle='#d9a27c';ctx.fillRect(x-7,y-26,14,14);ctx.fillStyle='#3a2c27';ctx.fillRect(x-8,y-28,16,7);ctx.fillRect(x-7,y-23,14,3);
+if(player.face!=='up'){ctx.fillStyle='#292321';ctx.fillRect(x-4,y-19,2,2);ctx.fillRect(x+2,y-19,2,2);ctx.fillStyle='#8b5147';ctx.fillRect(x-2,y-14,4,1)}
+ctx.fillStyle='#d3b27b';ctx.fillRect(x+5,y-4,2,5)}
+function drawWorld(){
+ ctx.fillStyle='#83a16e';ctx.fillRect(0,0,world.w,world.h);
+ for(let i=0;i<34;i++){
+  const x=(i*311)%world.w,y=(i*197)%world.h;
+  ctx.fillStyle=i%2?'#8ba978':'#789866';ctx.fillRect(x,y,105+(i%4)*17,62+(i%3)*13);
+ }
+ ctx.lineCap='round';ctx.lineJoin='round';
+ const path=(color,width,fn)=>{ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();fn(ctx);ctx.stroke()};
+ path('#a18b67',58,p=>{p.moveTo(0,470);p.bezierCurveTo(230,430,350,520,520,610);p.bezierCurveTo(700,700,810,670,980,720);p.bezierCurveTo(1160,770,1300,690,1510,760);p.bezierCurveTo(1660,810,1770,900,1900,930)});
+ path('#d1b98a',43,p=>{p.moveTo(0,470);p.bezierCurveTo(230,430,350,520,520,610);p.bezierCurveTo(700,700,810,670,980,720);p.bezierCurveTo(1160,770,1300,690,1510,760);p.bezierCurveTo(1660,810,1770,900,1900,930)});
+ path('#9a8665',48,p=>{p.moveTo(520,0);p.bezierCurveTo(560,180,680,300,760,440);p.bezierCurveTo(830,560,790,660,900,790);p.bezierCurveTo(1010,930,1000,1100,1050,1450)});
+ path('#d0b88b',34,p=>{p.moveTo(520,0);p.bezierCurveTo(560,180,680,300,760,440);p.bezierCurveTo(830,560,790,660,900,790);p.bezierCurveTo(1010,930,1000,1100,1050,1450)});
+ path('#a18b67',42,p=>{p.moveTo(1190,0);p.bezierCurveTo(1160,180,1250,290,1320,410);p.bezierCurveTo(1400,540,1350,660,1450,790);p.bezierCurveTo(1530,900,1640,1030,1900,1100)});
+ path('#d1b98a',29,p=>{p.moveTo(1190,0);p.bezierCurveTo(1160,180,1250,290,1320,410);p.bezierCurveTo(1400,540,1350,660,1450,790);p.bezierCurveTo(1530,900,1640,1030,1900,1100)});
+ ctx.fillStyle='#c8bea0';
+ [[320,420,80,9],[600,320,75,8],[960,360,70,8],[1190,600,90,8],[1540,470,85,8],[470,940,90,8],[820,1030,75,8],[1240,970,85,8],[1580,1080,95,8]].forEach(a=>ctx.fillRect(...a));
+ ctx.fillStyle='#806448';
+ [[90,300,65],[350,275,72],[740,330,58],[1160,300,70],[1490,420,65],[280,850,70],[700,970,60],[1160,930,72],[1500,1040,66]].forEach(([x,y,w])=>{for(let k=0;k<w;k+=12){ctx.fillRect(x+k,y,7,5);ctx.fillRect(x+k+2,y-7,3,8)}});
+ grassTufts.forEach((g,i)=>drawGrassTuft(g[0],g[1],i));
+ bushes.forEach(b=>drawBush(...b));flowers.forEach((f,i)=>drawFlower(f[0],f[1],i));
+ trees.forEach(t=>drawTree(...t));buildings.forEach(drawBuilding);npcs.forEach(drawNPC);
+ ctx.fillStyle='#b7aa89';
+ [[430,545],[455,558],[480,572],[1010,755],[1035,766],[1060,778],[1450,740],[1475,750],[1500,760]].forEach(([x,y])=>ctx.fillRect(x,y,9,5));
+ ctx.strokeStyle='#6c8b5b';ctx.lineWidth=5;ctx.strokeRect(2,2,world.w-4,world.h-4);
+}
+function drawNPC(n){
+ const x=Math.round(n.x),y=Math.round(n.y),moving=n.wait<=0,step=moving&&Math.floor(n.phase*7)%2?2:0;
+ ctx.fillStyle='#20271f66';ctx.fillRect(x-10,y+13,20,5);
+ ctx.fillStyle='#28394b';ctx.fillRect(x-7,y+4+step,6,10-step);ctx.fillRect(x+1,y+4-step,6,10+step);
+ ctx.fillStyle='#30251f';ctx.fillRect(x-8,y+12+step,7,3);ctx.fillRect(x+1,y+12-step,8,3);
+ ctx.fillStyle=n.shirt;ctx.fillRect(x-9,y-8,18,14);
+ ctx.fillStyle='#d1b58a';ctx.fillRect(x-1,y-6,2,10);
+ ctx.fillStyle=n.skin;ctx.fillRect(x-4,y-13,8,6);ctx.fillRect(x-7,y-26,14,14);
+ ctx.fillStyle=n.hair;ctx.fillRect(x-8,y-28,16,7);ctx.fillRect(x-7,y-23,14,3);
+ ctx.fillStyle='#292321';ctx.fillRect(x-4,y-19,2,2);ctx.fillRect(x+2,y-19,2,2);
+}
+function drawPortrait(n){
+ const c=document.getElementById('face'),p=c.getContext('2d');p.clearRect(0,0,96,112);
+ p.fillStyle='#52685a';p.fillRect(0,0,96,112);
+ p.fillStyle=n.shirt;p.fillRect(18,74,60,38);
+ p.fillStyle=n.skin;p.fillRect(32,25,32,48);
+ p.fillStyle=n.hair;p.fillRect(27,18,42,18);p.fillRect(27,28,7,20);p.fillRect(62,28,7,20);
+ p.fillStyle='#292321';p.fillRect(37,43,5,4);p.fillRect(55,43,5,4);
+ p.fillStyle='#8b5147';p.fillRect(43,60,10,2);
+ p.fillStyle='#f0cf8b';p.font='bold 8px system-ui';p.textAlign='center';p.fillText(n.name.toUpperCase(),48,105);
+}
+function overlaps(a,b){return a.x-a.w/2 < b.x+b.w && a.x+a.w/2>b.x && a.y-a.h/2<b.y+b.h && a.y+a.h/2>b.y}
+function move(dx,dy,dt){if(!dx&&!dy){player.walk=0;return}const len=Math.hypot(dx,dy);dx/=len;dy/=len;player.face=Math.abs(dx)>Math.abs(dy)?(dx<0?'left':'right'):(dy<0?'up':'down');const nx=player.x+dx*player.speed*dt,ny=player.y+dy*player.speed*dt;
+let test={...player,x:nx};const hitsNpc=(candidate)=>npcs.some(n=>Math.abs(candidate.x-n.x)<18&&Math.abs(candidate.y-n.y)<25);if(nx>20&&nx<world.w-20&&!solids.some(s=>overlaps(test,s))&&!hitsNpc(test))player.x=nx;
+test={...player,y:ny};if(ny>30&&ny<world.h-25&&!solids.some(s=>overlaps(test,s))&&!hitsNpc(test))player.y=ny;
+player.walk+=dt}
+let dialogueIndex=0,activeNpc=null;
+function interact(){
+ let nearestNpc=null,npcDist=1e9;
+ for(const n of npcs){const d=Math.hypot(player.x-n.x,player.y-n.y);if(d<npcDist){npcDist=d;nearestNpc=n}}
+ if(nearestNpc&&npcDist<82){
+  activeNpc=nearestNpc;dialogueIndex=0;speaker.textContent=activeNpc.name+' — '+activeNpc.role;
+  line.textContent=activeNpc.lines[dialogueIndex];drawPortrait(activeNpc);
+  dialog.style.display='flex';return;
+ }
+ let nearest=null,dist=1e9;
+ for(const b of buildings){const d=Math.hypot(player.x-(b.x+b.w/2),player.y-(b.y+b.h/2));if(d<dist){dist=d;nearest=b}}
+ activeNpc=null;
+ if(nearest&&dist<180){
+  speaker.textContent=nearest.name==='DINER'?'Diner':nearest.name==='MERCADO'?'Mercado':nearest.name==='BIBLIOTECA'?'Biblioteca':'Casa';
+  line.textContent=nearest.name==='BIBLIOTECA'?'A biblioteca está fechada por enquanto. Talvez você encontre alguém por aqui durante o dia.':nearest.name==='DINER'?'O letreiro do diner range levemente com o vento.':'O lugar parece tranquilo. Ainda há muito para descobrir em Cedar Falls.';
+ } else {speaker.textContent='Cedar Falls';line.textContent='Você observa a rua. A cidade parece comum... por enquanto.'}
+ document.getElementById('face').getContext('2d').clearRect(0,0,96,112);
+ dialog.style.display='flex';
+}
+
+document.getElementById('close').onclick=()=>{
+ if(activeNpc && dialogueIndex < activeNpc.lines.length-1){
+  dialogueIndex++;line.textContent=activeNpc.lines[dialogueIndex];drawPortrait(activeNpc);
+ } else {dialog.style.display='none';activeNpc=null;}
+};
+document.getElementById('act').onclick=interact;
+document.querySelectorAll('[data-dir]').forEach(btn=>{const d=btn.dataset.dir;btn.addEventListener('pointerdown',e=>{e.preventDefault();keys[d]=true;btn.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>btn.addEventListener(ev,()=>keys[d]=false))});
+const keyMap={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'};
+addEventListener('keydown',e=>{if(keyMap[e.key]){keys[keyMap[e.key]]=true;e.preventDefault()}if(e.key===' '||e.key==='Enter')interact()});
+addEventListener('keyup',e=>{if(keyMap[e.key])keys[keyMap[e.key]]=false});
+let last=performance.now();
+function frame(now){const dt=Math.min((now-last)/1000,.04);last=now;updateNPCs(dt);move((keys.right?1:0)-(keys.left?1:0),(keys.down?1:0)-(keys.up?1:0),dt);
+const viewW=960/1.22,viewH=540/1.22;cam.x=clamp(player.x-viewW/2,0,world.w-viewW);cam.y=clamp(player.y-viewH/2,0,world.h-viewH);
+ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#111a16';ctx.fillRect(0,0,W,H);
+const s=Math.min(W/960,H/540)*1.22;const logicalW=W/s,logicalH=H/s;const ox=(W-logicalW*s)/2,oy=(H-logicalH*s)/2;ctx.setTransform(s,0,0,s,ox-cam.x*s,oy-cam.y*s);drawWorld();drawPlayer();
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+
 document.addEventListener('contextmenu',e=>e.preventDefault());
+if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('Service worker:',err)));}
+
 })();
-</script></body></html>
+</script>
+</body></html>
