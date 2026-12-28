@@ -75,9 +75,9 @@ const buildings=[
  {x:1260,y:120,w:180,h:155,c:'#bd866b',name:'CASA',roof:'#754c43',style:1},
  {x:1580,y:250,w:170,h:150,c:'#c6b18b',name:'CASA',roof:'#6a5145',style:0},
  {x:250,y:570,w:190,h:160,c:'#b7a17b',name:'BIBLIOTECA',roof:'#566b65',style:2},
- {x:690,y:475,w:150,h:135,c:'#c7a47a',name:'PADARIA',roof:'#895b48',style:2},
+ {x:690,y:420,w:150,h:135,c:'#c7a47a',name:'PADARIA',roof:'#895b48',style:2},
  {x:1000,y:420,w:155,h:140,c:'#a6b0a0',name:'FARMÁCIA',roof:'#62756c',style:2},
- {x:1350,y:560,w:175,h:145,c:'#b8a27e',name:'LOJA',roof:'#665c4c',style:2},
+ {x:1350,y:520,w:175,h:145,c:'#b8a27e',name:'LOJA',roof:'#665c4c',style:2},
  {x:1600,y:965,w:180,h:150,c:'#b87d65',name:'CAFÉ',roof:'#654b43',style:2},
  {x:360,y:1030,w:165,h:150,c:'#aab095',name:'CASA',roof:'#5e6752',style:0},
  {x:760,y:1110,w:170,h:150,c:'#c2a27c',name:'CASA',roof:'#765448',style:1},
@@ -95,7 +95,7 @@ for(let i=0;i<190;i++){
  if(!nearBuilding)grassTufts.push([gx,gy]);
 }
 const npcs=[
- {x:535,y:390,name:'Evelyn',role:'Moradora',shirt:'#9b6b83',hair:'#5b392e',skin:'#d9a27c',lines:['Você voltou para Cedar Falls? Faz bastante tempo que não te vejo por aqui.','A cidade parece igual, mas algumas coisas mudaram. Você vai perceber.'],walkSpeed:43,wait:1,phase:0,dir:'down',route:[[420,470],[520,470],[520,610],[760,610],[760,470],[520,470]],routeIndex:0,targetX:520,targetY:470,doorX:420,doorY:470,hidden:false,insideTimer:0,visits:0},
+ {x:535,y:390,name:'Evelyn',role:'Moradora',shirt:'#9b6b83',hair:'#5b392e',skin:'#d9a27c',lines:['Você voltou para Cedar Falls? Faz bastante tempo que não te vejo por aqui.','A cidade parece igual, mas algumas coisas mudaram. Você vai perceber.'],walkSpeed:43,wait:1,phase:0,dir:'down',route:[[420,470],[650,470],[650,610],[760,610],[650,610],[650,470]],routeIndex:0,targetX:650,targetY:470,doorX:420,doorY:470,hidden:false,insideTimer:0,visits:0},
  {x:865,y:700,name:'Thomas',role:'Mecânico',shirt:'#526878',hair:'#b68a55',skin:'#c58f6d',lines:['O carro está fazendo um barulho estranho? Hoje não estou trabalhando na oficina.','Se precisar de ajuda para encontrar alguém na cidade, pergunte por aí.'],walkSpeed:40,wait:2,phase:0,dir:'left',route:[[900,610],[980,610],[980,720],[1510,720],[1510,930],[1510,720],[980,720],[980,610]],routeIndex:0,targetX:980,targetY:610,doorX:900,doorY:610,hidden:false,insideTimer:0,visits:0},
  {x:1470,y:820,name:'June',role:'Estudante',shirt:'#6b805d',hair:'#30251f',skin:'#e0b18d',lines:['A biblioteca guarda jornais antigos. Às vezes, as notícias mais interessantes estão esquecidas.','Meu avô diz que Cedar Falls já teve dias bem esquisitos.'],walkSpeed:44,wait:.7,phase:0,dir:'down',route:[[1190,300],[1190,410],[1320,410],[1320,790],[1450,790],[1450,1100],[1900,1100],[1450,1100],[1450,790],[1320,790],[1320,410],[1190,410]],routeIndex:0,targetX:1190,targetY:410,doorX:1190,doorY:300,hidden:false,insideTimer:0,visits:0},
 ];
@@ -221,12 +221,12 @@ function drawWorld(){
   stroke(color,Math.max(8,width-12),1);
   stroke('#e2d0a7',2,.42,[3,10]);
  };
- path('#a18b67',58,p=>{p.moveTo(0,470);p.lineTo(520,470);p.lineTo(520,610);p.lineTo(980,610);p.lineTo(980,720);p.lineTo(1510,720);p.lineTo(1510,930);p.lineTo(1900,930)});
- path('#d1b98a',43,p=>{p.moveTo(0,470);p.lineTo(520,470);p.lineTo(520,610);p.lineTo(980,610);p.lineTo(980,720);p.lineTo(1510,720);p.lineTo(1510,930);p.lineTo(1900,930)});
- path('#9a8665',48,p=>{p.moveTo(520,0);p.lineTo(520,470);p.lineTo(760,470);p.lineTo(760,610);p.lineTo(900,610);p.lineTo(900,790);p.lineTo(1050,790);p.lineTo(1050,1450)});
- path('#d0b88b',34,p=>{p.moveTo(520,0);p.lineTo(520,470);p.lineTo(760,470);p.lineTo(760,610);p.lineTo(900,610);p.lineTo(900,790);p.lineTo(1050,790);p.lineTo(1050,1450)});
- path('#a18b67',42,p=>{p.moveTo(1190,0);p.lineTo(1190,410);p.lineTo(1320,410);p.lineTo(1320,790);p.lineTo(1450,790);p.lineTo(1450,1100);p.lineTo(1900,1100)});
- path('#d1b98a',29,p=>{p.moveTo(1190,0);p.lineTo(1190,410);p.lineTo(1320,410);p.lineTo(1320,790);p.lineTo(1450,790);p.lineTo(1450,1100);p.lineTo(1900,1100)});
+ path('#a18b67',58,p=>{p.moveTo(0,470);p.lineTo(650,470);p.lineTo(650,610);p.lineTo(980,610);p.lineTo(980,720);p.lineTo(1510,720);p.lineTo(1510,930);p.lineTo(1900,930)});
+ path('#d1b98a',43,p=>{p.moveTo(0,470);p.lineTo(650,470);p.lineTo(650,610);p.lineTo(980,610);p.lineTo(980,720);p.lineTo(1510,720);p.lineTo(1510,930);p.lineTo(1900,930)});
+ path('#9a8665',40,p=>{p.moveTo(900,610);p.lineTo(900,720);p.lineTo(980,720)});
+ path('#d0b88b',29,p=>{p.moveTo(900,610);p.lineTo(900,720);p.lineTo(980,720)});
+ path('#a18b67',42,p=>{p.moveTo(1190,0);p.lineTo(1190,410);p.lineTo(1320,410);p.lineTo(1320,790);p.lineTo(1450,790);p.lineTo(1510,790);p.lineTo(1450,790);p.lineTo(1450,1100);p.lineTo(1900,1100)});
+ path('#d1b98a',29,p=>{p.moveTo(1190,0);p.lineTo(1190,410);p.lineTo(1320,410);p.lineTo(1320,790);p.lineTo(1450,790);p.lineTo(1510,790);p.lineTo(1450,790);p.lineTo(1450,1100);p.lineTo(1900,1100)});
  ctx.fillStyle='#c8bea0';
  [[320,420,80,9],[600,320,75,8],[960,360,70,8],[1190,600,90,8],[1540,470,85,8],[470,940,90,8],[820,1030,75,8],[1240,970,85,8],[1580,1080,95,8]].forEach(a=>ctx.fillRect(...a));
  ctx.fillStyle='#806448';
