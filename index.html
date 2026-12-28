@@ -10,7 +10,7 @@
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <meta name="description" content="Cedar Falls, 1994 — um RPG de mistério em pixel art.">
 
-<title>Cedar Falls — 1994 | 0.5.1</title>
+<title>Cedar Falls — 1994 | 0.5.2</title>
 <style>
 :root{color-scheme:dark;--cream:#fff0cf;--panel:#344b35ef}
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111a16;font-family:system-ui,Arial,sans-serif;touch-action:none}
@@ -44,7 +44,7 @@
 <body>
 <canvas id="game" aria-label="Jogo Cedar Falls 1994"></canvas>
 <div id="hud">
- <div id="brand">CEDAR FALLS <span style="color:#e5c98d">• 1994 • 0.5.1</span></div>
+ <div id="brand">CEDAR FALLS <span style="color:#e5c98d">• 1994 • 0.5.2</span></div>
  <div id="tip">Explore os caminhos de Cedar Falls e conheça seus moradores.</div>
  <div id="dialog">
  <div id="portrait" aria-hidden="true"><canvas id="face" width="144" height="160"></canvas></div>
@@ -148,92 +148,103 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function resize(){const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.floor(innerWidth*dpr);canvas.height=Math.floor(innerHeight*dpr);canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';W=canvas.width;H=canvas.height;scale=Math.min(W/960,H/540);ctx.imageSmoothingEnabled=false}
 addEventListener('resize',resize);resize();
 function roundedRect(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
-function drawBuildingBase(b){
- const x=b.x,y=b.y,w=b.w,h=b.h, R=(a,c,d,e,col)=>{ctx.fillStyle=col;ctx.fillRect(a,c,d,e)};
- const roof=(pts,col)=>{ctx.fillStyle=col;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill()};
- const win=(wx,wy,ww=32,wh=36)=>{R(wx-5,wy-5,ww+10,wh+10,'#654b39');R(wx,wy,ww,wh,'#8fc2b5');R(wx+14,wy,4,wh,'#f3d99d');R(wx,wy+16,ww,4,'#f3d99d');R(wx+4,wy+4,7,8,'#fff0b4');R(wx-7,wy+wh+2,ww+14,4,'#d5a46c')};
- const door=(dx,dy,dw=38,dh=56)=>{R(dx-4,dy,dw+8,dh,'#563e31');R(dx,dy+3,dw,dh-3,'#a8754c');R(dx+dw-8,dy+dh*.55,3,4,'#f2d18b');R(dx-10,dy+dh-2,dw+20,8,'#ead2a0');R(dx-12,dy+dh+6,dw+24,4,'#9b7955')};
- if(b.kind==='lhouse'){
-  R(x-10,y+h-2,w+20,17,'#587343');R(x,y+22,w,h-22,'#d8b77c');R(x+96,y+22,w-96,h-22,'#c99d6d');
-  roof([[x-14,y+26],[x+18,y-15],[x+116,y-15],[x+135,y+25]],b.roof);roof([[x+92,y+28],[x+124,y-8],[x+w+12,y-8],[x+w+14,y+28]],'#936247');
-  R(x+100,y+26,w-108,5,'#c58b58');win(x+22,y+58);win(x+130,y+60);door(x+72,y+h-58);R(x+4,y+h-18,72,5,'#ead3a4');return;
- }
- if(b.kind==='twofloor'){
-  R(x-10,y+h-2,w+20,18,'#536b43');R(x,y+18,w,h-18,'#d4b17c');R(x+7,y+20,w-14,70,'#e0c596');R(x+7,y+93,w-14,h-105,'#c99d6e');
-  roof([[x-16,y+25],[x+28,y-22],[x+w-28,y-22],[x+w+16,y+25]],b.roof);R(x+12,y+24,w-24,5,'#c18a5a');
-  win(x+25,y+43,29,30);win(x+w-58,y+43,29,30);R(x+20,y+85,w-40,7,'#795b43');R(x+20,y+92,5,18,'#795b43');R(x+w-25,y+92,5,18,'#795b43');
-  win(x+27,y+119,29,30);win(x+w-58,y+119,29,30);door(x+w/2-19,y+h-58);return;
- }
- if(b.kind==='mansion'){
-  R(x-12,y+h-3,w+24,18,'#536b43');R(x,y+25,w,h-25,'#e5d2a8');R(x+8,y+33,w-16,h-42,'#d9c49b');
-  roof([[x-17,y+29],[x+22,y-18],[x+w-22,y-18],[x+w+17,y+29]],b.roof);R(x+16,y+26,w-32,6,'#b58a5d');
-  [x+52,x+w-62].forEach(cx=>{R(cx,y+72,9,70,'#f0e2c1');R(cx-3,y+68,15,5,'#9b7654')});
-  win(x+28,y+68,32,38);win(x+w-65,y+68,32,38);win(x+28,y+126,32,35);win(x+w-65,y+126,32,35);door(x+w/2-20,y+h-64,40,64);
-  // piscina lateral com borda clara
-  R(x+w-2,y+72,38,76,'#6d9a78');R(x+w+2,y+76,30,68,'#6bb7c2');R(x+w+2,y+76,30,4,'#d9e5c2');R(x+w+2,y+140,30,4,'#d9e5c2');R(x+w+11,y+91,4,34,'#a3d5d1');return;
- }
- if(b.kind==='library'){
-  R(x-12,y+h-3,w+24,18,'#526d50');R(x,y+25,w,h-25,'#d8c7a3');roof([[x-18,y+31],[x+25,y-20],[x+w-25,y-20],[x+w+18,y+31]],b.roof);
-  R(x+10,y+27,w-20,7,'#b68a5b');[x+23,x+w-32].forEach(cx=>{R(cx,y+62,9,73,'#eee0bc');R(cx-3,y+58,15,5,'#8a694c')});
-  win(x+45,y+65,38,52);win(x+w-83,y+65,38,52);R(x+w/2-25,y+h-73,50,73,'#5d4434');R(x+w/2-20,y+h-68,20,63,'#a77a4e');R(x+w/2+1,y+h-68,20,63,'#b88958');
-  R(x+w/2-36,y+h-5,72,8,'#e8d6b1');R(x+w/2-44,y+h+3,88,7,'#c8ad7d');R(x+w/2-53,y+h+10,106,7,'#a98d66');
-  R(x+w/2-49,y+33,98,20,'#6a4938');ctx.fillStyle='#fff0c8';ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.fillText('BIBLIOTECA',x+w/2,y+47);return;
- }
- if(b.kind==='market'){
-  R(x-12,y+h-3,w+24,18,'#536c48');R(x,y+28,w,h-28,'#d5b77f');roof([[x-18,y+32],[x+20,y-18],[x+w-20,y-18],[x+w+18,y+32]],b.roof);
-  R(x-8,y+28,w+16,12,'#a96e4c');R(x-4,y+40,w+8,7,'#e1bd82');R(x+18,y+66,w-36,62,'#654b39');R(x+23,y+71,w-46,52,'#8fc0ae');
-  for(let k=0;k<5;k++){R(x+30+k*36,y+76,22,40,k%2?'#a6cdbd':'#78a99b');R(x+30+k*36,y+112,22,3,'#f0d9a4')}
-  R(x+18,y+134,w-36,5,'#f0d9a4');door(x+w/2-22,y+h-60,44,60);R(x+w/2-70,y+45,140,19,'#664a37');ctx.fillStyle='#fff0c8';ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.fillText('MERCADO',x+w/2,y+59);return;
- }
- if(b.kind==='diner'){
-  R(x-10,y+h-2,w+20,16,'#526b45');R(x,y+22,w,h-22,'#b98770');roof([[x-16,y+28],[x+25,y-17],[x+w-25,y-17],[x+w+16,y+28]],b.roof);
-  R(x-5,y+26,w+10,10,'#d2a56e');win(x+18,y+62,34,38);win(x+w-52,y+62,34,38);R(x+43,y+57,w-86,20,'#684838');ctx.fillStyle='#fff0c8';ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillText('DINER',x+w/2,y+71);door(x+w/2-19,y+h-58);return;
- }
- R(x-10,y+h-2,w+20,16,'#587343');R(x,y+14,w,h-14,b.c);R(x+5,y+20,w-10,5,'#f0d5a1');
- roof([[x-14,y+25],[x+w*.22,y-13],[x+w*.78,y-13],[x+w+14,y+25],[x+w+8,y+32],[x-8,y+32]],b.roof||'#79513e');R(x-7,y+24,w+14,5,'#d19a62');
- win(x+20,y+57);win(x+w-50,y+57);door(x+w*.44-3,y+h-55);
- if(b.name!=='CASA'){R(x+w/2-48,y+31,96,20,'#694a36');ctx.fillStyle='#ffe7b0';ctx.font='bold 9px system-ui';ctx.textAlign='center';ctx.fillText(b.name,x+w/2,y+44)}
-}
-
 function drawBuilding(b){
- // Fachada original + volume lateral, beirais e telhado com telhas em perspectiva.
- drawBuildingBase(b);
  const x=b.x,y=b.y,w=b.w,h=b.h;
- const side=Math.max(15,Math.min(25,w*.11));
+ const wall=b.c||'#d7b98a', roof=b.roof||'#80513d';
  const shade=(hex,amt)=>{const n=parseInt(hex.replace('#',''),16),r=Math.max(0,Math.min(255,(n>>16)+amt)),g=Math.max(0,Math.min(255,((n>>8)&255)+amt)),bl=Math.max(0,Math.min(255,(n&255)+amt));return '#'+[r,g,bl].map(v=>v.toString(16).padStart(2,'0')).join('')};
- const wall=b.c||({library:'#d8c7a3',market:'#d5b77f',diner:'#b98770',lhouse:'#d8b77c',twofloor:'#d4b17c',mansion:'#e5d2a8'}[b.kind]||'#d7b98a');
- const roof=b.roof||'#80513d';
+ const poly=(pts,col,stroke)=>{ctx.fillStyle=col;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}};
+ const rect=(a,c,d,e,col)=>{ctx.fillStyle=col;ctx.fillRect(a,c,d,e)};
+ const line=(pts,col,width=2)=>{ctx.strokeStyle=col;ctx.lineWidth=width;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke()};
+ const side=22, roofTop=y-12, eave=y+39, frontTop=y+43, bottom=y+h-8;
+ // Sombra projetada e fundação: ficam atrás de toda a fachada.
  ctx.save();
- // Parede lateral direita: face escura que cria profundidade real no desenho 2D.
- ctx.fillStyle=shade(wall,-38);ctx.beginPath();
- ctx.moveTo(x+w-3,y+29);ctx.lineTo(x+w+side,y+18);ctx.lineTo(x+w+side,y+h-8);ctx.lineTo(x+w-3,y+h+2);ctx.closePath();ctx.fill();
- ctx.strokeStyle=shade(wall,-55);ctx.lineWidth=2;ctx.stroke();
- // Faixas de tábuas/alvenaria na lateral.
- ctx.strokeStyle=shade(wall,-22);ctx.lineWidth=2;
- for(let yy=y+48;yy<y+h-12;yy+=17){ctx.beginPath();ctx.moveTo(x+w+1,yy);ctx.lineTo(x+w+side-1,yy-7);ctx.stroke();}
- // Base elevada com face lateral e sombra projetada.
- ctx.fillStyle='#354d37';ctx.fillRect(x-9,y+h-1,w+side+18,8);
- ctx.fillStyle='#8b6949';ctx.beginPath();ctx.moveTo(x+w-4,y+h-1);ctx.lineTo(x+w+side+9,y+h-7);ctx.lineTo(x+w+side+9,y+h+1);ctx.lineTo(x+w-4,y+h+7);ctx.closePath();ctx.fill();
- // Beiral em camadas e pequenas sombras de contato.
- ctx.fillStyle=shade(roof,-24);ctx.beginPath();ctx.moveTo(x-15,y+27);ctx.lineTo(x+Math.max(20,w*.2),y-17);ctx.lineTo(x+w+15,y+25);ctx.lineTo(x+w+side+7,y+20);ctx.lineTo(x+w+side+2,y+32);ctx.lineTo(x+w+8,y+35);ctx.closePath();ctx.fill();
- // Telhas: padrão discreto em fiadas, recortado dentro do plano inclinado.
- ctx.save();ctx.beginPath();ctx.moveTo(x-14,y+25);ctx.lineTo(x+Math.max(20,w*.2),y-16);ctx.lineTo(x+w*.78,y-16);ctx.lineTo(x+w+14,y+25);ctx.closePath();ctx.clip();
- ctx.strokeStyle=shade(roof,24);ctx.lineWidth=2;
- for(let yy=y-9;yy<y+30;yy+=9){ctx.beginPath();ctx.moveTo(x-20,yy);ctx.lineTo(x+w+25,yy);ctx.stroke();}
- ctx.strokeStyle=shade(roof,-28);ctx.lineWidth=1;
- for(let xx=x+8;xx<x+w;xx+=19){ctx.beginPath();ctx.moveTo(xx,y-20);ctx.lineTo(xx-7,y+32);ctx.stroke();}
+ ctx.globalAlpha=.22;rect(x-10,bottom+4,w+side+22,12,'#263b2b');ctx.globalAlpha=1;
+ // Volume lateral direito, desenhado antes da fachada para nunca cobrir portas/janelas.
+ poly([[x+w-3,frontTop],[x+w+side,bottom-12],[x+w+side,bottom],[x+w-3,bottom+7]],shade(wall,-48),'#654b39');
+ for(let yy=frontTop+24;yy<bottom-5;yy+=20)line([[x+w+1,yy],[x+w+side-2,yy-8]],shade(wall,-24),2);
+ // Fundação em duas faces.
+ poly([[x-7,bottom],[x+w-3,bottom],[x+w+side,bottom-12],[x+w+side,bottom-3],[x+w-3,bottom+9],[x-7,bottom+9]],'#435b3b');
+ rect(x-7,bottom,w+7,6,'#6e8550');
+ // Fachada frontal única, sem desenhar portas ou janelas em cima umas das outras.
+ rect(x,frontTop,w,bottom-frontTop,wall);
+ rect(x+5,frontTop+6,w-10,5,shade(wall,18));
+ // Textura sutil da parede.
+ for(let yy=frontTop+18;yy<bottom-8;yy+=22)line([[x+7,yy],[x+w-7,yy]],shade(wall,-10),1);
+ // Telhado em perspectiva: plano superior, caída frontal e face lateral.
+ const ridgeX=x+w*.34, ridgeY=roofTop;
+ poly([[x-13,eave-7],[ridgeX,ridgeY],[x+w+10,ridgeY+4],[x+w+side+12,eave-5],[x+w+side-2,eave+5],[x+w-7,eave+8]],shade(roof,-24),'#594234');
+ poly([[x-13,eave-7],[ridgeX,ridgeY],[x+w*.78,ridgeY+1],[x+w+8,eave-4],[x+w+side+12,eave-5],[x+w+side-2,eave+5]],roof,'#594234');
+ // Plano frontal do telhado e beiral espesso.
+ poly([[x-13,eave-7],[x+w+8,eave-4],[x+w+side+12,eave+5],[x-8,eave+9]],shade(roof,-12),'#594234');
+ line([[x-8,eave-6],[ridgeX,ridgeY+4],[x+w+5,eave-2]],shade(roof,35),3);
+ // Telhas em fiadas com juntas alternadas, recortadas no plano.
+ ctx.save();ctx.beginPath();ctx.moveTo(x-11,eave-8);ctx.lineTo(ridgeX,ridgeY+1);ctx.lineTo(x+w+8,eave-5);ctx.lineTo(x+w+side+8,eave+3);ctx.lineTo(x-8,eave+3);ctx.closePath();ctx.clip();
+ for(let yy=roofTop+9;yy<eave+7;yy+=10){
+  line([[x-18,yy],[x+w+side+20,yy+2]],shade(roof,25),2);
+  for(let xx=x+8+(Math.floor(yy/10)%2)*9;xx<x+w+side;xx+=22)line([[xx,yy-3],[xx-3,yy+6]],shade(roof,-32),1);
+ }
  ctx.restore();
- // Highlights no beiral e nas bordas da fachada.
- ctx.strokeStyle='#f4d49a';ctx.globalAlpha=.72;ctx.lineWidth=2;
- ctx.beginPath();ctx.moveTo(x-8,y+27);ctx.lineTo(x+Math.max(20,w*.2),y-12);ctx.lineTo(x+w*.76,y-12);ctx.stroke();
- ctx.globalAlpha=1;
- // Degraus com profundidade e sombra.
- const dx=x+w*.44-15,dy=y+h-1;
- ctx.fillStyle='#806044';ctx.beginPath();ctx.moveTo(dx-9,dy+5);ctx.lineTo(dx+42,dy+5);ctx.lineTo(dx+49,dy+11);ctx.lineTo(dx-2,dy+11);ctx.closePath();ctx.fill();
- ctx.fillStyle='#d8bd8b';ctx.fillRect(dx-8,dy+2,49,4);
+ // Janelas: cada tipo recebe posições explícitas, sempre acima da porta.
+ const win=(wx,wy,ww=34,wh=37)=>{
+  rect(wx-5,wy-5,ww+10,wh+10,'#644735');rect(wx,wy,ww,wh,'#80b7a7');
+  rect(wx+ww*.47,wy,4,wh,'#f3d59a');rect(wx,wy+wh*.48,ww,4,'#f3d59a');
+  rect(wx+4,wy+4,ww*.24,wh*.2,'#e6edc0');rect(wx-7,wy+wh+2,ww+14,4,'#d6b17a');
+ };
+ const door=(dx,dy,dw=38,dh=56)=>{
+  rect(dx-5,dy,dw+10,dh,'#543b2e');rect(dx,dy+3,dw,dh-3,'#986744');
+  rect(dx+dw-9,dy+dh*.55,3,4,'#f2d18b');
+  rect(dx-9,dy+dh-2,dw+18,6,'#ead2a0');
+  poly([[dx-12,dy+dh+4],[dx+dw+8,dy+dh+4],[dx+dw+14,dy+dh+10],[dx-6,dy+dh+10]],'#987650');
+ };
+ const sign=(txt,sy,width=Math.min(w-28,150))=>{
+  rect(x+w/2-width/2,sy,width,19,'#684938');ctx.fillStyle='#fff0c8';ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.fillText(txt,x+w/2,sy+13);
+ };
+ const center=x+w/2, doorY=bottom-61;
+ if(b.kind==='market'){
+  sign('MERCADO',frontTop+10,Math.min(w-34,160));
+  rect(x+18,frontTop+47,w-36,58,'#654b39');rect(x+23,frontTop+52,w-46,48,'#8fc0ae');
+  for(let k=0;k<5;k++){rect(x+29+k*((w-62)/5),frontTop+56,(w-70)/5,38,k%2?'#a6cdbd':'#78a99b');rect(x+29+k*((w-62)/5),frontTop+91,(w-70)/5,3,'#f0d9a4')}
+  door(center-22,bottom-59,44,59);
+ }else if(b.kind==='diner'){
+  sign('DINER',frontTop+8,Math.min(w-36,130));
+  win(x+18,frontTop+42,34,36);win(x+w-52,frontTop+42,34,36);
+  door(center-19,bottom-58);
+ }else if(b.kind==='library'){
+  sign('BIBLIOTECA',frontTop+8,Math.min(w-28,142));
+  win(x+28,frontTop+43,37,48);win(x+w-65,frontTop+43,37,48);
+  door(center-21,bottom-63,42,63);
+  // Escadaria frontal em degraus largos, sem invadir a porta.
+  poly([[center-33,bottom+1],[center+33,bottom+1],[center+42,bottom+8],[center-24,bottom+8]],'#d7bd8c');
+  poly([[center-40,bottom+8],[center+40,bottom+8],[center+49,bottom+15],[center-31,bottom+15]],'#a98d66');
+ }else if(b.kind==='twofloor'){
+  rect(x+7,frontTop+9,w-14,5,shade(wall,22));
+  win(x+23,frontTop+17,30,31);win(x+w-53,frontTop+17,30,31);
+  line([[x+13,frontTop+59],[x+w-13,frontTop+59]],'#785b43',5);
+  win(x+23,frontTop+68,30,31);win(x+w-53,frontTop+68,30,31);
+  door(center-19,bottom-58);
+ }else if(b.kind==='mansion'){
+  win(x+27,frontTop+25,34,38);win(x+w-61,frontTop+25,34,38);
+  win(x+27,frontTop+77,34,35);win(x+w-61,frontTop+77,34,35);
+  door(center-21,bottom-62,42,62);
+  rect(x+w+5,frontTop+47,14,50,'#6d9a78');rect(x+w+8,frontTop+51,9,42,'#6bb7c2');
+ }else{
+  if(b.name!=='CASA')sign(b.name,frontTop+8,Math.min(w-32,138));
+  const wy=frontTop+(b.name==='CASA'?25:39);
+  win(x+20,wy,34,37);win(x+w-54,wy,34,37);
+  door(center-19,bottom-58);
+ }
+ // Variação L: pequeno volume perpendicular integrado à mesma casa.
+ if(b.kind==='lhouse'){
+  poly([[x+8,frontTop+8],[x+76,frontTop+8],[x+76,bottom-8],[x+8,bottom-8]],shade(wall,-13),'#78583d');
+  rect(x+14,frontTop+14,56,bottom-frontTop-29,wall);
+  win(x+20,frontTop+29,28,31);
+  // Telhado secundário mais baixo, formando a planta em L.
+  poly([[x-7,frontTop+15],[x+18,frontTop-10],[x+91,frontTop-10],[x+105,frontTop+15],[x+91,frontTop+22],[x-2,frontTop+22]],shade(roof,8),'#594234');
+ }
+ // Pequenos detalhes de acabamento e sombra sob o beiral.
+ line([[x-5,eave+10],[x+w+side+5,eave+12]],'#f0cf91',2);
  ctx.restore();
 }
-
 function drawTree(x,y){
  // Copa maior, em camadas assimétricas, com sombras e folhas em vários tons.
  ctx.fillStyle='#725038';ctx.fillRect(x-5,y+12,11,27);ctx.fillStyle='#98653d';ctx.fillRect(x-2,y+13,3,22);
