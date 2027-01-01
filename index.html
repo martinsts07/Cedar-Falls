@@ -1,190 +1,88 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#100d20"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<meta name="description" content="Cedar Falls, 1994 — uma aventura de mistério e investigação em cenários independentes.">
-<title>Cedar Falls — 1994 | Versão 0.7.0</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#100b12"><link rel="manifest" href="./manifest.webmanifest"><title>THE LAST HOUSE — protótipo 0.1</title>
 <style>
-*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090814;color:#f4e9e0;font-family:Georgia,serif;touch-action:none}
-#game{width:100vw;height:100dvh;display:block;image-rendering:pixelated}
-#hud{position:fixed;inset:0;pointer-events:none}
-#brand{position:absolute;top:12px;left:15px;font:800 11px system-ui;letter-spacing:2.8px;color:#f0dff7;text-shadow:0 0 14px #d78cff}
-#chapter{position:absolute;top:32px;left:15px;font:10px system-ui;letter-spacing:1.7px;color:#c4b1d0}
-#objective{position:absolute;right:12px;top:12px;max-width:230px;padding:8px 11px;background:#100d20c9;border-right:2px solid #d58aff;text-align:right;font:10px/1.45 system-ui;color:#e7d8ec}
-#objective strong{font-size:9px;letter-spacing:1.5px;color:#dba9f4}
-#sceneTag{position:absolute;top:69px;left:15px;font:9px system-ui;letter-spacing:1.8px;color:#a998b6}
-#hint{position:absolute;top:12px;left:50%;transform:translateX(-50%);padding:6px 12px;border-radius:18px;background:#100d20a8;color:#d8c9e2;font:9px system-ui;letter-spacing:1px;white-space:nowrap}
-#dialog{display:none;pointer-events:auto;position:absolute;left:50%;bottom:15px;transform:translateX(-50%);width:min(92vw,650px);padding:13px 16px;background:linear-gradient(120deg,#171225f5,#25182ef5);border:1px solid #a96bd4;border-left:4px solid #d68aff;box-shadow:0 10px 40px #0009;font:13px/1.5 system-ui}
-#speaker{font-weight:800;color:#e6b7ff;font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-bottom:5px}
-#line{color:#f4eaf4}
-#close{display:block;margin:9px 0 0 auto;border:1px solid #c88ce7;background:#55336b;color:white;padding:7px 16px;border-radius:3px;font-size:10px;font-weight:700;letter-spacing:1px}
-#controls{position:fixed;inset:auto 0 12px;display:flex;justify-content:space-between;align-items:end;padding:0 14px;pointer-events:none}
-.pad{display:grid;grid-template-columns:43px 43px 43px;grid-template-rows:39px 39px 39px;gap:3px;pointer-events:auto}
-.ctrl{border:1px solid #d9b7e877;background:#160f28d9;color:#f8eaff;border-radius:9px;font:700 17px system-ui;touch-action:none}
-.ctrl:active{background:#76458c}
-.up{grid-column:2}.left{grid-column:1;grid-row:2}.down{grid-column:2;grid-row:2}.right{grid-column:3;grid-row:2}
-#act{width:74px;height:53px;border-radius:50%;font:700 9px system-ui;letter-spacing:1px;pointer-events:auto}
-#fade{position:fixed;inset:0;background:#080611;opacity:0;pointer-events:none;transition:opacity .28s}
-@media(min-width:850px){#controls{padding:0 24px 18px}.pad{transform:scale(1.08);transform-origin:bottom left}}
-</style></head>
-<body>
-<canvas id="game"></canvas>
-<div id="hud">
- <div id="brand">CEDAR FALLS <span style="color:#d88bff">• 1994 • 0.7.0</span></div>
- <div id="chapter">CAPÍTULO 01 — A VOLTA</div>
- <div id="sceneTag">CENÁRIO 01 / CHEGADA</div>
- <div id="hint">EXPLORE • OBSERVE • INVESTIGUE</div>
- <div id="objective"><strong>OBJETIVO ATUAL</strong><br><span id="goal">Encontre a recepção do motel.</span></div>
- <div id="dialog"><div id="speaker">Cedar Falls</div><div id="line"></div><button id="close">CONTINUAR</button></div>
-</div>
-<div id="controls"><div class="pad"><button class="ctrl up" data-dir="up">▲</button><button class="ctrl left" data-dir="left">◀</button><button class="ctrl down" data-dir="down">▼</button><button class="ctrl right" data-dir="right">▶</button></div><button class="ctrl" id="act">INTERAGIR</button></div>
-<div id="fade"></div>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#09080b;color:#eee;font-family:Georgia,serif;touch-action:none}#game{display:block;width:100vw;height:100dvh;background:#100d12}.shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,#07060b88,transparent 22%,transparent 78%,#07060b99),linear-gradient(0deg,#09070bcc,transparent 30%,#08070a55)}#hud{position:fixed;inset:0;pointer-events:none}.top{position:absolute;top:env(safe-area-inset-top,10px);left:16px;right:16px;display:flex;justify-content:space-between;align-items:flex-start;text-shadow:0 2px 8px #000}.brand{font:11px Arial;letter-spacing:4px;color:#d7bd91}.objective{font:13px Arial;color:#e8dfd2;margin-top:7px}.status{font:11px Arial;letter-spacing:1px;color:#c8bba9;text-align:right}.prompt{position:absolute;left:50%;bottom:100px;transform:translateX(-50%);font:12px Arial;letter-spacing:1px;color:#f3dfb7;background:#17120fe8;border:1px solid #9b805455;padding:10px 15px;border-radius:3px;opacity:0;transition:opacity .15s;white-space:nowrap}.prompt.show{opacity:1}.controls{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 15px);left:16px;right:16px;display:flex;justify-content:space-between;align-items:end}.pad{display:flex;gap:9px;pointer-events:auto}.ctrl{width:58px;height:58px;border:1px solid #d8c4a455;border-radius:50%;background:#171310b8;color:#f2e6d3;font:20px Arial;backdrop-filter:blur(6px);display:grid;place-items:center;user-select:none}.ctrl:active{background:#80684799}.actions{display:flex;gap:8px;pointer-events:auto}.actions .ctrl{width:52px;height:52px;font:11px Arial;letter-spacing:1px}.inventory{position:absolute;top:58px;right:16px;display:flex;gap:6px}.slot{font:10px Arial;color:#d7c9b6;border:1px solid #b69c7655;background:#17120ebd;padding:7px 9px;min-width:50px;text-align:center}.slot.active{border-color:#e0c28a;color:#f4dba9}.overlay{position:fixed;inset:0;background:radial-gradient(ellipse at center,#30251f 0%,#100d10 70%);display:flex;align-items:center;justify-content:center;z-index:5;padding:24px}.panel{max-width:520px;text-align:center}.eyebrow{font:10px Arial;letter-spacing:5px;color:#c5a675}.panel h1{font-size:clamp(38px,8vw,70px);font-weight:normal;letter-spacing:5px;margin:16px 0 8px;color:#e8ddca}.panel p{font:14px/1.7 Arial;color:#bcb0a1}.start{margin-top:24px;padding:14px 28px;border:1px solid #b89a6b;background:#241c18;color:#ead8b9;font:12px Arial;letter-spacing:3px}.hint{font:10px Arial!important;color:#84786c!important;margin-top:22px}.hidden{display:none}
+</style></head><body><canvas id="game"></canvas><div class="shade"></div><div id="hud" class="hidden"><div class="top"><div><div class="brand">A NIGHTMARE IN FOUR WALLS</div><div class="objective" id="objective">Encontre uma saída da propriedade.</div></div><div class="status" id="status">NOITE • 02:17</div></div><div class="inventory"><div class="slot" id="keySlot">CHAVE —</div><div class="slot" id="flareSlot">SINAL —</div><div class="slot" id="batSlot">OBJETO —</div></div><div class="prompt" id="prompt">PRESSIONE AÇÃO</div><div class="controls"><div class="pad"><button class="ctrl" id="left">◀</button><button class="ctrl" id="right">▶</button></div><div class="actions"><button class="ctrl" id="run">CORRER</button><button class="ctrl" id="use">USAR</button><button class="ctrl" id="act">AÇÃO</button></div></div></div>
+<div class="overlay" id="intro"><div class="panel"><div class="eyebrow">BLACKTHORN INTERACTIVE • APRESENTA</div><h1>THE LAST<br>HOUSE</h1><p>Você acordou numa casa que não conhece.<br>As portas estão trancadas. Alguém está lá dentro.</p><button class="start" id="begin">ENTRAR NA CASA</button><p class="hint">PROTÓTIPO 0.1 — DEMONSTRAÇÃO DE MOVIMENTO E EXPLORAÇÃO<br>Use ◀ ▶ para andar • CORRER para acelerar • AÇÃO para interagir</p></div></div>
 <script>
-(()=> {
-const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
-const goal=$('goal'),chapter=$('chapter'),sceneTag=$('sceneTag'),dialog=$('dialog'),speaker=$('speaker'),line=$('line'),fade=$('fade');
-let W=960,H=540,dpr=1,last=performance.now(),scene='arrival',camera={x:0,y:0},dialogOpen=false,transitioning=false,flags={arrivalSeen:false,phoneChecked:false,registerChecked:false,roomEntered:false},nearby=null;
-const keys={left:false,right:false,up:false,down:false};
-const player={x:170,y:450,w:22,h:42,speed:178,face:1,walk:0};
-const scenes={
- arrival:{name:'CHEGADA AO MOTEL',id:'CENÁRIO 01 / ESTRADA',w:1280,h:720,spawn:{x:170,y:470},bounds:{x:70,y:310,w:1130,h:300}},
- lobby:{name:'RECEPÇÃO DO MOTEL',id:'CENÁRIO 02 / INTERIOR',w:1450,h:900,spawn:{x:260,y:640},bounds:{x:90,y:330,w:1270,h:480}},
- room:{name:'QUARTO 08',id:'CENÁRIO 03 / INTERIOR',w:1100,h:760,spawn:{x:170,y:570},bounds:{x:70,y:340,w:960,h:330}}
-};
-const interactables={
- arrival:[
-  {x:390,y:510,r:72,name:'Telefone público',text:'O telefone público está quase sem iluminação. Você disca o número da casa dos seus pais. Chamadas longas, nenhum sinal de resposta. O silêncio parece ocupar a rua inteira.',on:()=>flags.phoneChecked=true},
-  {x:780,y:500,r:100,name:'Letreiro do motel',text:'MOTEL — VAGAS. A luz roxa do letreiro falha de tempos em tempos. Você passou nove anos longe de Cedar Falls. Por enquanto, precisa de um lugar para passar a noite.',on:()=>{}},
-  {x:1090,y:520,r:85,name:'Entrada da recepção',text:'A porta de vidro dá para a recepção. Lá dentro, uma luz amarela continua acesa. Você empurra a porta e entra.',go:'lobby'}
- ],
- lobby:[
-  {x:280,y:570,r:80,name:'Balcão da recepção',text:'Um sino de metal repousa sobre o balcão. Atrás dele, um quadro guarda chaves numeradas. O lugar parece limpo, mas não há ninguém por perto.',on:()=>flags.registerChecked=true},
-  {x:565,y:465,r:78,name:'Livro de hóspedes',text:'O livro tem páginas amareladas. Uma anotação recente está marcada com caneta azul: um hóspede registrou a entrada há cinco meses, mas o campo de saída ficou vazio. O sobrenome foi borrado.',on:()=>flags.registerChecked=true},
-  {x:925,y:525,r:72,name:'Telefone da recepção',text:'Você tira o telefone do gancho. A linha está muda. Ao lado, um pequeno papel traz o número da delegacia local, escrito à mão.',on:()=>{}},
-  {x:1195,y:575,r:78,name:'Corredor dos quartos',text:'O corredor segue para a ala dos quartos. Uma chave com a etiqueta 08 está separada das demais, sobre uma mesinha.',go:'room'}
- ],
- room:[
-  {x:790,y:500,r:85,name:'Criado-mudo',text:'Há um copo de água intocado e um recibo antigo. No verso, alguém escreveu: “Não confie no que a polícia encontrou”. A tinta está desbotada.',on:()=>{}},
-  {x:510,y:470,r:85,name:'Janela',text:'A janela dá para o estacionamento. Do lado de fora, a placa do motel pisca em roxo e rosa. A cidade parece quieta demais.',on:()=>{}},
-  {x:160,y:590,r:78,name:'Porta do quarto',text:'Você volta para a recepção. O corredor parece ainda mais comprido quando não há ninguém nele.',go:'lobby'}
- ]
-};
-function resize(){dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.floor(innerWidth*dpr);canvas.height=Math.floor(innerHeight*dpr);W=canvas.width;H=canvas.height;ctx.imageSmoothingEnabled=false}addEventListener('resize',resize);resize();
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
-function poly(points,color){ctx.fillStyle=color;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill()}
-function glow(x,y,r,color){const a=ctx.createRadialGradient(x,y,1,x,y,r);a.addColorStop(0,color);a.addColorStop(1,'#00000000');ctx.fillStyle=a;ctx.fillRect(x-r,y-r,r*2,r*2)}
-function label(t,x,y,size,color,align='center'){ctx.textAlign=align;ctx.font='bold '+size+'px system-ui';ctx.fillStyle=color;ctx.fillText(t,x,y)}
-function rounded(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
-function wallBase(w,h,wall='#393043',floor='#4a4050'){rect(0,0,w,h,wall);rect(0,0,w,18,'#171322');rect(0,18,w,8,'#73536f');rect(0,h*.58,w,h*.42,floor);rect(0,h*.58,w,8,'#272133');
- for(let x=40;x<w;x+=120){rect(x,24,2,h*.56,'#514354');rect(x+4,24,1,h*.56,'#292334')}
- for(let x=20;x<w;x+=74)for(let y=h*.62;y<h;y+=54){rect(x,y,45,2,'#69586622');rect(x+15,y+14,26,1,'#231d2b55')}
+(()=>{
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
+let W=innerWidth,H=innerHeight,dpr=Math.min(devicePixelRatio||1,2),cam=0,last=0,time=0,started=false,gameOver=false;
+function resize(){W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,2);canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}addEventListener('resize',resize);resize();
+const world={width:3900,doors:[{x:790,open:false,name:'BIBLIOTECA'},{x:1570,open:false,name:'CORREDOR'},{x:2630,open:false,name:'SALA DE JANTAR'}],items:[{x:580,y:0,type:'key',got:false},{x:1180,y:0,type:'flare',got:false},{x:2220,y:0,type:'bat',got:false}],exit:3750};
+const player={x:180,y:0,vx:0,face:1,run:false,frame:0,hasKey:false,hasFlare:false,hasBat:false,flareUsed:false,batUsed:false,stun:0,alive:true};
+const killer={x:3000,y:0,face:-1,mode:'patrol',speed:78,frame:0,alert:0,stun:0};
+const keys={left:false,right:false,run:false};let msg='',msgTimer=0,near=null;
+function floor(x){if(x>1850&&x<2170)return -Math.sin((x-1850)/320*Math.PI/2)*210;if(x>=2170&&x<2480)return -210;if(x>=2480&&x<2790)return -210+Math.sin((x-2480)/310*Math.PI/2)*210;return 0}
+function fy(x){return H*.76+floor(x)*.52}
+function say(t){msg=t;msgTimer=2.5;document.getElementById('prompt').textContent=t;document.getElementById('prompt').classList.add('show')}
+function worldDraw(){let sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#100f18');sky.addColorStop(.55,'#1b1719');sky.addColorStop(1,'#09090d');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ctx.save();ctx.translate(-cam,0);
+for(let i=0;i<4;i++){let x=i*980;let base=fy(x);ctx.fillStyle=['#28201e','#302622','#241d1d','#30251f'][i];ctx.fillRect(x,base-390,990,390);ctx.fillStyle='#171416';ctx.fillRect(x,base-390,990,12);ctx.fillStyle='#4a3528';ctx.fillRect(x,base-380,990,5);
+for(let j=0;j<9;j++){let bx=x+j*110+18;ctx.fillStyle='#47362b';ctx.fillRect(bx,base-355,5,350);ctx.fillStyle='#211b1b';ctx.fillRect(bx+7,base-350,92,340);ctx.fillStyle='#574332';ctx.fillRect(bx+1,base-350,3,340)}
+// wall paneling
+for(let j=0;j<10;j++){ctx.strokeStyle='#72553a66';ctx.lineWidth=2;ctx.strokeRect(x+j*98+12,base-110,78,95)}
+// warm wall sconces
+for(let j=0;j<4;j++){let lx=x+130+j*230;let g=ctx.createRadialGradient(lx,base-260,3,lx,base-260,180);g.addColorStop(0,'#d79a4b33');g.addColorStop(1,'#d79a4b00');ctx.fillStyle=g;ctx.fillRect(lx-180,base-390,360,390);ctx.fillStyle='#d5a45e';ctx.fillRect(lx-5,base-275,10,30);ctx.fillStyle='#f1c77d';ctx.beginPath();ctx.ellipse(lx,base-277,12,7,0,0,Math.PI*2);ctx.fill()}
 }
-function drawArrival(s){
- const w=s.w,h=s.h;const sky=ctx.createLinearGradient(0,0,0,440);sky.addColorStop(0,'#111027');sky.addColorStop(1,'#6a465e');ctx.fillStyle=sky;ctx.fillRect(0,0,w,440);
- for(let i=0;i<80;i++){let x=(i*167+23)%w,y=25+(i*67)%260;rect(x,y,2,2,i%3?'#b9a8d4':'#f4d9ff')}
- poly([[0,385],[110,320],[230,375],[370,310],[520,370],[690,300],[830,360],[1000,315],[1140,365],[1280,320],[1280,520],[0,520]],'#211a34');
- // árvores e casas afastadas
- for(let i=0;i<17;i++){let x=i*83+8;poly([[x,480],[x+25,385-(i*23)%65],[x+50,480]],'#171b2e')}
- rect(0,500,w,220,'#222033');rect(0,570,w,150,'#111522');rect(0,568,w,4,'#75617d');
- // calçada e reflexos
- for(let i=0;i<18;i++){let x=i*78+15;rect(x,535,48,2,'#82708655');rect(x+20,620,32,3,'#8e6b9b33')}
- // motel exterior
- rect(700,270,410,245,'#262039');poly([[670,285],[760,220],[1060,220],[1140,285]],'#3c2947');rect(715,285,380,230,'#514052');rect(715,285,380,12,'#9b6b91');
- for(let i=0;i<4;i++){let x=740+i*88;rect(x,335,62,82,'#18182b');rect(x+4,339,54,74,i%2?'#d5a06c':'#e2b878');rect(x+29,339,4,74,'#765269');rect(x,376,62,4,'#765269');glow(x+30,380,76,'#f2b66b44')}
- rect(890,410,60,105,'#20172b');rect(900,420,40,95,'#86545b');rect(930,460,4,4,'#f6d69a');
- rect(790,205,220,54,'#171225');rect(798,212,204,38,'#29183c');label('MOTEL',900,241,28,'#f1b8ff');glow(900,230,130,'#d34bff6a');rect(790,258,220,4,'#d78aff');
- // poste/telefone
- rect(340,290,6,275,'#211c2c');rect(320,290,46,6,'#211c2c');rect(330,296,26,4,'#e5a6ff');glow(343,305,110,'#bd5cff35');
- rect(370,450,34,105,'#202536');rect(375,455,24,42,'#d4b2d9');rect(379,460,16,30,'#241d35');rect(380,505,14,6,'#d9c1e0');label('PHONE',387,443,8,'#e4d1eb');
- // sedã
- rect(1050,525,130,34,'#111522');rect(1064,500,91,30,'#272b40');poly([[1070,500],[1090,477],[1138,477],[1153,500]],'#37394c');rect(1084,482,27,14,'#9ba4b7');rect(1116,482,27,14,'#9ba4b7');rect(1062,543,17,18,'#090c14');rect(1151,543,17,18,'#090c14');
+// windows
+for(let x=260;x<world.width;x+=980){let b=fy(x);ctx.fillStyle='#151b25';ctx.fillRect(x,b-330,120,170);ctx.strokeStyle='#9b7850';ctx.lineWidth=10;ctx.strokeRect(x,b-330,120,170);ctx.strokeStyle='#79634c';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x+60,b-325);ctx.lineTo(x+60,b-165);ctx.moveTo(x+5,b-245);ctx.lineTo(x+115,b-245);ctx.stroke();ctx.fillStyle='#293440';ctx.fillRect(x+8,b-322,104,154);ctx.fillStyle='#d9ad6b';ctx.beginPath();ctx.arc(x+75,b-270,4,0,7);ctx.fill()}
+// furniture: library shelf, armchair, desk, dining table
+drawShelf(360,fy(360));drawChair(610,fy(610));drawTable(1050,fy(1050));drawShelf(1840,fy(1840));drawTable(2940,fy(2940));drawChair(3290,fy(3290));
+// floor strip follows floor contour
+ctx.beginPath();for(let x=0;x<=world.width;x+=20){let y=fy(x);if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.lineTo(world.width,H+100);ctx.lineTo(0,H+100);ctx.closePath();let fg=ctx.createLinearGradient(0,H*.72,0,H);fg.addColorStop(0,'#4a3529');fg.addColorStop(.15,'#241c1a');fg.addColorStop(1,'#0e0c0d');ctx.fillStyle=fg;ctx.fill();ctx.strokeStyle='#9a714a';ctx.lineWidth=5;ctx.beginPath();for(let x=0;x<=world.width;x+=20){let y=fy(x);if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.stroke();
+// floorboard seams
+for(let x=0;x<world.width;x+=85){let y=fy(x);ctx.strokeStyle='#87614355';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y+9);ctx.lineTo(x+65,y+9);ctx.stroke()}
+// staircase railings
+ctx.strokeStyle='#806044';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(1845,fy(1845)-10);ctx.lineTo(2010,fy(2010)-110);ctx.lineTo(2165,fy(2165)-215);ctx.lineTo(2480,fy(2480)-215);ctx.stroke();for(let x=1880;x<2160;x+=38){let y=fy(x)-30;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+30);ctx.stroke()}
+// doors
+for(const d of world.doors){let y=fy(d.x);ctx.fillStyle='#120f10';ctx.fillRect(d.x-4,y-174,92,176);ctx.fillStyle='#503522';ctx.fillRect(d.x,y-170,82,170);ctx.fillStyle='#765437';ctx.fillRect(d.x+7,y-162,68,154);ctx.strokeStyle='#b18a57';ctx.lineWidth=3;ctx.strokeRect(d.x+12,y-155,58,65);ctx.strokeRect(d.x+12,y-78,58,65);ctx.fillStyle='#d7b06b';ctx.beginPath();ctx.arc(d.x+65,y-85,4,0,7);ctx.fill();if(d.open){ctx.save();ctx.translate(d.x,y-170);ctx.rotate(-.9);ctx.fillStyle='#60432b';ctx.fillRect(0,0,82,170);ctx.restore()}}
+for(const it of world.items){if(it.got)continue;let y=fy(it.x);ctx.save();ctx.translate(it.x,y-20);if(it.type==='key'){ctx.strokeStyle='#e0b85f';ctx.lineWidth=5;ctx.beginPath();ctx.arc(-4,-3,8,0,7);ctx.moveTo(4,-3);ctx.lineTo(22,-3);ctx.lineTo(22,3);ctx.moveTo(15,-3);ctx.lineTo(15,3);ctx.stroke()}if(it.type==='flare'){ctx.fillStyle='#9a302b';ctx.fillRect(-7,-20,14,27);ctx.fillStyle='#e7b46a';ctx.fillRect(-5,-23,10,5)}if(it.type==='bat'){ctx.rotate(-.6);ctx.fillStyle='#8d5a35';ctx.fillRect(-4,-32,8,42);ctx.fillStyle='#c49a67';ctx.fillRect(-7,-34,14,7)}ctx.restore()}
+drawExit(world.exit,fy(world.exit));
+drawCharacter(killer,true);drawCharacter(player,false);
+ctx.restore()}
+function drawShelf(x,y){ctx.fillStyle='#211715';ctx.fillRect(x,y-290,170,285);ctx.fillStyle='#735035';ctx.fillRect(x-5,y-290,180,12);for(let r=0;r<4;r++){ctx.fillStyle='#8a6541';ctx.fillRect(x,y-225+r*65,170,6);for(let k=0;k<13;k++){let h=25+(k*17+r*13)%30;ctx.fillStyle=['#6d4932','#9b7445','#34413c','#80513f','#b18b54'][k%5];ctx.fillRect(x+7+k*12,y-230+r*65-h,8,h)}}}
+function drawChair(x,y){ctx.fillStyle='#29201b';ctx.fillRect(x-46,y-90,92,78);ctx.fillStyle='#756043';ctx.beginPath();ctx.roundRect(x-42,y-155,84,95,15);ctx.fill();ctx.fillStyle='#8b704d';ctx.fillRect(x-48,y-65,96,10);ctx.fillStyle='#302019';ctx.fillRect(x-35,y-12,8,15);ctx.fillRect(x+28,y-12,8,15)}
+function drawTable(x,y){ctx.fillStyle='#241915';ctx.fillRect(x-85,y-85,170,12);ctx.fillStyle='#68452c';ctx.fillRect(x-78,y-73,12,73);ctx.fillRect(x+66,y-73,12,73);ctx.fillStyle='#8b6240';ctx.fillRect(x-92,y-92,184,12);ctx.fillStyle='#c2a176';ctx.fillRect(x-20,y-105,38,8)}
+function drawExit(x,y){ctx.fillStyle='#111313';ctx.fillRect(x-40,y-190,120,190);ctx.fillStyle='#252b29';ctx.fillRect(x-30,y-180,100,180);ctx.strokeStyle='#a78b60';ctx.lineWidth=8;ctx.strokeRect(x-30,y-180,100,180);ctx.fillStyle='#d6b76f';ctx.beginPath();ctx.arc(x+53,y-90,5,0,7);ctx.fill()}
+function drawCharacter(c,isKiller){let x=c.x,y=fy(c.x);let moving=Math.abs(c.vx||0)>3||isKiller&&c.mode==='chase';let speed=isKiller&&c.mode==='chase'?17: c.run?14:8;let phase=c.frame;let swing=moving?Math.sin(phase)*.62:0;ctx.save();ctx.translate(x,y);ctx.scale(c.face,1);
+// soft contact shadow
+ctx.fillStyle='#05040599';ctx.beginPath();ctx.ellipse(0,-2,30,7,0,0,7);ctx.fill();
+// legs articulated
+ctx.lineCap='round';ctx.lineWidth=12;ctx.strokeStyle=isKiller?'#171516':'#25242a';ctx.beginPath();ctx.moveTo(-8,-58);ctx.lineTo(-10+Math.sin(phase)* (moving?17:0),-30);ctx.lineTo(-12+Math.sin(phase+1)* (moving?18:0),-5);ctx.stroke();ctx.beginPath();ctx.moveTo(8,-58);ctx.lineTo(10-Math.sin(phase)* (moving?17:0),-30);ctx.lineTo(12-Math.sin(phase+1)* (moving?18:0),-5);ctx.stroke();
+ctx.fillStyle=isKiller?'#171516':'#151519';ctx.fillRect(-23,-7,24,7);ctx.fillRect(4,-7,24,7);
+// torso coat
+ctx.fillStyle=isKiller?'#25201e':'#33383b';ctx.beginPath();ctx.moveTo(-19,-112);ctx.lineTo(18,-112);ctx.lineTo(27,-62);ctx.lineTo(19,-53);ctx.lineTo(-20,-53);ctx.lineTo(-27,-65);ctx.closePath();ctx.fill();ctx.fillStyle=isKiller?'#45382e':'#596064';ctx.fillRect(-7,-108,4,48);
+// arms swing
+ctx.lineWidth=9;ctx.strokeStyle=isKiller?'#292321':'#34383a';ctx.beginPath();ctx.moveTo(-17,-103);ctx.lineTo(-25+swing*13,-77);ctx.lineTo(-20+swing*18,-58);ctx.stroke();ctx.beginPath();ctx.moveTo(17,-103);ctx.lineTo(25-swing*13,-77);ctx.lineTo(20-swing*18,-58);ctx.stroke();ctx.fillStyle='#b58b6c';ctx.beginPath();ctx.arc(-20+swing*18,-57,5,0,7);ctx.arc(20-swing*18,-57,5,0,7);ctx.fill();
+// neck and head
+ctx.fillStyle='#b58b6c';ctx.fillRect(-6,-124,12,14);ctx.fillStyle=isKiller?'#c5b9a7':'#bd997d';ctx.beginPath();ctx.ellipse(0,-139,14,18,0,0,7);ctx.fill();
+// hair / mask
+if(isKiller){ctx.fillStyle='#171719';ctx.beginPath();ctx.ellipse(0,-143,16,20,0,0,7);ctx.fill();ctx.fillStyle='#c8c1b2';ctx.beginPath();ctx.ellipse(0,-139,12,15,0,0,7);ctx.fill();ctx.fillStyle='#242326';ctx.fillRect(-9,-144,7,4);ctx.fillRect(3,-144,7,4);ctx.fillStyle='#6b5547';ctx.fillRect(-4,-134,8,2)}else{ctx.fillStyle='#241d1a';ctx.beginPath();ctx.arc(-2,-151,14,3.2,6.2);ctx.fill();ctx.fillRect(-15,-151,6,18);ctx.fillStyle='#d0b092';ctx.fillRect(5,-141,3,3)}
+ctx.restore()}
+function update(dt){time+=dt;let dir=(keys.right?1:0)-(keys.left?1:0);player.run=keys.run;let target=dir*(keys.run?245:135);player.vx+=(target-player.vx)*Math.min(1,dt*9);if(!dir)player.vx*=Math.pow(.001,dt);player.x=Math.max(30,Math.min(world.width-90,player.x+player.vx*dt));if(Math.abs(player.vx)>4)player.face=Math.sign(player.vx);player.frame+=dt*(keys.run?14:8)*Math.min(1,Math.abs(player.vx)/60);
+if(player.stun>0)player.stun-=dt;
+let distance=Math.abs(player.x-killer.x);let sees=distance<470&&Math.abs(fy(player.x)-fy(killer.x))<100&&((player.x-killer.x)*killer.face> -30);
+if(killer.stun>0){killer.stun-=dt;killer.mode='stunned'}else if(sees){killer.mode='chase';killer.alert=2.5}else if(killer.alert>0){killer.alert-=dt;killer.mode='search'}else killer.mode='patrol';
+if(killer.mode==='chase'||killer.mode==='search'){let d=Math.sign(player.x-killer.x);killer.face=d;killer.x+=d*(killer.mode==='chase'?150:95)*dt}else{let patrolTarget=player.x<1800?3200:700;killer.face=Math.sign(patrolTarget-killer.x);killer.x+=killer.face* killer.speed*dt;if(killer.x<450||killer.x>3400)killer.face*=-1}
+killer.x=Math.max(100,Math.min(world.width-150,killer.x));killer.frame+=dt*(killer.mode==='chase'?17:8);
+if(distance<42&&killer.stun<=0){gameOver=true;say('ELE ENCONTROU VOCÊ.');}
+cam=Math.max(0,Math.min(world.width-W,player.x-W*.42));
+near=null;for(const d of world.doors)if(Math.abs(player.x-d.x)<95)near={kind:'door',obj:d};for(const it of world.items)if(!it.got&&Math.abs(player.x-it.x)<75)near={kind:'item',obj:it};if(Math.abs(player.x-world.exit)<100)near={kind:'exit'};
+if(msgTimer>0)msgTimer-=dt;else document.getElementById('prompt').classList.remove('show');
+document.getElementById('keySlot').classList.toggle('active',player.hasKey);document.getElementById('flareSlot').classList.toggle('active',player.hasFlare&&!player.flareUsed);document.getElementById('batSlot').classList.toggle('active',player.hasBat&&!player.batUsed);
+document.getElementById('objective').textContent=player.hasKey?'A saída fica no extremo direito da casa.':'Explore a casa. Procure uma chave.';
+if(killer.mode==='chase')document.getElementById('status').textContent='PERIGO • ELE VIU VOCÊ';else document.getElementById('status').textContent='NOITE • 02:17';
 }
-function drawLobby(s){
- const w=s.w,h=s.h;wallBase(w,h,'#30283b','#514657');
- // janelas altas à esquerda com noite violeta
- for(let i=0;i<3;i++){let x=115+i*175;rect(x,92,125,225,'#171629');rect(x+8,100,109,208,'#222039');rect(x+13,106,99,194,'#27243f');rect(x+59,106,4,194,'#75617b');rect(x+13,195,99,4,'#75617b');glow(x+60,190,110,'#a84ee52b')}
- // cortinas e molduras
- for(let i=0;i<3;i++){let x=105+i*175;poly([[x,85],[x+25,85],[x+17,325],[x,325]],'#5b3d59');poly([[x+130,85],[x+155,85],[x+155,325],[x+138,325]],'#5b3d59')}
- // recepção / balcão
- rect(170,425,480,38,'#201a2b');rect(185,463,450,118,'#644b54');rect(185,463,450,10,'#a17b78');rect(200,475,420,8,'#403142');rect(215,500,390,68,'#72565b');rect(218,500,384,5,'#d1a08a');
- // sino e livro
- rect(285,407,23,18,'#c69d70');rect(291,402,11,7,'#e9c58c');rect(430,400,95,9,'#332437');rect(437,390,82,12,'#d2c0a5');rect(444,392,65,2,'#806d6a');
- // quadro de chaves
- rect(690,112,205,180,'#1c1827');rect(699,121,187,162,'#76545d');rect(708,130,169,144,'#382b3d');
- for(let i=0;i<5;i++){let x=722+i*30;for(let j=0;j<3;j++){rect(x,150+j*38,12,5,'#e3c48d');rect(x+5,154+j*38,3,18,'#c69b6f')}}
- label('ROOM KEYS',793,108,10,'#e4c8dc');
- // luminárias quentes
- rect(960,120,5,80,'#292034');rect(925,194,75,8,'#292034');glow(962,204,150,'#f4c47b44');rect(949,199,26,8,'#e7c18c');
- // sofá, poltrona, mesa e plantas
- rounded(980,385,220,90,12,'#46364b');rounded(994,395,192,67,8,'#72525d');rect(1004,458,14,42,'#241b2a');rect(1175,458,14,42,'#241b2a');
- rect(1040,500,120,12,'#302338');rect(1050,512,8,32,'#201927');rect(1144,512,8,32,'#201927');rect(1074,490,48,10,'#c8a27d');
- // porta corredor
- rect(1240,290,115,245,'#21192b');rect(1250,300,95,235,'#63444f');rect(1260,310,75,215,'#302538');rect(1314,415,6,6,'#e6c48b');label('ROOMS',1298,275,10,'#e8d4e8');
- // tapete e luminárias pequenas
- rect(690,590,470,112,'#463347');rect(705,602,440,88,'#6a4c63');rect(720,616,410,3,'#a77b91');
- for(let i=0;i<3;i++){let x=90+i*220;rect(x,370,7,75,'#292034');rect(x-23,365,54,7,'#3a2b43');glow(x,378,88,'#f1bf7950')}
- // planta decorativa
- rect(1150,515,42,32,'#543c49');for(let i=0;i<6;i++)poly([[1170,515],[1140+i*12,445-(i%3)*12],[1180,510]],'#344d42');
-}
-function drawRoom(s){
- const w=s.w,h=s.h;wallBase(w,h,'#342b3b','#4a414b');
- // janela com luz neon
- rect(610,90,300,260,'#161528');rect(624,104,272,232,'#22213c');rect(755,104,5,232,'#75617b');rect(624,215,272,5,'#75617b');
- // cidade noturna no exterior
- for(let i=0;i<8;i++){let x=635+i*33,hh=40+(i*29)%90;rect(x,300-hh,22,hh,'#18182b');for(let j=0;j<3;j++)rect(x+5,270-hh+j*16,4,4,'#e2b16c')}
- glow(760,220,160,'#b04ce64a');
- // cortinas
- poly([[590,80],[650,80],[635,355],[590,355]],'#62405c');poly([[870,80],[930,80],[930,355],[885,355]],'#62405c');
- // cama
- rect(160,370,350,190,'#282135');rect(145,350,380,58,'#8b6677');rect(155,395,360,165,'#b59aa0');rect(165,405,340,145,'#776278');rect(175,410,150,55,'#d5c1b4');rect(345,410,150,55,'#d5c1b4');rect(170,475,330,70,'#5a465e');rect(165,550,340,18,'#392a3d');
- // cabeceira
- rect(145,330,380,24,'#573e50');rect(155,310,360,20,'#8a6878');
- // criado mudo, abajur, recibo
- rect(540,405,120,95,'#4a3448');rect(550,415,100,10,'#8b6475');rect(560,426,80,60,'#634657');rect(590,385,22,20,'#d4b07d');rect(584,379,34,8,'#e6c18b');glow(601,390,75,'#efc27a50');
- rect(575,405,36,3,'#e2d5bd');
- // armário e porta
- rect(940,205,120,300,'#241d2e');rect(950,215,100,280,'#76505b');rect(998,215,4,280,'#35283a');rect(1035,350,6,6,'#e8c38d');
- // tapete e cadeira
- rect(520,580,360,100,'#4a354c');rect(540,595,320,72,'#76536d');rect(550,605,300,3,'#a17b91');
- rect(780,440,95,90,'#3e3045');rect(790,450,75,70,'#795b6d');rect(795,520,8,35,'#2c2234');rect(860,520,8,35,'#2c2234');
-}
-function drawPlayer(){
- const x=player.x,y=player.y,step=Math.floor(player.walk*9)%2?2:0;
- ctx.fillStyle='#05060b99';ctx.beginPath();ctx.ellipse(x,y+2,17,5,0,0,Math.PI*2);ctx.fill();
- // corpo jaqueta, braços, pernas
- rect(x-9,y-37,18,25,'#171824');rect(x-12,y-34,4,18,'#252333');rect(x+8,y-34,4,18,'#252333');
- rect(x-8,y-14+step,7,14-step,'#151722');rect(x+1,y-14-step,7,14+step,'#151722');rect(x-9,y-1+step,9,4,'#090b12');rect(x+1,y-1-step,9,4,'#090b12');
- rect(x-7,y-53,14,17,'#b98268');rect(x-9,y-58,18,8,'#17131b');rect(x-9,y-51,4,10,'#211922');rect(x+5,y-51,4,10,'#211922');rect(x+(player.face<0?-5:3),y-47,2,2,'#17131b');
-}
-function drawScene(){
- const s=scenes[scene],scale=Math.min(W/960,H/540),viewW=960/scale,viewH=540/scale;
- camera.x=clamp(player.x-viewW*.48,0,s.w-viewW);camera.y=clamp(player.y-viewH*.60,0,s.h-viewH);
- ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#090814';ctx.fillRect(0,0,W,H);ctx.setTransform(scale,0,0,scale,-camera.x*scale,-camera.y*scale);
- if(scene==='arrival')drawArrival(s);else if(scene==='lobby')drawLobby(s);else drawRoom(s);
- // sombra suave nas bordas do cenário
- drawPlayer();
- // indicador discreto sobre o ponto próximo
- const list=interactables[scene];nearby=null;let best=1e9;
- for(const o of list){let d=Math.hypot(player.x-o.x,player.y-o.y);if(d<o.r&&d<best){best=d;nearby=o}}
- if(nearby&&!dialogOpen){ctx.strokeStyle='#e5b4ff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(nearby.x,nearby.y-66,9,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#f1c8ff';ctx.beginPath();ctx.arc(nearby.x,nearby.y-66,2,0,Math.PI*2);ctx.fill()}
- ctx.setTransform(scale,0,0,scale,0,0);const v=ctx.createRadialGradient(480,260,140,480,260,620);v.addColorStop(0,'#00000000');v.addColorStop(1,'#05040d66');ctx.fillStyle=v;ctx.fillRect(0,0,960,540);
-}
-function showDialog(title,msg){speaker.textContent=title;line.textContent=msg;dialog.style.display='block';dialogOpen=true}
-function hideDialog(){dialog.style.display='none';dialogOpen=false}
-function updateUI(){chapter.textContent=scene==='arrival'?'CAPÍTULO 01 — A VOLTA':scene==='lobby'?'CAPÍTULO 01 — UMA NOITE EM CEDAR FALLS':'CAPÍTULO 01 — QUARTO 08';sceneTag.textContent=scenes[scene].id+' • '+scenes[scene].name}
-function changeScene(next){if(transitioning||!scenes[next])return;transitioning=true;fade.style.opacity='1';setTimeout(()=>{scene=next;player.x=scenes[next].spawn.x;player.y=scenes[next].spawn.y;keys.left=keys.right=keys.up=keys.down=false;$('close').onclick=hideDialog;updateUI();if(next==='lobby'){goal.textContent='Observe a recepção e descubra quem esteve aqui.';showDialog('Recepção do motel','A porta fecha atrás de você. O ar cheira a café antigo e madeira encerada. Há um livro de hóspedes sobre o balcão, um quadro de chaves e um corredor ao fundo.')}else if(next==='room'){flags.roomEntered=true;goal.textContent='Investigue o quarto 08.';showDialog('Quarto 08','A chave estava separada no balcão. O quarto parece ter sido arrumado às pressas. Há alguns objetos que merecem atenção.')}else{goal.textContent='Explore a chegada ao motel.';showDialog('Cedar Falls, 1994','Nove anos longe. Cinco meses desde o desaparecimento dos seus pais. A polícia encerrou as buscas sem encontrar respostas. Você não veio para aceitar isso.')}fade.style.opacity='0';setTimeout(()=>transitioning=false,320)},280)}
-function interact(){if(dialogOpen){hideDialog();return}if(nearby){if(nearby.on)nearby.on();if(nearby.go){let dest=nearby.go;showDialog(nearby.name,nearby.text);$('close').onclick=()=>{hideDialog();changeScene(dest)};return}showDialog(nearby.name,nearby.text);return}showDialog(scenes[scene].name,'Você observa o ambiente. Cada detalhe pode importar, mas nada chama sua atenção agora.')}
-$('close').onclick=hideDialog;$('act').onclick=interact;
-document.querySelectorAll('[data-dir]').forEach(b=>{let d=b.dataset.dir;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[d]=true;b.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>keys[d]=false))});
-const keymap={ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right',ArrowUp:'up',w:'up',ArrowDown:'down',s:'down'};
-addEventListener('keydown',e=>{if(keymap[e.key]){keys[keymap[e.key]]=true;e.preventDefault()}if(e.key===' '||e.key==='Enter'){e.preventDefault();interact()}});addEventListener('keyup',e=>{if(keymap[e.key])keys[keymap[e.key]]=false});
-function frame(now){let dt=Math.min((now-last)/1000,.04);last=now;if(!dialogOpen&&!transitioning){let dx=(keys.right?1:0)-(keys.left?1:0),dy=(keys.down?1:0)-(keys.up?1:0);let len=Math.hypot(dx,dy)||1;dx/=len;dy/=len;let b=scenes[scene].bounds;player.x=clamp(player.x+dx*player.speed*dt,b.x,b.x+b.w);player.y=clamp(player.y+dy*player.speed*dt,b.y,b.y+b.h);if(dx)player.face=dx;if(dx||dy)player.walk+=dt*1.5}drawScene();requestAnimationFrame(frame)}
-updateUI();showDialog('Cedar Falls, 1994','Você voltou à cidade depois de receber uma ligação dizendo que seus pais desapareceram. A polícia procurou por meses, mas encerrou o caso sem encontrá-los. Esta noite, você chegou ao motel. Amanhã começa a investigação.');requestAnimationFrame(frame);
-document.addEventListener('contextmenu',e=>e.preventDefault());
-if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+function interact(){if(!started)return;if(near){if(near.kind==='item'){let it=near.obj;it.got=true;if(it.type==='key'){player.hasKey=true;say('Você encontrou uma chave antiga.')}if(it.type==='flare'){player.hasFlare=true;say('Sinalizador encontrado. Guarde para o momento certo.')}if(it.type==='bat'){player.hasBat=true;say('Você encontrou um objeto para se defender.')}}else if(near.kind==='door'){near.obj.open=!near.obj.open;say(near.obj.open?'A porta range ao abrir.':'A porta foi fechada.')}else if(near.kind==='exit'){if(player.hasKey){say('A fechadura cedeu. VOCÊ ESCAPOU!');gameOver=true}else say('Trancada. Ainda falta uma chave.')}return}
+if(player.hasFlare&&!player.flareUsed){player.flareUsed=true;killer.alert=0;killer.mode='search';say('O sinalizador ilumina o corredor. Você ganhou tempo.');return}
+if(player.hasBat&&!player.batUsed&&Math.abs(player.x-killer.x)<135){player.batUsed=true;killer.stun=4;killer.mode='stunned';say('Você conseguiu afastá-lo por alguns segundos!');return}
+say('Nada ao alcance. Continue explorando.')}
+function render(){ctx.clearRect(0,0,W,H);worldDraw();if(gameOver){ctx.fillStyle='#07060999';ctx.fillRect(0,0,W,H);ctx.fillStyle='#eee1ce';ctx.textAlign='center';ctx.font='26px Georgia';ctx.fillText(player.hasKey&&player.x>world.exit-100?'VOCÊ ESCAPOU':'FIM DE JOGO',W/2,H/2)}}
+function loop(t){let dt=Math.min(.035,(t-last)/1000||0);last=t;if(started&&!gameOver)update(dt);render();requestAnimationFrame(loop)}requestAnimationFrame(loop);
+function bindHold(id,k){let el=document.getElementById(id);el.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true;el.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>el.addEventListener(ev,()=>keys[k]=false))}
+bindHold('left','left');bindHold('right','right');bindHold('run','run');document.getElementById('act').addEventListener('pointerdown',e=>{e.preventDefault();interact()});document.getElementById('use').addEventListener('pointerdown',e=>{e.preventDefault();if(player.hasFlare&&!player.flareUsed){player.flareUsed=true;killer.alert=0;say('O sinalizador ilumina o corredor. Você ganhou tempo.')}else if(player.hasBat&&!player.batUsed&&Math.abs(player.x-killer.x)<135){player.batUsed=true;killer.stun=4;say('Você conseguiu afastá-lo por alguns segundos!')}else say('Nenhum item disponível para usar.')});
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='a')keys.left=true;if(e.key==='ArrowRight'||e.key==='d')keys.right=true;if(e.key==='Shift')keys.run=true;if(e.key===' '||e.key==='e')interact()});addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='a')keys.left=false;if(e.key==='ArrowRight'||e.key==='d')keys.right=false;if(e.key==='Shift')keys.run=false});
+document.getElementById('begin').onclick=()=>{started=true;document.getElementById('intro').classList.add('hidden');document.getElementById('hud').classList.remove('hidden');say('Encontre uma saída. Não deixe que ele veja você.')};
 })();
 </script></body></html>
