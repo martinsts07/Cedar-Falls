@@ -3,7 +3,7 @@
   "name": "THE LAST HOUSE",
   "short_name": "Last House",
   "description": "Um jogo 2D de fuga e suspense em uma casa contínua.",
-  "start_url": "./?v=011",
+  "start_url": "./?v=012",
   "scope": "./",
   "display": "standalone",
   "orientation": "landscape",
