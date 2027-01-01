@@ -1,9 +1,9 @@
-# Cedar Falls
+# THE LAST HOUSE
 
-Projeto do RPG 2D Cedar Falls, ambientado em 1994.
+Novo projeto que substitui Cedar Falls no mesmo repositório e mantém o histórico Git anterior.
 
-Os arquivos do jogo e a publicação PWA ainda estão sendo preparados.
+## Protótipo 0.1.0
 
-## Version 0.3.1
+Primeiro trecho jogável para celular e desktop: câmera lateral contínua, movimentação, correr, portas interativas, escada cenográfica, itens coletáveis, inventário simples, perseguidor com estados de patrulha/perseguição/procura, sinalizador e objeto de defesa temporário, além de uma saída trancada.
 
-Rede de caminhos reorganizada em linhas ortogonais conectadas, com ramais de acesso às construções e rotas de NPCs alinhadas ao mapa.
+Esta versão é uma prova inicial de mecânicas e estrutura. A arte e as animações ainda são provisórias e precisam de uma etapa própria de produção visual e refinamento para alcançar a referência ilustrada enviada pelo usuário.
