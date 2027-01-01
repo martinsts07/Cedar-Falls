@@ -1,13 +1,20 @@
 {
   "id": "./",
-  "name": "Cedar Falls — 1994",
-  "short_name": "Cedar Falls",
-  "description": "Uma aventura de mistério e investigação em cenários independentes.",
-  "start_url": "./?v=070",
+  "name": "The Last House",
+  "short_name": "Last House",
+  "description": "Um jogo 2D de fuga e suspense em uma casa contínua.",
+  "start_url": "./?v=010",
   "scope": "./",
   "display": "standalone",
   "orientation": "landscape",
   "background_color": "#090814",
   "theme_color": "#100d20",
-  "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
