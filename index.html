@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="./manifest.webmanifest?v=040">
 <link rel="icon" href="./icon.svg?v=040" type="image/svg+xml">
-<title>THE 20TH FLOOR — 0.1.0</title>
+<title>THE 20TH FLOOR — 0.2.0</title>
 <style>
 :root{color-scheme:dark;--gold:#c5a477;--muted:#aaa39a;--ink:#09090d;--panel:#151419;--line:#796447}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#09090d;color:#eee9e0;font-family:Arial,sans-serif;touch-action:manipulation}button,input{font:inherit}button{cursor:pointer}
@@ -22,10 +22,10 @@ h1{font-size:clamp(35px,8vw,58px);letter-spacing:3px;line-height:.95;margin:17px
 #menu{z-index:10}.titlemark{font-size:clamp(36px,9vw,62px);font-weight:900;letter-spacing:3px;line-height:.9}.subtitle{font-size:10px;letter-spacing:5px;color:#bca98e;margin:13px 0 25px}
 #reception{z-index:11;background:radial-gradient(ellipse at 50% 40%,#282126,#09090d 75%)}.tv{margin:18px auto 20px;width:min(430px,100%);border:12px solid #29272a;border-radius:13px;background:#07080b;box-shadow:0 15px 40px #000; padding:22px 18px;min-height:190px;display:flex;flex-direction:column;justify-content:center}.tv:before{content:"";height:4px;width:35px;background:#9b835e;margin:0 auto 14px}.tvtext{font-family:Georgia,serif;font-size:13px;line-height:1.75;color:#d7d4cd;text-align:left}.tvtext strong{color:#d9b987;letter-spacing:1px}
 #briefing{z-index:12}.floor-number{font-size:clamp(42px,12vw,72px);font-weight:900;letter-spacing:3px;color:#e7d8c2}.time-big{font-size:38px;font-weight:700;letter-spacing:3px;color:#f0d5a7;margin:12px 0}.room-quote{font:italic 16px/1.5 Georgia,serif;color:#d2c4b1;margin:16px auto;max-width:400px}
-#game{z-index:2;display:flex;flex-direction:column;background:#0b0b10}
+#game{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;background:#0b0b10;min-height:0}
 .hud{height:60px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:env(safe-area-inset-top) 15px 0;border-bottom:1px solid #79644755;background:#0b0a0deF;gap:10px}
 .hudbrand{font-size:9px;letter-spacing:2px;color:var(--gold)}.hudfloor{font-size:11px;color:#cfc3b2;margin-top:4px}.timer{font-size:clamp(20px,5vw,28px);font-weight:800;letter-spacing:2px;color:#f2dfc4;font-variant-numeric:tabular-nums}.timer.danger{color:#e58b76;animation:pulse .65s infinite alternate}@keyframes pulse{to{opacity:.45}}
-.scene{position:relative;flex:1;min-height:0;overflow:hidden;--wall:#292329;--floor:#302820;--light:#b48b5c}
+.scene{position:relative;isolation:isolate;perspective:900px;flex:1;min-height:155px;overflow:hidden;--wall:#292329;--floor:#302820;--light:#b48b5c}
 .scene:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 24%,color-mix(in srgb,var(--light) 30%,transparent),transparent 45%),linear-gradient(180deg,var(--wall) 0 69%,var(--floor) 69% 100%);transition:background .3s}
 .scene:after{content:"";position:absolute;left:0;right:0;top:69%;height:4px;background:color-mix(in srgb,var(--light) 50%,#1a1716);box-shadow:0 10px 25px #0008}
 .scene[data-view="left"]{--wall:#22272a;--floor:#282522;--light:#9d9a82}
@@ -39,6 +39,38 @@ h1{font-size:clamp(35px,8vw,58px);letter-spacing:3px;line-height:.95;margin:17px
 .scene[data-theme="observatory"]{--wall:#171e2c;--floor:#252638;--light:#8495bf}
 .scene[data-theme="final"]{--wall:#211b21;--floor:#2d2025;--light:#c17d72}
 .walltrim{position:absolute;left:5%;right:5%;top:12%;height:43%;border:2px solid color-mix(in srgb,var(--light) 38%,transparent);opacity:.45;pointer-events:none}
+.room-window{position:absolute;left:11%;top:17%;width:18%;height:29%;border:7px solid #30251f;background:linear-gradient(145deg,#18212b,#344050 48%,#111722);box-shadow:inset 0 0 0 2px #9a7955,0 8px 24px #0009}
+.room-window:before,.room-window:after{content:"";position:absolute;background:#927451;opacity:.9}.room-window:before{left:48%;top:0;bottom:0;width:4px}.room-window:after{top:48%;left:0;right:0;height:4px}
+.wall-clock{position:absolute;right:13%;top:17%;width:62px;height:62px;border:5px solid #4c3828;border-radius:50%;background:#d7c8ac;color:#35271d;box-shadow:0 5px 15px #0009;display:flex;align-items:center;justify-content:center;font:700 15px Georgia,serif}
+.wall-clock:after{content:"";position:absolute;left:50%;top:13px;width:2px;height:19px;background:#35271d;transform-origin:bottom;transform:rotate(35deg)}
+.shelf{position:absolute;left:7%;bottom:16%;width:20%;height:43%;border:8px solid #3a2920;background:linear-gradient(90deg,#211a17,#493225);box-shadow:0 8px 20px #0009;display:none}
+.shelf:before,.shelf:after{content:"";position:absolute;left:0;right:0;height:7px;background:#896341}.shelf:before{top:32%}.shelf:after{top:66%}
+.shelf-books{position:absolute;inset:8px 7px;background:repeating-linear-gradient(90deg,#7b4935 0 8px,#d0ad75 8px 12px,#334d4a 12px 20px,#25202a 20px 26px);opacity:.85}
+.cabinet{position:absolute;right:8%;bottom:16%;width:23%;height:40%;display:none;background:linear-gradient(90deg,#302c2b,#61544a,#332d2a);border:5px solid #1d1b1b;box-shadow:0 8px 25px #000a}
+.cabinet:before,.cabinet:after{content:"";position:absolute;left:0;right:0;height:2px;background:#171515}.cabinet:before{top:33%}.cabinet:after{top:66%}
+.cabinet-handles{position:absolute;left:48%;top:12%;height:75%;width:4px;background:#b69a70;box-shadow:0 0 0 1px #241c17}
+.lockbox{position:absolute;z-index:4;left:50%;bottom:24%;transform:translateX(-50%);width:clamp(72px,15vw,116px);height:clamp(48px,10vw,72px);border:5px solid #654728;border-radius:4px;background:linear-gradient(145deg,#b18a52,#604323);box-shadow:0 9px 22px #000b,inset 0 0 0 2px #d2b37b}
+.lockbox:before{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:19px;height:22px;border:3px solid #38291d;border-radius:4px;background:#c8a36a}
+.lockbox:after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:4px;height:8px;background:#38291d;border-radius:4px}
+.room-plant{position:absolute;right:29%;bottom:16%;width:42px;height:65px;display:none}
+.room-plant:before{content:"";position:absolute;bottom:0;left:5px;width:32px;height:25px;background:#6a4631;clip-path:polygon(10% 0,90% 0,78% 100%,22% 100%)}
+.room-plant:after{content:"";position:absolute;left:3px;top:0;width:38px;height:47px;background:radial-gradient(ellipse at 50% 70%,#57724b 0 22%,transparent 24%),radial-gradient(ellipse at 25% 45%,#657c50 0 23%,transparent 25%),radial-gradient(ellipse at 75% 35%,#4d6848 0 25%,transparent 27%)}
+.room-sign{position:absolute;left:50%;top:13%;transform:translateX(-50%);padding:7px 13px;border:1px solid #9c805b;background:#161216;color:#c9b18b;font-size:9px;letter-spacing:3px;white-space:nowrap;box-shadow:0 4px 14px #0008}
+.scene[data-view="left"] .shelf,.scene[data-view="right"] .cabinet,.scene[data-view="right"] .room-plant{display:block}
+.scene[data-view="left"] .room-window,.scene[data-view="left"] .wall-clock,.scene[data-view="right"] .room-window,.scene[data-view="right"] .wall-clock{display:none}
+.scene[data-view="left"] .doorframe{right:10%;left:auto;width:25%;height:58%}
+.scene[data-view="right"] .doorframe{left:10%;right:auto;width:25%;height:58%}
+.scene[data-view="left"] .room-sign,.scene[data-view="right"] .room-sign{display:none}
+.scene[data-view="left"] .walltrim,.scene[data-view="right"] .walltrim{left:3%;right:3%;top:8%;height:56%}
+.scene[data-view="left"] .viewtext,.scene[data-view="right"] .viewtext{top:12%;left:50%;width:min(62%,350px);padding:18px;border:5px solid #4b3728;background:linear-gradient(145deg,#d4c6ad,#a9987d);color:#2c241d;box-shadow:0 10px 25px #000a;font:14px/1.55 Georgia,serif}
+.scene[data-view="left"] .viewtext:before,.scene[data-view="right"] .viewtext:before{content:"ANOTAÇÃO";display:block;font:700 9px Arial;letter-spacing:2px;color:#72563a;margin-bottom:8px}
+.scene[data-view="left"] .viewtext,.scene[data-view="right"] .viewtext{display:block}
+.scene[data-view="left"] .righttext,.scene[data-view="right"] .lefttext{display:none}
+.scene[data-view="front"] .viewtext{display:none}
+.scene[data-view="left"] .puzzle-card,.scene[data-view="right"] .puzzle-card{display:none}
+.scene[data-view="left"] .table,.scene[data-view="right"] .table{opacity:.2}
+.scene[data-view="left"] .lockbox,.scene[data-view="right"] .lockbox{display:none}
+
 .walltrim:before,.walltrim:after{content:"";position:absolute;top:0;bottom:0;width:3px;background:color-mix(in srgb,var(--light) 35%,transparent)}.walltrim:before{left:33%}.walltrim:after{right:33%}
 .wallclue{position:absolute;top:18%;left:50%;transform:translateX(-50%);width:min(82%,420px);padding:14px;border:1px solid color-mix(in srgb,var(--light) 60%,transparent);background:#0c0d10c9;box-shadow:0 8px 25px #0008;text-align:center;color:#e5d8c5;font:14px/1.55 Georgia,serif}
 .wallclue small{display:block;font:9px Arial;letter-spacing:2px;color:var(--light);margin-bottom:7px}
@@ -74,10 +106,10 @@ h1{font-size:clamp(35px,8vw,58px);letter-spacing:3px;line-height:.95;margin:17px
  <section id="game" class="hidden">
   <header class="hud"><div><div class="hudbrand">BLACKTHORN INTERACTIVE</div><div class="hudfloor" id="hudFloor">ANDAR 01 / 20</div></div><div class="timer" id="timer">03:00</div></header>
   <main class="scene" id="scene" data-view="front" data-theme="classic">
-   <div class="walltrim"></div><div class="wallclue" id="frontWall"><small>AMBIENTE</small>Observe cada detalhe.</div>
-   <div class="doorframe"></div><div class="viewtext lefttext" id="leftText"></div><div class="viewtext righttext" id="rightText"></div>
+   <div class="walltrim"></div><div class="room-window"></div><div class="wall-clock">10:10</div><div class="room-sign">SALA 01 • OBSERVAÇÃO</div><div class="wallclue" id="frontWall"><small>AMBIENTE</small>Observe cada detalhe.</div>
+   <div class="shelf"><div class="shelf-books"></div></div><div class="cabinet"><div class="cabinet-handles"></div></div><div class="room-plant"></div><div class="doorframe"></div><div class="viewtext lefttext" id="leftText"></div><div class="viewtext righttext" id="rightText"></div>
    <div class="puzzle-card"><div class="label">DESAFIO PRINCIPAL</div><h3 id="puzzleTitle"></h3><p id="puzzleQuestion"></p></div>
-   <div class="table"></div><div class="chairback"></div><div class="collar"></div>
+   <div class="table"></div><div class="lockbox"></div><div class="chairback"></div><div class="collar"></div>
   </main>
   <div class="controls">
    <div class="views"><button class="viewbtn active" data-view="front">FRENTE</button><button class="viewbtn" data-view="left">ESQUERDA</button><button class="viewbtn" data-view="right">DIREITA</button></div>
@@ -94,7 +126,7 @@ const $=id=>document.getElementById(id);
 const screens=['menu','reception','briefing','game','end'];
 function show(name){screens.forEach(s=>$(s).classList.toggle('hidden',s!==name))}
 const floors=[
-{theme:'classic',title:'A SEQUÊNCIA',quote:'Toda sequência tem uma lógica.',desc:'Um começo aparentemente simples.',time:180,question:'Complete a sequência: 3 • 6 • 12 • 24 • ?',left:'REGRA: cada número é o dobro do anterior.',right:'A resposta é um número. Observe a progressão.',answer:'48',hint:'Compare cada número com o que vem imediatamente antes.',front:'A mesa tem apenas uma folha com quatro números.'},
+{theme:'classic',title:'A SEQUÊNCIA',quote:'Toda sequência tem uma lógica.',desc:'Um começo aparentemente simples.',time:180,question:'O painel da caixa aceita um número. Complete a sequência gravada na placa: 3 • 6 • 12 • 24 • ?',left:'RELATÓRIO DE MANUTENÇÃO: cada etapa da sequência multiplica o valor anterior por 2. A regra se repete sem exceção.',right:'FECHADURA DA CAIXA: digite somente o próximo número da sequência. A caixa sobre a mesa será liberada quando a resposta estiver correta.',answer:'48',hint:['Compare cada número com o que vem imediatamente antes.','A regra é multiplicar o número anterior por 2. Aplique a mesma operação a 24.','24 × 2. Digite o resultado sem pontos ou espaços.'],front:'Uma placa de latão exibe 3 • 6 • 12 • 24. Ao lado, uma pequena caixa de combinação aguarda o próximo número.'},
 {theme:'library',title:'TRÊS CORES',quote:'As cores não estão aqui por acaso.',desc:'Observe os valores antes de calcular.',time:165,question:'A ordem indicada é AZUL + DOURADO + VERMELHO. Qual é o total?',left:'NA PAREDE: VERMELHO = 4 • AZUL = 7 • DOURADO = 2.',right:'No quadro, a ordem é AZUL → DOURADO → VERMELHO. Some os valores.',answer:'13',hint:'Substitua cada cor pelo número indicado na parede e some.',front:'Há três peças coloridas alinhadas sobre a mesa.'},
 {theme:'office',title:'O ALFABETO',quote:'Às vezes, números dizem palavras.',desc:'Uma mensagem foi deixada para você.',time:150,question:'Decifre: 2 – 5 – 13. Qual palavra aparece?',left:'CHAVE NA PAREDE: A=1, B=2, C=3... Cada número representa uma letra.',right:'Leia os números na ordem apresentada. Não inverta a mensagem.',answer:'BEM',hint:'Converta cada número na letra que ocupa essa posição no alfabeto.',front:'Um pequeno cartão apresenta três números separados por traços.'},
 {theme:'lab',title:'A PRÓXIMA POTÊNCIA',quote:'Não procure uma soma onde existe uma potência.',desc:'A sequência esconde uma regra matemática.',time:140,question:'Complete: 1 • 8 • 27 • 64 • ?',left:'PISTA: os termos são cubos de números inteiros consecutivos.',right:'1³ = 1; 2³ = 8; 3³ = 27; 4³ = 64.',answer:'125',hint:'Qual é o próximo inteiro depois de 4? Eleva esse número ao cubo.',front:'Quatro números estão gravados em uma placa metálica.'},
@@ -115,7 +147,7 @@ const floors=[
 {theme:'observatory',title:'O DESLOCAMENTO',quote:'O padrão está no intervalo.',desc:'Descubra a próxima posição.',time:45,question:'Um ponteiro aponta para 1, depois 3, depois 6, depois 10. Qual é o próximo número?',left:'O ponteiro avança cada vez um espaço a mais do que no movimento anterior.',right:'Os avanços foram +2, +3 e +4.',answer:'15',hint:'O próximo avanço é de cinco posições.',front:'Um mostrador circular tem números de 1 a 20.'},
 {theme:'final',title:'A ÚLTIMA CHAVE',quote:'Tudo o que aprendeu trouxe você até aqui.',desc:'O último andar não oferece atalhos.',time:40,question:'Use os resultados: (3² + 4²) ÷ 5 + (18 ÷ 3) × 2. Qual é o resultado final?',left:'LEMBRETE: potência primeiro; depois divisão e multiplicação; por último, soma.',right:'Calcule cada parte com atenção. A ordem das operações importa.',answer:'17',hint:'(9 + 16) ÷ 5 = 5. Depois (18 ÷ 3) × 2 = 12. Some os resultados.',front:'Uma única fechadura ocupa o centro da mesa.'}
 ];
-let current=0,hints=3,seconds=0,deadline=0,tick=null,active=false,view='front',audio=null,beepLoop=null,toastTimer=null,usedHints=0;
+let current=0,hints=3,seconds=0,deadline=0,tick=null,active=false,view='front',audio=null,beepLoop=null,toastTimer=null,usedHints=0,hintStage=0;
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 function fmt(n){n=Math.max(0,Math.ceil(n));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
 function soundTone(freq,duration,type,volume){try{if(!audio)audio=new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type=type||'sine';o.frequency.value=freq;g.gain.setValueAtTime(volume||.04,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration+.02)}catch(e){}}
@@ -123,12 +155,12 @@ function startBeep(){stopBeep();let lastAt=0;beepLoop=setInterval(()=>{if(!activ
 function stopBeep(){if(beepLoop){clearInterval(beepLoop);beepLoop=null}}
 function showToast(t){$('toast').textContent=t;$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>{$('toast').style.display='none'},2600)}
 function openBriefing(){active=false;stopBeep();const f=floors[current];$('briefFloor').textContent='ANDAR '+String(current+1).padStart(2,'0');$('briefQuote').textContent='“'+f.quote+'”';$('briefTime').textContent=fmt(f.time);$('briefDesc').textContent=f.desc+' O cronômetro começa quando você entrar.';show('briefing')}
-function enterFloor(){const f=floors[current];$('hudFloor').textContent='ANDAR '+String(current+1).padStart(2,'0')+' / 20';$('puzzleTitle').textContent=f.title;$('puzzleQuestion').textContent=f.question;$('frontWall').innerHTML='<small>AMBIENTE</small>'+f.front;$('leftText').textContent=f.left;$('rightText').textContent=f.right;$('scene').dataset.theme=f.theme;$('scene').dataset.view='front';$('answer').value='';document.querySelectorAll('.viewbtn').forEach(b=>b.classList.toggle('active',b.dataset.view==='front'));view='front';$('hintsLeft').textContent='DICAS: '+hints;$('hint').disabled=hints<=0;$('timer').classList.remove('danger');seconds=f.time;deadline=Date.now()+f.time*1000;active=true;show('game');updateTimer();startBeep();$('answer').focus()}
+function enterFloor(){const f=floors[current];hintStage=0;$('hudFloor').textContent='ANDAR '+String(current+1).padStart(2,'0')+' / 20';$('puzzleTitle').textContent=f.title;$('puzzleQuestion').textContent=f.question;$('frontWall').innerHTML='<small>AMBIENTE</small>'+f.front;$('leftText').textContent=f.left;$('rightText').textContent=f.right;$('scene').dataset.theme=f.theme;$('scene').dataset.view='front';$('answer').value='';document.querySelectorAll('.viewbtn').forEach(b=>b.classList.toggle('active',b.dataset.view==='front'));view='front';$('hintsLeft').textContent='DICAS: '+hints;$('hint').disabled=hints<=0;$('timer').classList.remove('danger');seconds=f.time;deadline=Date.now()+f.time*1000;active=true;show('game');updateTimer();startBeep();$('answer').focus()}
 function updateTimer(){if(!active)return;seconds=Math.max(0,(deadline-Date.now())/1000);$('timer').textContent=fmt(seconds);$('timer').classList.toggle('danger',seconds<=15);if(seconds<=0)lose()}
 function lose(){if(!active)return;active=false;stopBeep();soundTone(90,.8,'sawtooth',.13);setTimeout(()=>soundTone(42,1.15,'sine',.2),650);$('endTitle').textContent='FIM DE JOGO';$('endQuote').textContent='Você não usou QI suficiente.';$('endText').textContent='O tempo acabou no andar '+String(current+1).padStart(2,'0')+'. A torre permanece fechada.';show('end')}
 function winFloor(){if(!active)return;active=false;stopBeep();soundTone(660,.12,'sine',.06);setTimeout(()=>soundTone(880,.18,'sine',.05),120);if(current===19){$('endTitle').textContent='VOCÊ CHEGOU AO TOPO';$('endQuote').textContent='A torre não conseguiu deter você.';$('endText').textContent='Você resolveu os vinte desafios e concluiu THE 20TH FLOOR. Dicas utilizadas: '+usedHints+'.';$('restart').textContent='JOGAR NOVAMENTE';show('end');return}current++;$('enterRoom').textContent='CONTINUAR PARA O PRÓXIMO ANDAR';openBriefing()}
 function submit(){if(!active)return;const f=floors[current],value=norm($('answer').value);if(!value){showToast('Digite uma resposta antes de confirmar.');return}if(value===norm(f.answer)){winFloor()}else{showToast('Resposta incorreta. O cronômetro continua.');soundTone(180,.15,'triangle',.04);$('answer').value='';$('answer').focus()}}
-function askHint(){if(!active||hints<=0)return;hints--;usedHints++;deadline-=15000;$('hintsLeft').textContent='DICAS: '+hints;$('hint').disabled=hints<=0;showToast('DICA: '+floors[current].hint+' (−15 segundos)');soundTone(520,.14,'sine',.04);updateTimer()}
+function askHint(){if(!active||hints<=0)return;const f=floors[current];const list=Array.isArray(f.hint)?f.hint:[f.hint];const hint=list[Math.min(hintStage,list.length-1)];hintStage++;hints--;usedHints++;deadline-=15000;$('hintsLeft').textContent='DICAS: '+hints;$('hint').disabled=hints<=0;showToast('DICA: '+hint+' (−15 segundos)');soundTone(520,.14,'sine',.04);updateTimer()}
 function resetGame(){current=0;hints=3;usedHints=0;active=false;stopBeep();$('enterRoom').textContent='ENTRAR NA SALA';show('reception')}
 $('newgame').addEventListener('click',()=>{resetGame()});
 $('leaveReception').addEventListener('click',openBriefing);
