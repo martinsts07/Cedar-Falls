@@ -1,9 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="96" fill="#17231d"/>
-<path d="M72 340 160 230l60 70 62-100 158 140v82H72z" fill="#526f55"/>
-<path d="m72 340 88-110 60 70 62-100 158 140" fill="none" stroke="#d8c49a" stroke-width="14" stroke-linejoin="round"/>
-<path d="M190 410V300h132v110" fill="#a96f55" stroke="#f0d7a7" stroke-width="12"/>
-<path d="m176 304 80-66 80 66" fill="#754b42" stroke="#f0d7a7" stroke-width="12" stroke-linejoin="round"/>
-<rect x="244" y="350" width="30" height="60" fill="#e5c98d"/>
-<text x="256" y="465" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="700" letter-spacing="6" fill="#f5e9cb">CEDAR</text>
+<rect width="512" height="512" rx="96" fill="#09080b"/>
+<path d="M118 408V226L256 112l138 114v182" fill="none" stroke="#d9c4a0" stroke-width="20" stroke-linecap="square" stroke-linejoin="miter"/>
+<path d="M196 408V286h120v122" fill="#201916" stroke="#9d7954" stroke-width="14"/>
+<path d="M256 286v122" stroke="#9d7954" stroke-width="10"/>
+<path d="M92 176c50 12 78 2 105-34 18-24 43-39 72-39-13 28-10 51 8 72 20 23 45 29 77 17-16 29-40 44-73 44-45 0-72-29-99-35-26-6-52 3-90 24" fill="none" stroke="#b89a70" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M169 159l-10-35m54 5 4-38m72 89 34-18" stroke="#b89a70" stroke-width="9" stroke-linecap="round"/>
 </svg>
