@@ -1,4 +1,4 @@
-const CACHE_NAME = 'the-20th-floor-010';
+const CACHE_NAME = 'the-20th-floor-020';
 const APP_FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)).then(() => self.skipWaiting()));
