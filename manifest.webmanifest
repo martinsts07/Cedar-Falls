@@ -3,7 +3,7 @@
   "name": "THE 20TH FLOOR",
   "short_name": "20TH FLOOR",
   "description": "Um desafio de escape room com vinte andares e puzzles contra o tempo.",
-  "start_url": "./?v=010",
+  "start_url": "./?v=020",
   "scope": "./",
   "display": "fullscreen",
   "orientation": "landscape",
@@ -11,7 +11,7 @@
   "theme_color": "#09090d",
   "icons": [
     {
-      "src": "./icon.svg?v=040",
+      "src": "./icon.svg?v=050",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
