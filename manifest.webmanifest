@@ -1,24 +1,21 @@
 {
   "id": "./",
-  "name": "THE LAST HOUSE",
-  "short_name": "THE LAST HOUSE",
-  "description": "Um jogo 2D de fuga e suspense em uma casa contínua.",
-  "start_url": "./?v=021",
+  "name": "THE 20TH FLOOR",
+  "short_name": "20TH FLOOR",
+  "description": "Um desafio de escape room com vinte andares e puzzles contra o tempo.",
+  "start_url": "./?v=010",
   "scope": "./",
   "display": "fullscreen",
   "orientation": "landscape",
-  "background_color": "#08090d",
-  "theme_color": "#08090d",
+  "background_color": "#09090d",
+  "theme_color": "#09090d",
   "icons": [
     {
-      "src": "./icon.svg?v=021",
+      "src": "./icon.svg?v=040",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
     }
   ],
-  "display_override": [
-    "fullscreen",
-    "standalone"
-  ]
+  "display_override": ["fullscreen", "standalone"]
 }
